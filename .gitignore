@@ -1,0 +1,81 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+release/
+
+# 日志
+*.log
+logs/
+npm-debug.log*
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.local
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# 本机运行数据
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+
+# 助手工作区（本地记忆/缓存，不入库）
+.workbuddy/
+.workbuddy-ai/
+.zcode/
+.box-agent/
+
+# 评审中的设计稿（不入库，评审通过后再决定是否归档）
+/记忆仓库*.md
+# 上面通配覆盖：设计稿 / 实测结论 / 架构调研与选型报告
+
+
+# vite 构建中断时残留的临时配置
+vite.config.ts.timestamp-*.mjs
+
+# 本地临时目录与会话导出（不入库）
+tmp/
+20[0-9][0-9]-*/
+# 抓取第三方 Release 的临时快照（本机调研用，不入库）
+tmp-release-*.json
+# 沙箱 ACL 排查产物（本机诊断用，不入库）
+.dsh-acl-recovery/
+
+# 记忆仓库设计稿（本地文档，不入库）
+记忆仓库*/
+
+# 记忆仓库可行性复核报告（含实测证据，不入库）
+/记忆仓库-可行性复核报告.md
+
+# 内部文档（发版手册 / 渠道方案 / 排查记录等，仅本地使用，不入库）
+docs/
+
+# 方案 / 审查 / 报告类文档：一律只留本机，禁止提交推送。
+# docs/ 已整体忽略，下面三条是兜底 —— 防止这类文档日后散落到仓库别处
+# （根目录、build/、electron/ 子目录等）被顺手提交上去。
+*方案*.md
+*审查*.md
+*报告*.md
+
+# 反代网关 Docker 形态的运行时数据目录（与桌面版数据目录相互独立，不入库）
+gateway/data/
+gateway-data/
+gateway/public/
+.box-agent-scratch/
+
+# 已停止维护模块的归档代码（本地保留备查，禁止提交与推送）
+/废弃代码（禁止git提交推送）/
+
+# 本机调研附件与截图（不入库）
+/IM Context *.pdf
+/f4fd4e26f0107e62e950f9b28c1f2ad1-2b660ab5-ad36-4216-9344-bf1fcc8b09e1.png
