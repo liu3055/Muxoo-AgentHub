@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -74,7 +74,7 @@ async function submit() {
     <!-- 只有**确凿探到 authRequired===false** 才换成如实说明；
          探测失败/未回（null）一律保持原表单，不能因为多做了这项检查就把人挡在门外。 -->
     <form v-if="authRequired !== false" class="login-card" @submit.prevent="submit">
-      <div class="login-title">AgentHub 网关控制台</div>
+      <div class="login-title">Muxoo-AgentHub 网关控制台</div>
       <div class="login-sub">输入服务器上的管理令牌（AGENTHUB_ADMIN_TOKEN）</div>
       <input
         v-model="token"

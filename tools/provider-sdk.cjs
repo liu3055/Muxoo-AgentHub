@@ -1,6 +1,6 @@
 "use strict";
 // Reproducible SDK export. This is a build-time operation only: plugins never
-// require the AgentHub checkout at runtime. The lock contains hashes, not paths
+// require the Muxoo-AgentHub checkout at runtime. The lock contains hashes, not paths
 // to the developer's machine or a fabricated release version.
 const fs = require("node:fs");
 const path = require("node:path");

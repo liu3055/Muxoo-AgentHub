@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 模块编排层：装配 配置/存储/索引/检索/接入服务，注册全部 memory_* IPC，广播 memory 事件。
@@ -1258,7 +1258,7 @@ async function resolveReview(svc, id, action, payload) {
   const stale = staleRefReason(svc, row.kind, data);
   if (stale) {
     // 只读库写不进作废标记：如实失败，不能报"已作废"却没落库（与其它动作的只读口径一致）
-    if (!svc.index.reviewResolve(id, "stale")) return fail("索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作");
+    if (!svc.index.reviewResolve(id, "stale")) return fail("索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作");
     return ok({ stale: true, message: `${stale}（可能已被删除或并入其它记忆），该建议已自动作废` });
   }
   if (row.kind === "supersede") {
@@ -1276,7 +1276,7 @@ async function resolveReview(svc, id, action, payload) {
       const old = svc.getById(data.oldId);
       const next = svc.getById(data.newId);
       if (!old || !next) {
-        if (!svc.index.reviewResolve(id, "stale")) return fail("索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作");
+        if (!svc.index.reviewResolve(id, "stale")) return fail("索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作");
         return ok({ stale: true, message: "要合并的记忆之一已不存在（可能已被删除或并入其它记忆），该建议已自动作废" });
       }
       // 两步都成功才收口（与 dedup.resolveQueue 的 merge 同口径）：

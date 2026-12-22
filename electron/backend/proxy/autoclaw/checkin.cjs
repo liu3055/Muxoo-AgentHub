@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -46,7 +46,7 @@ async function readBalanceOnce(env) {
 /**
  * 签到主流程（纯协议函数）：
  *   env = { cfg, token, headers, httpJson, deviceId?, readBalance? }
- * 返回对齐 AgentHub 签到契约：{ ok, already?, message, credit?, reward? }；失效带 authError。
+ * 返回对齐 Muxoo-AgentHub 签到契约：{ ok, already?, message, credit?, reward? }；失效带 authError。
  *   · reward 为 0（没声称发过分）时不做核对，也不带核对字段——避免给纯状态回执掺噪音。
  *   · reward > 0 时附带 observation：confirmed（余额确实涨了，方向与额度相符）/
  *     unconfirmed（读到了前后余额但对不上，可疑，需要人工留意）/

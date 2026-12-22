@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -63,10 +63,10 @@ function runCheck(isAssert = false) {
       assertCheck("pickReviewTab 优先级与平局推导正确 (全空/最大值/平局)", c1 && c2 && c3 && c4);
 
       const nav1 = resolveMemNav({ page: "browse", view: "review", counts: { supersede: 0, classify: 4, dedup: 1 } });
-      const nav2 = resolveMemNav({ page: "projects", project: "MUHUIX--AgentHub" });
+      const nav2 = resolveMemNav({ page: "projects", project: "liu3055--Muxoo-AgentHub" });
       assertCheck(
         "resolveMemNav 跨 Tab 参数解析正确 (目标视图/队列/项目)",
-        nav1.page === "browse" && nav1.view === "review" && nav1.tab === "classify" && nav2.project === "MUHUIX--AgentHub"
+        nav1.page === "browse" && nav1.view === "review" && nav1.tab === "classify" && nav2.project === "liu3055--Muxoo-AgentHub"
       );
     } catch (e) {
       assertCheck("memory-nav 纯函数动态单元测试通过", false, String(e));

@@ -1,14 +1,14 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-11-03（归档版 2026-10-22，本文件自归档恢复并按双模块形态改造）
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
-// AgentHub Docker headless 形态入口：号池管家（proxy）+ 本地网关（localgw）+ 提示词库（prompts）+ 记忆中枢（memory）四模块装配
+// Muxoo-AgentHub Docker headless 形态入口：号池管家（proxy）+ 本地网关（localgw）+ 提示词库（prompts）+ 记忆中枢（memory）四模块装配
 //
 // 方案：docs/docker-上线/Docker版上线方案-20261103.md（板块 B）。
 // 提示词库是第三个容器化板块：Web 控制台需要 prompts 的库/优化/目录/同步全部命令，
@@ -47,7 +47,7 @@ process.env.AGENTHUB_DATA_DIR = process.env.AGENTHUB_DATA_DIR || path.join(proce
 // 拒绝启动，比"静默明文落库"更早暴露问题（逃生门只给本地调试）
 if (!process.env.AGENTHUB_SECRET_KEY && process.env.AGENTHUB_ALLOW_PLAINTEXT !== "1") {
   console.error("[guard] secret-key-required");
-  console.error("[AgentHub Gateway] 拒绝启动：未设置 AGENTHUB_SECRET_KEY，凭据无法加密落盘。");
+  console.error("[Muxoo-AgentHub Gateway] 拒绝启动：未设置 AGENTHUB_SECRET_KEY，凭据无法加密落盘。");
 
   console.error("  生产部署：AGENTHUB_SECRET_KEY=$(openssl rand -base64 32)");
   console.error("  仅本地调试需要明文：设 AGENTHUB_ALLOW_PLAINTEXT=1");
@@ -73,9 +73,9 @@ if (process.env.HTTP_PROXY || process.env.HTTPS_PROXY || process.env.http_proxy 
   try {
     const { EnvHttpProxyAgent, setGlobalDispatcher } = require("undici");
     setGlobalDispatcher(new EnvHttpProxyAgent());
-    console.log("[AgentHub Gateway] 出站代理已启用（HTTP_PROXY/HTTPS_PROXY；NO_PROXY 按环境变量）——号池同步、插件更新、价格拉取同源出网");
+    console.log("[Muxoo-AgentHub Gateway] 出站代理已启用（HTTP_PROXY/HTTPS_PROXY；NO_PROXY 按环境变量）——号池同步、插件更新、价格拉取同源出网");
   } catch (e) {
-    console.warn("[AgentHub Gateway] 出站代理设置失败，本轮按直连继续：", String((e && e.message) || e));
+    console.warn("[Muxoo-AgentHub Gateway] 出站代理设置失败，本轮按直连继续：", String((e && e.message) || e));
   }
 }
 
@@ -132,7 +132,7 @@ try {
   pluginUpdater = require(path.join(BACKEND_DIR, "plugin-updater.cjs"));
 } catch (e) {
   pluginUpdaterLoadError = String((e && e.message) || e).split("\n")[0];
-  console.error("[AgentHub Gateway] 插件更新器不可用（已降级，不影响其余能力）:", pluginUpdaterLoadError);
+  console.error("[Muxoo-AgentHub Gateway] 插件更新器不可用（已降级，不影响其余能力）:", pluginUpdaterLoadError);
   console.error("  容器形态不得顶层 require(\"electron\")——见 electron/backend/plugin-updater.cjs:9 的约束注释");
 }
 const discovery = require(path.join(PROXY_DIR, "discovery.cjs"));
@@ -145,7 +145,7 @@ let pluginBridge = null;
 try {
   pluginBridge = require(path.join(BACKEND_DIR, "plugin-bridge.cjs"));
 } catch (e) {
-  console.error("[AgentHub Gateway] plugin-bridge 不可用，/api/plugins 的 poolSync 恒为 null:", String((e && e.message) || e));
+  console.error("[Muxoo-AgentHub Gateway] plugin-bridge 不可用，/api/plugins 的 poolSync 恒为 null:", String((e && e.message) || e));
 }
 
 const proxyIndex = require(path.join(PROXY_DIR, "index.cjs"));
@@ -199,7 +199,7 @@ if (!HAS_ADMIN_TOKEN && WANTS_PUBLIC) {
   // 机器标记单独成行：CI 断言只 grep 这行，中文文案可以随便润色而不会把流水线弄断。
   // 标记名即"这条守卫是什么"，比匹配人读句子更能防止"其实测的是别的守卫"。
   console.error("[guard] public-admin-requires-token");
-  console.error("[AgentHub Gateway] 拒绝启动：AGENTHUB_ADMIN_PUBLIC 要求把管理面公开到网络，但两个令牌都没设置。");
+  console.error("[Muxoo-AgentHub Gateway] 拒绝启动：AGENTHUB_ADMIN_PUBLIC 要求把管理面公开到网络，但两个令牌都没设置。");
 
   console.error("  一行修法：在 gateway/.env 设 AGENTHUB_ADMIN_TOKEN=<你的管理密码>（只读看板可另设 AGENTHUB_ADMIN_READONLY_TOKEN）");
   console.error("  或者把 AGENTHUB_ADMIN_PUBLIC 改回默认 127.0.0.1（远程访问请前置带 TLS 的反向代理，见 deploy/remote-access.md 的 B 档）");
@@ -207,13 +207,13 @@ if (!HAS_ADMIN_TOKEN && WANTS_PUBLIC) {
 }
 if (!HAS_ADMIN_TOKEN && isNonLoopbackHost(ADMIN_BIND)) {
   console.warn("[guard] downgrade-loopback"); // CI 断言用（见 docker.yml B 态），中文文案可润色
-  console.warn(`⚠️  [AgentHub Gateway] 未设 AGENTHUB_ADMIN_TOKEN → 管理面已从 ${ADMIN_BIND} 强制降回 127.0.0.1（容器回环）。`);
+  console.warn(`⚠️  [Muxoo-AgentHub Gateway] 未设 AGENTHUB_ADMIN_TOKEN → 管理面已从 ${ADMIN_BIND} 强制降回 127.0.0.1（容器回环）。`);
   console.warn("    效果：宿主端口映射不可达，只有容器内部能访问（HEALTHCHECK 不受影响）；这是刻意的安全默认，不是故障。");
   console.warn("    要打开 Web 控制台：设 AGENTHUB_ADMIN_TOKEN；PUBLIC 保持默认 127.0.0.1，远程交给带 TLS 的反向代理。");
   ADMIN_BIND = "127.0.0.1";
 } else if (HAS_ADMIN_TOKEN && WANTS_PUBLIC) {
   console.warn("[guard] public-admin-authorized"); // A/④ 态：已授权公开（将来可断言"这里不该出现 downgrade-loopback"）
-  console.warn("⚠️  [AgentHub Gateway] AGENTHUB_ADMIN_PUBLIC 已把管理面发布到所有网卡（裸端口对外）。");
+  console.warn("⚠️  [Muxoo-AgentHub Gateway] AGENTHUB_ADMIN_PUBLIC 已把管理面发布到所有网卡（裸端口对外）。");
 
   console.warn("    强烈建议前置带 TLS 的反向代理（Caddy/Nginx）并把 PUBLIC 收回 127.0.0.1；确需直连请确认令牌强度。");
 }
@@ -235,7 +235,7 @@ const DRAIN_TIMEOUT_MS = (() => {
   if (wanted >= ceiling) {
     // 宁可提前主动强断并如实报告，也不要被动挨一刀、最后还显示成功
     const shrunk = Math.max(1000, Math.floor(ceiling / 2));
-    console.warn(`[AgentHub Gateway] 排空预算 ${wanted}ms 不小于停机宽限 ${ceiling}ms，会被 SIGKILL 截断 → 已自动收敛到 ${shrunk}ms（宽限的一半）`);
+    console.warn(`[Muxoo-AgentHub Gateway] 排空预算 ${wanted}ms 不小于停机宽限 ${ceiling}ms，会被 SIGKILL 截断 → 已自动收敛到 ${shrunk}ms（宽限的一半）`);
     return shrunk;
   }
   return wanted;
@@ -309,7 +309,7 @@ function acquireLock() {
           alive = e.code !== "ESRCH"; // 除"不存在"外一律按存活保守处理：误接管=双写，代价最大
         }
         if (alive) {
-          console.error(`[AgentHub Gateway] 拒绝启动：数据目录已被本机 pid ${pid} 占用（${file}）`);
+          console.error(`[Muxoo-AgentHub Gateway] 拒绝启动：数据目录已被本机 pid ${pid} 占用（${file}）`);
           process.exit(1);
         }
       }
@@ -324,9 +324,9 @@ function acquireLock() {
 
 async function main() {
   lockFile = acquireLock();
-  console.log(`[AgentHub Gateway] 启动中 platform=${platform.form()} version=${platform.version()}`);
-  console.log(`[AgentHub Gateway] 数据目录 ${process.env.AGENTHUB_DATA_DIR}`);
-  console.log(`[AgentHub Gateway] 凭据加密 ${process.env.AGENTHUB_SECRET_KEY ? "AES-256-GCM (AGENTHUB_SECRET_KEY)" : "无（AGENTHUB_ALLOW_PLAINTEXT=1 已放行明文）"}`);
+  console.log(`[Muxoo-AgentHub Gateway] 启动中 platform=${platform.form()} version=${platform.version()}`);
+  console.log(`[Muxoo-AgentHub Gateway] 数据目录 ${process.env.AGENTHUB_DATA_DIR}`);
+  console.log(`[Muxoo-AgentHub Gateway] 凭据加密 ${process.env.AGENTHUB_SECRET_KEY ? "AES-256-GCM (AGENTHUB_SECRET_KEY)" : "无（AGENTHUB_ALLOW_PLAINTEXT=1 已放行明文）"}`);
 
   // 进程内覆盖（约束②）：先落位再 boot——boot 内的 rules.init/store.open/调度器读的全是落位后值
   applyContainerOverrides();
@@ -351,7 +351,7 @@ async function main() {
   await proxyIndex.boot();
   // Provider transport only; legacy desktop UI plugins are not headless services.
   try { await pluginHost.resumeEnabled({ schema: 2 }); }
-  catch { console.error("[AgentHub Gateway] 插件恢复失败，原号池与标准网关继续启动"); }
+  catch { console.error("[Muxoo-AgentHub Gateway] 插件恢复失败，原号池与标准网关继续启动"); }
   // 官方插件更新器初始化（专项 §六 4A）：与桌面 main.cjs:912-927 同序——先恢复已装插件，后排更新。
   // 容器默认 autoApply=false（platform.isElectron 为假且未设 AGENTHUB_PLUGIN_AUTO_UPDATE=1），
   // 于是 init 不排定时器、tick 首行即返回，而**手动 check/apply 照常可用**（专项 §四 S2 定案④）。
@@ -371,11 +371,11 @@ async function main() {
       });
 
       const up = pluginUpdater.getStatus();
-      console.log(`[AgentHub Gateway] 插件更新器已就绪 form=${up.form} autoApply=${up.autoApply}`
+      console.log(`[Muxoo-AgentHub Gateway] 插件更新器已就绪 form=${up.form} autoApply=${up.autoApply}`
         + `（自动链路${up.autoApply ? "开启" : "关闭：容器默认手动，需要它请设 AGENTHUB_PLUGIN_AUTO_UPDATE=1"}）`);
     } catch (e) {
       // 更新器起不来不能拖垮容器：号池与网关照跑，页面侧由 updateStatus 的 error 字段诚实暴露
-      console.error("[AgentHub Gateway] 插件更新器初始化失败（已降级，不影响其余能力）:", String((e && e.message) || e));
+      console.error("[Muxoo-AgentHub Gateway] 插件更新器初始化失败（已降级，不影响其余能力）:", String((e && e.message) || e));
     }
   }
 
@@ -389,18 +389,18 @@ async function main() {
   memoryIndex.boot();
   const lgwBoot = await localgw.boot(); // autostart 已被进程内覆盖为 true，server.start() 由它触发
   if (!lgwBoot || lgwBoot.ok !== true) {
-    console.error("[AgentHub Gateway] 本地网关启动失败:", (lgwBoot && lgwBoot.message) || "未知原因");
+    console.error("[Muxoo-AgentHub Gateway] 本地网关启动失败:", (lgwBoot && lgwBoot.message) || "未知原因");
     process.exit(1);
   }
   // 真实监听参数以 localgw 自身状态为准：config 的 portCandidates[0] 可能是端口已被占（幂等启动时）
   // 落回的旧值——日志别拿覆盖前的值糊弄（契约：诚实不谎报）
   const st = lgwServer.status();
-  console.log(`✅ [AgentHub Gateway] 本地网关已监听 ${st.bind}:${st.port}/v1（chat/completions · messages · responses · models）`);
+  console.log(`✅ [Muxoo-AgentHub Gateway] 本地网关已监听 ${st.bind}:${st.port}/v1（chat/completions · messages · responses · models）`);
 
   commandTable = collectCommands();
 
   adminServer = startAdmin();
-  console.log(`✅ [AgentHub Gateway] 管理 API 已监听 ${ADMIN_BIND}:${ADMIN_PORT}（${ADMIN_TOKEN ? "Bearer token 鉴权" : "未设 token，仅回环可达"}）`);
+  console.log(`✅ [Muxoo-AgentHub Gateway] 管理 API 已监听 ${ADMIN_BIND}:${ADMIN_PORT}（${ADMIN_TOKEN ? "Bearer token 鉴权" : "未设 token，仅回环可达"}）`);
 }
 
 // ===== 管理 API =====
@@ -651,7 +651,6 @@ const FRAMEWORK_WHITELIST = new Map([
   ["fx", { kind: "bool" }],
   ["fxParticles", { kind: "bool" }],
   ["fxPools", { kind: "bool" }],
-  ["fxCursor", { kind: "bool" }],
   ["moduleOrder", { kind: "moduleOrder" }],
   // —— 板块启停：只允许容器里真实存在、且关掉不会自断生路的板块 ——
   // localgw 不上：桌面侧就锁死启用（config.cjs:152 方案决策 5），容器若允许关掉本地网关，
@@ -859,7 +858,7 @@ function registerConfigRoutes(app) {
       poolsync.onSharedPasswordMaybeChanged();
     } catch (e) {
       // 标记失败不能吞：它意味着"下次同步可能仍按旧口令解包"，运维需要在日志里看到
-      console.error("[AgentHub Gateway] 通知 poolsync 口令可能变更失败：", String((e && e.message) || e));
+      console.error("[Muxoo-AgentHub Gateway] 通知 poolsync 口令可能变更失败：", String((e && e.message) || e));
       oplog.log("warn", "webdav-save", "口令变更未通知到 poolsync，历史号池包可能按旧口令解包失败", { detail: String((e && e.message) || e) });
     }
     let proxyOn = true;
@@ -1095,7 +1094,7 @@ function registerEventRoutes(app) {
 function registerUiRoutes(app) {
   const indexFile = path.join(UI_DIR, "index.html");
   if (!fs.existsSync(indexFile)) {
-    console.log(`[AgentHub Gateway] 未内置 Web UI（${UI_DIR}/index.html 不存在），仅提供管理 API`);
+    console.log(`[Muxoo-AgentHub Gateway] 未内置 Web UI（${UI_DIR}/index.html 不存在），仅提供管理 API`);
     return;
   }
   // 缓存策略（P0-0.5）：vite 产物文件名带内容 hash（index-c3586332.js），改一个字节就换名，
@@ -1119,7 +1118,7 @@ function registerUiRoutes(app) {
     res.setHeader("cache-control", "no-cache");
     res.sendFile(indexFile);
   });
-  console.log(`[AgentHub Gateway] Web UI 已挂载：${UI_DIR}`);
+  console.log(`[Muxoo-AgentHub Gateway] Web UI 已挂载：${UI_DIR}`);
 }
 
 /**
@@ -1212,7 +1211,7 @@ async function revokeAutoGrantOnInstall(result) {
     const out = { ...base, ...patch };
     if (out.revokeError) {
       // 没收成功 = 插件正带着全部声明渠道与 scoped 凭据在跑，这是安全事件，必须显眼
-      console.error(`[AgentHub Gateway] ⚠️ 插件 ${result?.id} 的安装后收敛未完成：${out.revokeError}`);
+      console.error(`[Muxoo-AgentHub Gateway] ⚠️ 插件 ${result?.id} 的安装后收敛未完成：${out.revokeError}`);
       try { oplog.log("error", "plugin-install-converge", `容器安装收敛失败（插件可能已自动运行）：${result?.id || ""}`, { target: String(result?.id || ""), detail: out.revokeError }); } catch { /* 日志失败不再套一层失败 */ }
     }
     return out;
@@ -1336,7 +1335,7 @@ const REASON_PLAIN = [
   { test: /signature|sign|ed25519|verify/i, text: "签名校验未通过：包不是用受信任的官方私钥签的，或内容在签名后被改动过。" },
   { test: /sha256|integrity|mismatch/i, text: "文件哈希与清单不一致：下载不完整或包内容被改。请重新下载后再安装。" },
   { test: /schema/i, text: "插件清单版本不受支持：容器形态只跑 provider 型（schema 2）插件，界面型（v1）在容器里默认不启用。" },
-  { test: /host\.api|api range|version range/i, text: "插件要求的宿主 API 版本与本机 AgentHub 不兼容，需要换插件版本或升级容器镜像。" },
+  { test: /host\.api|api range|version range/i, text: "插件要求的宿主 API 版本与本机 Muxoo-AgentHub 不兼容，需要换插件版本或升级容器镜像。" },
   { test: /directory|dir name|folder/i, text: "手工安装时目录名必须等于插件 id（解压到 <数据卷>/plugins/<manifest.id>/），scan 只认目录、不认 zip。" },
 ];
 
@@ -1753,7 +1752,7 @@ function startAdmin() {
   const srv = app.listen(ADMIN_PORT, ADMIN_BIND);
   // 监听失败必须显式收口：否则 unhandled 'error' 直接崩掉整个进程（含在跑的本地网关）
   srv.on("error", (e) => {
-    console.error(`[AgentHub Gateway] 管理 API 监听 ${ADMIN_BIND}:${ADMIN_PORT} 失败:`, e.message);
+    console.error(`[Muxoo-AgentHub Gateway] 管理 API 监听 ${ADMIN_BIND}:${ADMIN_PORT} 失败:`, e.message);
     process.exit(1);
   });
   return srv;
@@ -1764,7 +1763,7 @@ let stopping = false;
 async function shutdown(signal) {
   if (stopping) return; // 幂等闸：重复信号不重入（最终由 docker 的 kill 超时兜底）
   stopping = true;
-  console.log(`[AgentHub Gateway] 收到 ${signal}，开始停机…`);
+  console.log(`[Muxoo-AgentHub Gateway] 收到 ${signal}，开始停机…`);
   try { if (adminServer) adminServer.close(); } catch { /* 已关 */ }
   for (const c of sseClients) { try { c.end(); } catch { /* 已断 */ } } // 主动收掉长连接，停机不留悬挂
   // 先停更新器的定时器：否则停机窗口里到点的 tick 还会去拉 feed / 下载包，
@@ -1787,7 +1786,7 @@ async function shutdown(signal) {
     : `超预算主动强断（等待 ${drainElapsed}ms，预算 ${DRAIN_TIMEOUT_MS}ms）`;
   extensionPool.close();
   pluginHost.killAll();
-  console.log(`[AgentHub Gateway] 本地网关已停（${outcome}）`);
+  console.log(`[Muxoo-AgentHub Gateway] 本地网关已停（${outcome}）`);
   // shutdown() = stopTimers() + netproxy.closeAll()。原先这里只调 stopTimers()，
   // 于是容器停机**不释放 undici 出口池**（直连池 + 每条出口的 ProxyAgent），
   // 靠进程退出兜：滚动重启时这些 keep-alive 连接不会优雅关闭，出口侧会看到
@@ -1804,6 +1803,6 @@ process.on("SIGTERM", () => { void shutdown("SIGTERM"); });
 process.on("SIGINT", () => { void shutdown("SIGINT"); });
 
 main().catch((e) => {
-  console.error("[AgentHub Gateway] 启动失败:", (e && e.stack) || e);
+  console.error("[Muxoo-AgentHub Gateway] 启动失败:", (e && e.stack) || e);
   process.exit(1);
 });

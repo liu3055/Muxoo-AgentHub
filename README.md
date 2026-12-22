@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="./logo.png" alt="AgentHub Logo" width="128" />
+  <img src="./logo.png" alt="Muxoo-AgentHub Logo" width="128" />
 </p>
 
-# AgentHub —— Agent 中控台
+# Muxoo-AgentHub —— Agent 中控台
+
+> 本项目由 **沐夏** 基于开源项目 AgentHub 二次开发与维护（Muxoo-AgentHub），在原有功能基础上持续二次更新。仓库：[liu3055/Muxoo-AgentHub](https://github.com/liu3055/Muxoo-AgentHub)
 
 <p align="center">
   <a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a>
@@ -10,7 +12,7 @@
 
 > 把「技能、用量、额度、记忆、提示词、转发」六件事收进一个 Windows 桌面应用。
 
-AgentHub 是本地运行的中控台（Electron + Vue 3 + TypeScript），自身不带模型，只把你散在各家 AI 编程工具里的东西管起来：Skill 重复安装、这个月 token 花在哪儿、订阅额度能不能给别的客户端用、Agent 记不住项目、每次开新会话都要重写同一段提示词、手里有额度却接不进自己的 IDE。这六件事对应下面六个板块。
+Muxoo-AgentHub 是本地运行的中控台（Electron + Vue 3 + TypeScript），自身不带模型，只把你散在各家 AI 编程工具里的东西管起来：Skill 重复安装、这个月 token 花在哪儿、订阅额度能不能给别的客户端用、Agent 记不住项目、每次开新会话都要重写同一段提示词、手里有额度却接不进自己的 IDE。这六件事对应下面六个板块。
 
 提供 **Windows 桌面版**（六个板块全功能，见 [Windows 版下载与安装](#windows-版下载与安装)）与 **Docker 版**（四模块 headless + Web 控制台，见 [Docker 版部署](#docker-版部署)）。**本地网关**把上游模型服务以 OpenAI / Anthropic 兼容端点暴露在本机回环地址上，上游按自定义提供商配置。
 
@@ -32,9 +34,9 @@ AgentHub 是本地运行的中控台（Electron + Vue 3 + TypeScript），自身
 
 ## 社区和支持
 
-- **QQ 群**：`110336924`（QQ 里搜群号即可加入）——使用答疑与问题反馈都在这里
-- **赞赏**：项目完全免费、开源，如果它帮你省下了 Token，欢迎[扫码请作者喝瓶快乐水](./SPONSOR.md)
-- **商务合作**：赞助、README 产品露出、定制开发（ERP、可视化大屏、微信小程序等），[加群联系作者](./SPONSOR.md)
+- **GitHub 仓库**：[liu3055/Muxoo-AgentHub](https://github.com/liu3055/Muxoo-AgentHub)
+- **问题反馈 / 功能建议**：[提交 Issue](https://github.com/liu3055/Muxoo-AgentHub/issues)（也可在软件内「设置 · 反馈与需求」直接打开）
+- **支持项目**：给仓库点一个 Star，或提交 Issue / PR；详见 [SPONSOR.md](./SPONSOR.md)
 
 完整说明见 [SPONSOR.md](./SPONSOR.md)。
 
@@ -67,8 +69,8 @@ Docker 版是号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块�
 
 ```bash
 # ① 克隆仓库
-git clone https://github.com/MUHUIX/AgentHub.git
-cd AgentHub
+git clone https://github.com/liu3055/Muxoo-AgentHub.git
+cd Muxoo-AgentHub
 
 # ② 复制环境变量模板并编辑
 cp gateway/.env.example gateway/.env
@@ -106,7 +108,7 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 | `AGENTHUB_DATA_DIR_HOST` | 默认 `../gateway-data` | 宿主数据目录（相对 `gateway/` 解析），容器内挂到 `/data` |
 | `TZ` | 默认 Asia/Shanghai | 业务时区 |
 
-> **密钥与令牌都是用户自定义的**：不需要会 `openssl`，选一个你自己记得住的密码即可（比如 `MySecretKey2024` 或 `MyAdminPass-AgentHub`）。`.env` 文件已在 `.gitignore` 中，不会提交到仓库。
+> **密钥与令牌都是用户自定义的**：不需要会 `openssl`，选一个你自己记得住的密码即可（比如 `MySecretKey2024` 或 `MyAdminPass-Muxoo-AgentHub`）。`.env` 文件已在 `.gitignore` 中，不会提交到仓库。
 
 ### 号从哪来（Docker ↔ 桌面版互联）
 
@@ -159,9 +161,9 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 
 ### 安装版
 
-1. 打开 [Releases 页面](https://github.com/MUHUIX/AgentHub/releases/latest)
-2. 下载 `AgentHub-Setup-x.y.z.exe`
-3. 双击安装。安装过程中可以改安装目录，装完会在桌面和开始菜单创建「AgentHub」快捷方式
+1. 打开 [Releases 页面](https://github.com/liu3055/Muxoo-AgentHub/releases/latest)
+2. 下载 `Muxoo-AgentHub-Setup-x.y.z.exe`
+3. 双击安装。安装过程中可以改安装目录，装完会在桌面和开始菜单创建「Muxoo-AgentHub」快捷方式
 4. 启动后程序常驻系统托盘，关窗口不会退出；托盘图标双击可唤回窗口，右键菜单里能暂停同步、看今日用量
 
 ### 系统要求
@@ -172,8 +174,8 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 
 ### 数据、更新与备份
 
-- 配置与多数数据存在 `%APPDATA%\AgentHub`，卸载程序不会删除它
-- 例外：三个「用户资产」放在用户目录下，方便你直接备份或丢进 Git——技能仓库 `~/.agent_skills`（可用环境变量 `AGENT_SKILLS_HOME` 改）、记忆库 `~/AgentHub/memory`、提示词库 `~/AgentHub/prompts`
+- 配置与多数数据存在 `%APPDATA%\Muxoo-AgentHub`，卸载程序不会删除它
+- 例外：三个「用户资产」放在用户目录下，方便你直接备份或丢进 Git——技能仓库 `~/.agent_skills`（可用环境变量 `AGENT_SKILLS_HOME` 改）、记忆库 `~/Muxoo-AgentHub/memory`、提示词库 `~/Muxoo-AgentHub/prompts`
 - 自动更新：默认**每小时**检查一次 GitHub Releases，检测到新版本会在侧栏设置齿轮和「设置 · 通用」的更新按钮上冒红点；自动检查可在「设置 · 通用」关闭
 - 左下角「设置」= 全局项（通用 / WebDAV 同步 / 同步时间 / 数据与备份）；每个板块右上角还有一个「配置」按钮，管的是这个板块自己的设置
 
@@ -215,7 +217,7 @@ ZCode、商汤小浣熊、Xiaomi MiMo、Codex、DeepSeek Harness、WorkBuddy、W
 
 Agent 每次开新会话都不记得你的项目背景、技术决策和踩过的坑。记忆中枢在本地维护一个 **Markdown 记忆库**，把会话里值得长期保留的事实沉淀下来，再通过 **MCP 服务**给各个 Agent 读写——你的记忆始终是本地一堆可读、可 diff 的 md 文件。
 
-默认仓库在 `~/AgentHub/memory`：`projects/<项目>/l1/<agent>/<日期>.md` 存原始事实，`projects/<项目>/l2/...` 存蒸馏出的项目汇总、决策与知识。
+默认仓库在 `~/Muxoo-AgentHub/memory`：`projects/<项目>/l1/<agent>/<日期>.md` 存原始事实，`projects/<项目>/l2/...` 存蒸馏出的项目汇总、决策与知识。
 
 ### 页面构成
 
@@ -297,10 +299,10 @@ Agent 每次开新会话都不记得你的项目背景、技术决策和踩过�
 
 | 内容 | 位置 | 参与同步 |
 | --- | --- | --- |
-| 提示词库（一条一个 `.md`） | `~/AgentHub/prompts` | 是（WebDAV） |
-| 优化历史（最近 50 次） | `%APPDATA%\AgentHub\prompts\history.json` | 否，本机留痕 |
-| 优化风格（含自定义） | `%APPDATA%\AgentHub\prompts\styles.json` | 否，本机偏好 |
-| 线上目录缓存 | `%APPDATA%\AgentHub\prompts\catalog` | 否，应用资产 |
+| 提示词库（一条一个 `.md`） | `~/Muxoo-AgentHub/prompts` | 是（WebDAV） |
+| 优化历史（最近 50 次） | `%APPDATA%\Muxoo-AgentHub\prompts\history.json` | 否，本机留痕 |
+| 优化风格（含自定义） | `%APPDATA%\Muxoo-AgentHub\prompts\styles.json` | 否，本机偏好 |
+| 线上目录缓存 | `%APPDATA%\Muxoo-AgentHub\prompts\catalog` | 否，应用资产 |
 
 ### 怎么用
 
@@ -370,7 +372,7 @@ Agent 每次开新会话都不记得你的项目背景、技术决策和踩过�
 1. **OAuth 登录**（最推荐）——跳转官方授权页登录，登录完成后自动入池，全程不用手工填任何 token：
    - Trae SOLO CN：授权后会回调本机回环地址；万一浏览器停在回调页没自动跳回，把地址栏内容整段粘到输入框兜底
    - WorkBuddy 两个版本：登录完本机自动轮询结果，无需任何粘贴
-   - 商汤小浣熊：授权窗在 AgentHub 应用内弹出，授权码由应用直接截获；被拦截时可粘贴 `office-raccoon://auth/callback?code=…` 兜底
+   - 商汤小浣熊：授权窗在 Muxoo-AgentHub 应用内弹出，授权码由应用直接截获；被拦截时可粘贴 `office-raccoon://auth/callback?code=…` 兜底
    - ZCode：跳 Z.ai 授权页，登录后自动入池；随后后台会用几十秒初始化套餐
    - Qoder 两个版本：跳官方登录页（qoder.cn / qoder.com）完成登录，本机每秒轮询直接取回设备凭据对，**无需本机安装客户端、也不用粘贴回调**
    - LobsterAI（有道龙虾）：跳官方登录页（lobsterai.youdao.com）登录，回调本机回环地址自动入池，**无需安装客户端**
@@ -474,9 +476,9 @@ Docker 版为号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 
 
 | 内容 | 位置 | 参与同步 |
 | --- | --- | --- |
-| API Key（HMAC + 前缀） | `%APPDATA%\AgentHub\proxy\stats.db` 的 `localgw_keys` 表 | 否（与主数据同库、同备份） |
+| API Key（HMAC + 前缀） | `%APPDATA%\Muxoo-AgentHub\proxy\stats.db` 的 `localgw_keys` 表 | 否（与主数据同库、同备份） |
 | 请求流水 | 同库 `localgw_logs` 表，按 `logRetentionDays` 定期清理 | 否 |
-| 网关配置 | `%APPDATA%\AgentHub\config.json` 的 `localgw` 段 | 否 |
+| 网关配置 | `%APPDATA%\Muxoo-AgentHub\config.json` 的 `localgw` 段 | 否 |
 
 ### 怎么用
 
@@ -520,10 +522,10 @@ Docker 版为号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 
 Trae 的本地登录态是 ByteCrypto 加密信封，绑定了设备密钥，无法在外部构造出合法文件。程序会诚实提示而不是写坏你的登录态。
 
 **Q：小浣熊多账号要注意什么？**
-多账号入池请统一在 AgentHub 的「OAuth 登录」里做。**不要在电脑端小浣熊软件里点「退出登录」**——商汤服务端会因此吊销旧号凭证，导致号池里的旧账号失效。
+多账号入池请统一在 Muxoo-AgentHub 的「OAuth 登录」里做。**不要在电脑端小浣熊软件里点「退出登录」**——商汤服务端会因此吊销旧号凭证，导致号池里的旧账号失效。
 
 **Q：号池用 WebDAV 同步到第二台电脑后，小浣熊账号显示「需重登」怎么办？**
-不用重新登录，先让它自己缓过来：小浣熊的刷新令牌是一次性轮换的（第一台每刷一次，同步过去的那份就会作废），v1.68.1 起刷新被服务端拒绝时会自动到其他设备把最新凭据取回来重试，第一台下次刷新也会立刻回传，所以**保持两台都开着、网络与 WebDAV 正常，等一轮额度刷新（默认 30 分钟）即可**。同一账号请只在 AgentHub 里登录一次：**不要在第二台电脑上用 OAuth 或客户端再登录同一个号**——那会产生第二个会话（服务端按会话互踢），连第一台也会一起掉。真掉登录时账号气泡会说明原因（服务端拒绝 / 并发抢刷 / 疑似在别处重新登录）。
+不用重新登录，先让它自己缓过来：小浣熊的刷新令牌是一次性轮换的（第一台每刷一次，同步过去的那份就会作废），v1.68.1 起刷新被服务端拒绝时会自动到其他设备把最新凭据取回来重试，第一台下次刷新也会立刻回传，所以**保持两台都开着、网络与 WebDAV 正常，等一轮额度刷新（默认 30 分钟）即可**。同一账号请只在 Muxoo-AgentHub 里登录一次：**不要在第二台电脑上用 OAuth 或客户端再登录同一个号**——那会产生第二个会话（服务端按会话互踢），连第一台也会一起掉。真掉登录时账号气泡会说明原因（服务端拒绝 / 并发抢刷 / 疑似在别处重新登录）。
 
 **Q：点「切到 IDE」会不会打断我正在用的客户端？**
 会：程序需要先关闭对应客户端，写入登录态后再自动打开（这也是为什么每次都会先弹一个确认框）。如果你此刻正在那个客户端里干活，先存盘再点。
@@ -679,7 +681,7 @@ src/                 渲染层（Vue 3）
 - 请只从本项目官方发布渠道（GitHub Releases / 本仓库 GHCR 镜像）获取更新与镜像，第三方镜像站可能携带篡改内容
 - 「切到 IDE」会关闭并重新写入本机客户端登录态，操作前请自行保存工作内容
 - 因凭证泄露、设备被他人使用、配置不当或误操作造成的任何损失，**由使用者自行承担，作者不承担任何责任**
-- 卸载程序**不会删除** `%APPDATA%\AgentHub`，如需彻底清除请自行删除该目录
+- 卸载程序**不会删除** `%APPDATA%\Muxoo-AgentHub`，如需彻底清除请自行删除该目录
 
 ### 五、无担保与权利通知
 
@@ -694,7 +696,9 @@ src/                 渲染层（Vue 3）
 
 ## 作者
 
-**沐晖**（GitHub: [@MUHUIX](https://github.com/MUHUIX)）
+**沐夏**（GitHub: [@liu3055](https://github.com/liu3055)）
+
+本项目基于开源项目 **AgentHub** 二次修改并持续更新；原项目版权与署名保留在 [LICENSE](./LICENSE) 中，二次修改部分版权归沐夏所有。
 
 ## License
 
@@ -709,7 +713,7 @@ src/                 渲染层（Vue 3）
 
 商业场景使用须事先联系作者另行取得书面授权。完整条款（含 MIT 全文）见 [LICENSE](./LICENSE)。
 
-Copyright (c) 2026 沐晖 (MUHUIX)
+Copyright (c) 2026 沐夏 (liu3055)
 
 ---
 
@@ -739,7 +743,7 @@ Copyright (c) 2026 沐晖 (MUHUIX)
 
 ### 凭证与数据风险
 
-凭据在本机经 Windows DPAPI 加密后落盘；号池同步生成的加密包与本机备份包含可还原的凭据，Docker 版中 `AGENTHUB_SECRET_KEY` 是解密它们的唯一钥匙，丢失即无法取回已存账号。卸载程序**不会删除** `%APPDATA%\AgentHub`（Docker 版对应数据卷），转交他人或公开机器前请自行删除；因凭据泄露、设备被他人使用、配置不当或误操作造成的任何损失，**由使用者自行承担，作者不承担任何责任**。
+凭据在本机经 Windows DPAPI 加密后落盘；号池同步生成的加密包与本机备份包含可还原的凭据，Docker 版中 `AGENTHUB_SECRET_KEY` 是解密它们的唯一钥匙，丢失即无法取回已存账号。卸载程序**不会删除** `%APPDATA%\Muxoo-AgentHub`（Docker 版对应数据卷），转交他人或公开机器前请自行删除；因凭据泄露、设备被他人使用、配置不当或误操作造成的任何损失，**由使用者自行承担，作者不承担任何责任**。
 
 ### 无担保与权利通知
 

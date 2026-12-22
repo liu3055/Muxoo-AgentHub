@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -34,12 +34,12 @@ const result = { steps: [], cookies: null, verdict: {} };
 const save = () => { try { fs.writeFileSync(OUT, JSON.stringify(result, null, 2), "utf8"); } catch { /* */ } };
 const step = (n, d) => { result.steps.push({ n, d, at: new Date().toISOString() }); console.log(`[STEP] ${n}: ${JSON.stringify(d).slice(0, 240)}`); save(); };
 
-// ⚠️ 关键：本脚本**不得**指向 AgentHub 的 userData（%APPDATA%\agenthub）。
+// ⚠️ 关键：本脚本**不得**指向 Muxoo-AgentHub 的 userData（%APPDATA%\agenthub）。
 // 初版犯过这个错：app.setPath("userData", …agenthub) 与正在运行的主进程共用同一目录，
 // 两实例争抢 lockfile / Cookies / Local Storage → 弹出一连串 Electron 锁冲突错误窗口
 // （功能仍能成功，因为 Cookie 走独立 partition，但弹窗很吓人）。
 // 本脚本不需要读号池，故用**独立临时 userData**，与运行中的应用完全隔离。
-app.setName("AgentHubCookieProbe");
+app.setName("Muxoo-AgentHubCookieProbe");
 app.setPath("userData", path.join(process.env.TEMP || ".", "ms-cookie-probe-ud"));
 
 async function httpsJson(hostname, p, opts = {}) {
@@ -58,7 +58,7 @@ async function httpsJson(hostname, p, opts = {}) {
 
 app.whenReady().then(async () => {
   // 1) 动态注册（拿 client_id/secret）
-  const regBody = JSON.stringify({ client_name: "AgentHub cookie probe", redirect_uris: [REDIRECT], grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "client_secret_post", scope: SCOPES });
+  const regBody = JSON.stringify({ client_name: "Muxoo-AgentHub cookie probe", redirect_uris: [REDIRECT], grant_types: ["authorization_code", "refresh_token"], response_types: ["code"], token_endpoint_auth_method: "client_secret_post", scope: SCOPES });
   const reg = await httpsJson(HOST, "/oauth/register", { method: "POST", headers: { "content-type": "application/json", "content-length": Buffer.byteLength(regBody), accept: "application/json" }, body: regBody });
   if (!reg.j || !reg.j.client_id) { step("注册失败", { status: reg.s, raw: String(reg.raw).slice(0, 200) }); app.exit(1); return; }
   const { client_id, client_secret } = reg.j;
@@ -75,7 +75,7 @@ app.whenReady().then(async () => {
       const u = new URL(req.url, `http://127.0.0.1:${PORT}`);
       if (u.pathname !== "/oauth/callback") { res.writeHead(404); res.end(); return; }
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-      res.end("<h2>授权成功</h2><p>请回到 AgentHub 查看验证结果。</p>");
+      res.end("<h2>授权成功</h2><p>请回到 Muxoo-AgentHub 查看验证结果。</p>");
       server.close();
       resolve(u.searchParams.get("code"));
     });

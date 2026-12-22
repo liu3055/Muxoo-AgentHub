@@ -1,22 +1,22 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · MCP stdio 桥（手写 JSON-RPC 2.0，零依赖）。
-// 启动方式（修正清单 B1）：AgentHub.exe + 本文件物理路径 + ELECTRON_RUN_AS_NODE=1。
+// 启动方式（修正清单 B1）：Muxoo-AgentHub.exe + 本文件物理路径 + ELECTRON_RUN_AS_NODE=1。
 // 本文件不 require electron、不读写记忆文件：只把 MCP 调用转成对主进程本地 HTTP API 的请求。
 // 协议细节（可行性复核 §2.3）：换行分隔 JSON、日志只走 stderr、stdin 关闭即退出、
 // 写 stdout 串行排队、大响应等 drain。
@@ -35,15 +35,15 @@ function log(...args) {
 }
 
 // 桌面端的 userData 目录名有两种大小写，桥都得找：源码运行（npm run dev）时 Electron 取
-// package.json 的 name（小写 agenthub）——main.cjs 的 app.setName("AgentHub") 晚于同文件靠前的
-// crashReporter.start()，userData 已按小写定死；安装版取 productName（大写 AgentHub）。
+// package.json 的 name（小写 agenthub）——main.cjs 的 app.setName("Muxoo-AgentHub") 晚于同文件靠前的
+// crashReporter.start()，userData 已按小写定死；安装版取 productName（大写 Muxoo-AgentHub）。
 // Linux 的 config 根目录还可能被 XDG_CONFIG_HOME 改掉，故两种根目录都列
-const CONFIG_DIR_NAMES = ["agenthub", "AgentHub"];
+const CONFIG_DIR_NAMES = ["agenthub", "Muxoo-AgentHub"];
 
 function runtimeFileCandidates() {
   // 显式指定即唯一来源：测试/冒烟脚本指到临时 runtime 时，不能再回落到本机真实 runtime。
-  // 否则「删掉临时文件后桥应自行退出」这类断言会被本机正在运行的 AgentHub 顶成假绿/假红
-  // （2026-11-09 实测：开发机开着 AgentHub 时 idle-exit 自测 2 通过 / 2 失败）。
+  // 否则「删掉临时文件后桥应自行退出」这类断言会被本机正在运行的 Muxoo-AgentHub 顶成假绿/假红
+  // （2026-11-09 实测：开发机开着 Muxoo-AgentHub 时 idle-exit 自测 2 通过 / 2 失败）。
   if (process.env.AGENTHUB_MEMORY_RUNTIME) return [process.env.AGENTHUB_MEMORY_RUNTIME];
   const out = [];
   const push = (file) => { if (file && !out.includes(file)) out.push(file); };
@@ -94,7 +94,7 @@ function readRuntime() {
   return null;
 }
 
-const OFFLINE_MESSAGE = "AgentHub 未运行：请先启动 AgentHub 桌面端（记忆中枢随主进程提供本地服务）";
+const OFFLINE_MESSAGE = "Muxoo-AgentHub 未运行：请先启动 Muxoo-AgentHub 桌面端（记忆中枢随主进程提供本地服务）";
 
 function callLocal(tool, args, isRetry = false) {
   return new Promise((resolve, reject) => {
@@ -122,7 +122,7 @@ function callLocal(tool, args, isRetry = false) {
           if (!isRetry) {
             return resolve(callLocal(tool, args, true));
           }
-          return reject(new Error("本地服务鉴权失败，请重启 AgentHub 后重试"));
+          return reject(new Error("本地服务鉴权失败，请重启 Muxoo-AgentHub 后重试"));
         }
         let parsed;
         try { parsed = JSON.parse(raw); } catch { return reject(new Error("本地服务返回了非 JSON 响应")); }
@@ -179,7 +179,7 @@ const TOOL_SCHEMA = [
 ];
 
 const INSTRUCTIONS = [
-  "本服务提供 AgentHub「记忆中枢」的本机项目记忆读写。",
+  "本服务提供 Muxoo-AgentHub「记忆中枢」的本机项目记忆读写。",
   "会话开始或需要背景时先调 memory_core；用户提到「之前/上次/怎么定的」时先 memory_search，再按需 memory_get 精读。",
   "完成任务或做出重要决策后调 memory_write 记录，注明项目与标签。",
   "不要一次性读取全部记忆：memory_search 返回摘要，精读用 memory_get。",
@@ -187,7 +187,7 @@ const INSTRUCTIONS = [
 ].join(" ").slice(0, 512);
 
 // 桌面端退出后 memory-runtime.json 会被删除，桥这一刻已经没有可服务的对象，却仍以
-// AgentHub.exe 的镜像常驻——Windows 不允许删除/替换正在运行的 exe，于是自动更新时
+// Muxoo-AgentHub.exe 的镜像常驻——Windows 不允许删除/替换正在运行的 exe，于是自动更新时
 // NSIS 卸载旧文件必然失败（实测弹窗 "Failed to uninstall old application files … : 2"）。
 // 看门狗：父进程消失，或 runtime 连续缺失超过阈值，桥就自行退出，把安装目录让出来。
 // 阈值可用环境变量覆盖；AGENTHUB_BRIDGE_IDLE_EXIT_MS=0 表示显式关闭看门狗。
@@ -327,7 +327,7 @@ function startIdleWatchdog() {
     if (pendingCalls > 0) return; // 有请求在飞，绝不在服务中途退出
     // 父进程死亡是「一定死」的判据，立即退出。
     // 原缺陷：只 log 后进入 120s 计时，与 runtime 缺失同一条慢路径。Windows 上
-    // 父 PID 会被复用、runtime 文件只要 AgentHub 活着就在：两条慢路径永不触发，
+    // 父 PID 会被复用、runtime 文件只要 Muxoo-AgentHub 活着就在：两条慢路径永不触发，
     // 宿主退出后的桥成为孤儿常驻（实测 8 个孤儿桥空转 ~90% CPU）。
     if (!parentAlive()) {
       log("父进程已退出，桥立即退出以释放安装目录的文件锁");

@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -229,7 +229,7 @@ function createRegistrar(deps) {
         notifiedConflict = false;
         d.log && d.log("shortcut-recovered", r.accelerator);
         // 恢复也提示一次：用户才知道快捷键又能用了
-        try { d.notify && d.notify("AgentHub 快捷键已恢复", `${r.accelerator} 已可正常使用`); } catch { /* 通知失败忽略 */ }
+        try { d.notify && d.notify("Muxoo-AgentHub 快捷键已恢复", `${r.accelerator} 已可正常使用`); } catch { /* 通知失败忽略 */ }
       }
       return status();
     }
@@ -245,7 +245,7 @@ function createRegistrar(deps) {
       d.log && d.log("shortcut-conflict", `${want} ${r.message || ""}`);
       try {
         d.notify && d.notify(
-          "AgentHub 快捷键冲突",
+          "Muxoo-AgentHub 快捷键冲突",
           `${want} 已被其它程序占用，快捷键暂不可用；该程序释放后会自动恢复`
         );
       } catch { /* 通知失败不影响重试 */ }

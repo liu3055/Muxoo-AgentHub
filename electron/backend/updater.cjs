@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -18,7 +18,7 @@ const { app, BrowserWindow, Notification, nativeImage, shell, net, session } = r
 const config = require("./config.cjs");
 const crashlog = require("./crashlog.cjs");
 
-const GITHUB_REPO_URL = "https://github.com/MUHUIX/AgentHub";
+const GITHUB_REPO_URL = "https://github.com/liu3055/Muxoo-AgentHub";
 const GITHUB_RELEASES_URL = GITHUB_REPO_URL + "/releases";
 // latest.yml 在每个 Release 里都有，latest 直链永远指最新版，不用调 API 也不用担心限流
 const LATEST_YML_URL = GITHUB_RELEASES_URL + "/latest/download/latest.yml";
@@ -423,7 +423,7 @@ function installerPaths() {
 // 历次成功纯属首击恰好没撞上。下载完成立刻把包复制到 TEMP：一) 复制本身就是完整读盘
 // 预热，扫描锁就地解开；二) spawn 落点换出缓存目录，命中盯梢的概率显著降低。
 function stagedDir() {
-  return path.join(require("node:os").tmpdir(), "AgentHub-update");
+  return path.join(require("node:os").tmpdir(), "Muxoo-AgentHub-update");
 }
 
 function stagedInstallerPath(fileName) {
@@ -478,11 +478,11 @@ async function verifyAndWarmInstaller(file, wantSha) {
 
 // ===== 安装器启动：统一收口到「进程退出最后一刻」（quit 事件） =====
 // 真机取证结论（1.88.x，本机 crash.log + CDP 主进程注入实验）：
-// 只要 AgentHub.exe 还在运行，安装器的 CHECK_APP_RUNNING 就会 taskkill 它，而 Electron
+// 只要 Muxoo-AgentHub.exe 还在运行，安装器的 CHECK_APP_RUNNING 就会 taskkill 它，而 Electron
 // 多进程死亡慢于安装器的 tasklist 轮询——第二轮判「杀不死」时静默模式下自动选取消，
 // 安装器 Quit：不装、无 UI、无日志，表现为「应用退了、新版本没装上」（v1.88.0→1.88.2 用户四连败）。
 // 外部进程 spawn 同一份安装包多次成功，纯因竞态恰好赢了，不可依赖。
-// 结论：安装器必须在「进程表里没有 AgentHub.exe」时启动——spawn 一律推迟到 quit 事件：
+// 结论：安装器必须在「进程表里没有 Muxoo-AgentHub.exe」时启动——spawn 一律推迟到 quit 事件：
 // 那一刻窗口/渲染/GPU/托盘全部销毁，只剩主进程且即将退出，竞态窗口不复存在。
 
 // 副本就绪后的路径（stage 后台进行）；stage 失败则回退原始 pending 路径（1.87.1 起的旧行为）

@@ -1,14 +1,14 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-28
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
-<!-- 本地网关 · 生态接入（CC Switch）：把 AgentHub 网关注册为 CC Switch 的 provider 条目，
+<!-- 本地网关 · 生态接入（CC Switch）：把 Muxoo-AgentHub 网关注册为 CC Switch 的 provider 条目，
      上游格式 = OpenAI Chat Completions（http://127.0.0.1:{port}/v1），Claude Code / Codex / Claude Desktop 的原生协议
      由 CC Switch 翻译后再打到网关；注册前自动备份 CC Switch 数据库，且只 upsert 固定 id 条目。
 
@@ -110,16 +110,16 @@ function liveCls(r?: CcSwitchLiveRoute) {
 function liveTitle(r?: CcSwitchLiveRoute) {
   if (!r) return "";
   const u = r.url || "（未配置服务地址）";
-  if (r.target === "gateway") return `live 配置直连 AgentHub 网关：${u}`;
+  if (r.target === "gateway") return `live 配置直连 Muxoo-AgentHub 网关：${u}`;
   if (r.target === "ccswitch") return `live 配置经 CC Switch 本地代理转换后到网关，需 CC Switch 保持运行：${u}`;
-  if (r.target === "other") return `live 配置未指向 AgentHub 网关，当前：${u}`;
+  if (r.target === "other") return `live 配置未指向 Muxoo-AgentHub 网关，当前：${u}`;
   return "live 配置未设置服务地址（走客户端默认）";
 }
 
 /** 提示语里的条目名：用后端回传的真实名（与 CC Switch 列表一致），
  *  拿不到时退回注册后刷新到的状态，避免前端另拼一套名字造成对不上 */
 function registeredName(r: CcSwitchRegisterResult) {
-  return r.name || entry(r.appType as CcSwitchAppType)?.name || "AgentHub 网关";
+  return r.name || entry(r.appType as CcSwitchAppType)?.name || "Muxoo-AgentHub 网关";
 }
 
 const refreshing = ref(false);

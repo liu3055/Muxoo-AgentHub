@@ -1,4 +1,4 @@
-# AgentHub Docker 部署 —— **拉预构建镜像版**（板块 5 / 总纲 §7.2）
+# Muxoo-AgentHub Docker 部署 —— **拉预构建镜像版**（板块 5 / 总纲 §7.2）
 #
 # 与 gateway/docker-compose.yml 的分工（两份文件各管一件事，不是重复）：
 #   · 本文件 = 给**使用者**：只 `docker compose pull`，不需要 clone 仓库、不需要本机装 Node、
@@ -15,7 +15,7 @@
 #   mkdir -p deploy/data && sudo chown 1000:1000 deploy/data
 
 services:
-  agenthub-gateway:
+  muxoo-agenthub-gateway:
     # 镜像名小写是 GHCR 的硬要求。标签策略见 .github/workflows/docker.yml：
     #   :latest 最新正式版 · :2 主版本滚动 · :2.0 主.次 · :2.0.5 精确锁 · :dev-<sha> 未发版的手工构建
     #
@@ -28,12 +28,12 @@ services:
     # release.yml 里没有 docker 步骤，而 GitHub 规定 GITHUB_TOKEN 创建的 tag 不再触发其它 workflow，
     # 所以 `docker.yml` 要人手跑一次：`gh workflow run "Docker image" --ref v<版本>`。
     # 自查镜像到没到（本机可跑，绕开 ghcr 出网限制）：
-    #   curl -s https://api.github.com/repos/MUHUIX/AgentHub/actions/workflows/docker.yml/runs?per_page=5
+    #   curl -s https://api.github.com/repos/liu3055/Muxoo-AgentHub/actions/workflows/docker.yml/runs?per_page=5
     #   → 最近一条 conclusion=success 且 head_branch 是 v* 的运行，就是 :latest 当前指向的版本。
-    image: ghcr.io/muhuix/agenthub-gateway:${AGENTHUB_IMAGE_TAG:-latest}
+    image: ghcr.io/liu3055/muxoo-agenthub-gateway:${AGENTHUB_IMAGE_TAG:-latest}
 
 
-    container_name: agenthub-gateway
+    container_name: muxoo-agenthub-gateway
     # 无人值守的服务器必须自己爬起来：宿主机重启、Docker 守护重启、OOM 被杀都靠它。
     # 注意 restart 不会修复"配置错了导致拒启动"——那种情况去 docker logs 看原因。
     restart: unless-stopped

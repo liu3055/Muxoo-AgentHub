@@ -76,7 +76,7 @@ AGENTHUB_ADMIN_TOKEN=<可以换新值>        # 换了对库里存的凭据无�
 AGENTHUB_DATA_DIR_HOST=/vol1/docker/agenthub-data
 ```
 
-`docker compose -f deploy/compose.yml up -d` → `docker logs -f agenthub-gateway` 看四行：
+`docker compose -f deploy/compose.yml up -d` → `docker logs -f muxoo-agenthub-gateway` 看四行：
 `platform=node` / `数据目录` / `凭据加密` / 管理面监听。
 
 ### 恢复后必查的三件事

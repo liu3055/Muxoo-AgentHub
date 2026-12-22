@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -20,7 +20,7 @@
 // 静态表（models.js 的 MODELS）负责「上游数字 ID 与 context 档位」这类必须实测坐实的信息
 // ——数字 ID 写错不会报错，只会让请求打到另一个模型。
 //
-// AgentHub 侧持久化：远程结果由 index.cjs 的模型同步入口写进 rules/catalog.json（与其它渠道同一套），
+// Muxoo-AgentHub 侧持久化：远程结果由 index.cjs 的模型同步入口写进 rules/catalog.json（与其它渠道同一套），
 // 本模块读那份目录；拉取失败保留旧目录（不写空），与其它渠道一致。
 "use strict";
 const rules = require("../rules.cjs");
@@ -112,7 +112,7 @@ function specOf(id) {
   return MODELS.find((entry) => normalizeModelName(entry.id) === wanted || normalizeModelName(entry.name) === wanted) || null;
 }
 
-/** 把上游目录条目归一成 AgentHub 的 catalog.json 条目形态（agent.catalog 读的那份键名）。
+/** 把上游目录条目归一成 Muxoo-AgentHub 的 catalog.json 条目形态（agent.catalog 读的那份键名）。
  *  - 过滤 USER_CUSTOM（用户自建模型依赖客户端本地 apiKey，网关拿到既没凭证也不该转发）；
  *  - 丢弃 auto 伪模型（`extendedInfo.isAuto` 是 UI 的「自动选择」档位入口，不是真实模型，
  *    实测没有 rateMultiplier、没有 parameterDefinitions——列进清单会让客户端拿一个转不了发的名字） */

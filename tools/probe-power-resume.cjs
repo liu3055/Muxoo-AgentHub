@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -22,7 +22,7 @@
 //   ② **必须自行兜住未捕获异常**：Electron 对主进程的 uncaughtException 默认弹对话框；
 //      探针是诊断工具，任何异常都应记进日志文件而非打扰用户。
 //
-// ⚠ 必须使用独立 userData（不指向 %APPDATA%\AgentHub）：
+// ⚠ 必须使用独立 userData（不指向 %APPDATA%\Muxoo-AgentHub）：
 //   否则与运行中的主进程争抢 lockfile/Cookies → 弹出一连串 Electron 锁冲突错误窗口。
 //
 // 判定方法（两条证据缺一不可）：
@@ -46,8 +46,8 @@ const os = require("node:os");
 const path = require("node:path");
 const { app, powerMonitor } = require("electron");
 
-// 独立临时 userData：与运行中的 AgentHub 完全隔离
-app.setName("AgentHubPowerProbe");
+// 独立临时 userData：与运行中的 Muxoo-AgentHub 完全隔离
+app.setName("Muxoo-AgentHubPowerProbe");
 app.setPath("userData", path.join(os.tmpdir(), "power-probe-ud"));
 
 const OUT = path.join(os.tmpdir(), "power-resume-probe.jsonl");

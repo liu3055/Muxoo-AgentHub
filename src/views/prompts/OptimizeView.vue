@@ -1,18 +1,18 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-23
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
 <!--
-  AgentHub · 提示词库（Prompt Library）
-  Copyright (c) 2026 沐晖 (MUHUIX)
-  https://github.com/MUHUIX/AgentHub
-  本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+  Muxoo-AgentHub · 提示词库（Prompt Library）
+  Copyright (c) 2026 沐夏 (liu3055)
+  https://github.com/liu3055/Muxoo-AgentHub
+  本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
 -->
 <!-- 提示词库 · 优化提示词（核心页）：顶部参数条 → 上框原文 → 中间按钮区 → 下框结果（请求中显示「正在优化中」转圈态）+ 动作区。
      优化历史已独立为「优化历史」页签（HistoryView.vue），本页不再内嵌。 -->
@@ -647,13 +647,20 @@ async function bootstrap() {
   bindStreamEvent();
   consumeDraft();
 }
-onMounted(bootstrap);
+onMounted(() => {
+  // 延后到首帧之后再初始化/拉全量，避免切到提示词库时同步加载挡住切换帧
+  setTimeout(() => void bootstrap(), 80);
+});
 
 // 请求中切页 / 卸载：必须中断在途请求，否则回来后状态是「永远转圈」（§8.1 第 27 条）
 watch(active, (v) => {
   if (!v && running.value) void cancelOptimize();
   if (v) {
-    if (!prompts.loaded) void prompts.loadAll();
+    if (!prompts.loaded) {
+      setTimeout(() => {
+        if (active.value && !prompts.loaded) void prompts.loadAll();
+      }, 80);
+    }
     consumeDraft();
   }
 });

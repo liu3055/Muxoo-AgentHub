@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 连接三级校验：配置态（文件里有没有）→ 握手态（真拉起桥发 initialize+tools/list）
@@ -48,8 +48,8 @@ function resolveHostExe(appPath) {
   // 开发环境（electron.exe 起 dev）：退回主程序 exe 的常见安装位置探测
   const candidates = [
     appPath,
-    path.join(process.env.LOCALAPPDATA || "", "Programs", "AgentHub", "AgentHub.exe"),
-    path.join(process.env.ProgramFiles || "C:\\Program Files", "AgentHub", "AgentHub.exe"),
+    path.join(process.env.LOCALAPPDATA || "", "Programs", "Muxoo-AgentHub", "Muxoo-AgentHub.exe"),
+    path.join(process.env.ProgramFiles || "C:\\Program Files", "Muxoo-AgentHub", "Muxoo-AgentHub.exe"),
   ].filter(Boolean);
   for (const c of candidates) if (fs.existsSync(c)) return c;
   return appPath || null;
@@ -57,12 +57,12 @@ function resolveHostExe(appPath) {
 
 // MCP 宿主进程名必须与主程序**不同名**，且**不能住在安装目录里**。两条缺一不可。
 //
-// ① 同名：electron-builder 的 NSIS 安装/卸载阶段按「映像名」（AgentHub.exe）判定应用是否仍在运行，
+// ① 同名：electron-builder 的 NSIS 安装/卸载阶段按「映像名」（Muxoo-AgentHub.exe）判定应用是否仍在运行，
 //    不看路径也不看命令行。MCP 桥是常驻进程（DSH / Cursor / Claude 长期持有），若它用主程序 exe
 //    启动，升级时主进程虽已干净退出（crash.log 有 `quit exitCode=0`），安装器仍会因为"同名进程在跑"
 //    而拒绝卸载。
 // ② 同目录：即使换了名字，只要宿主 exe 还躺在 INSTDIR 里，运行中的它对
-//    `AgentHub.exe` / `icudtl.dat` / `v8_context_snapshot.bin` 持有映像锁。NSIS 卸载遍历安装目录时
+//    `Muxoo-AgentHub.exe` / `icudtl.dat` / `v8_context_snapshot.bin` 持有映像锁。NSIS 卸载遍历安装目录时
 //    删不掉这些文件，会留下残留，新安装器随后报
 //    「Failed to uninstall old application files. Please try running the installer again.: 2」。
 //    实测：卸载器本身返回 0，但目录里正好剩这 3 个被锁文件。
@@ -116,7 +116,7 @@ function mcpHostRoot(appPath) {
     return sibling;
   } catch { /* 退回 userData */ }
   try {
-    const fallback = path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming"), "AgentHub", "mcp-host");
+    const fallback = path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming"), "Muxoo-AgentHub", "mcp-host");
     fs.mkdirSync(fallback, { recursive: true });
     return fallback;
   } catch {

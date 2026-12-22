@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -14,7 +14,7 @@
 // 用法：node tools/patch-release-notes.cjs <version> <notes.md 路径>（CI 用，GH_TOKEN 环境变量）
 "use strict";
 const fs = require("node:fs");
-const REPO = "MUHUIX/AgentHub";
+const REPO = "liu3055/Muxoo-AgentHub";
 
 const [version, notesPath] = process.argv.slice(2);
 if (!version || !notesPath) {

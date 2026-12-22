@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -18,7 +18,7 @@
 //   ③ telemetry-state.json 的 deviceMid 也不碰——它同时是远程链接的 mid 参数与 relay 设备身份
 //      （v1.34.0 曾在切号时换指纹，实测当天远程即被服务端 KICKED 判会话冲突，已回退）。
 //      锚定值存 anchor.remoteMid（zcodeLocal.getOrCreateAnchor，终生恒定）。
-// 周末套餐领取资格（1004 专项）：资格 = 账号本周未领 ∧ 设备指纹本周未被消耗。AgentHub 自身
+// 周末套餐领取资格（1004 专项）：资格 = 账号本周未领 ∧ 设备指纹本周未被消耗。Muxoo-AgentHub 自身
 // 的领取请求头 X-Device-Mid 按号注入 meta.deviceMid（每号独立），与 live 文件无关。
 //
 // ⚠️⚠️ 2026-10-28 合规收口（R-7）：**「领取模式」已移除** ⚠️⚠️
@@ -63,7 +63,7 @@ function sha256(buf) {
   return crypto.createHash("sha256").update(buf).digest("hex");
 }
 
-/** 切号备份目录：%APPDATA%\AgentHub\proxy\zcode-switch-backup\<时间戳>\（滚动只留 5 份） */
+/** 切号备份目录：%APPDATA%\Muxoo-AgentHub\proxy\zcode-switch-backup\<时间戳>\（滚动只留 5 份） */
 function backupRoot() {
   const dir = path.join(config.dataDir(), "proxy", "zcode-switch-backup");
   fs.mkdirSync(dir, { recursive: true });

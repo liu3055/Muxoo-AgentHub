@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -22,7 +22,7 @@ const assert = require("node:assert");
 const SANDBOX = fs.mkdtempSync(path.join(os.tmpdir(), "zcode-selftest-"));
 process.env.ZCODE_V2_DIR = SANDBOX;
 // APPDATA 也必须沙箱：zcodeLocal 的「远程连接锚点」（zcode-remote-anchor.json）落在
-// config.dataDir() 下，而 dataDir() 走 %APPDATA%\AgentHub。只沙箱 ZCODE_V2_DIR 的话，
+// config.dataDir() 下，而 dataDir() 走 %APPDATA%\Muxoo-AgentHub。只沙箱 ZCODE_V2_DIR 的话，
 // mergeWriteCredentials 会优先锁定**真机锚点里的 passHashEnc**（这是「切号绝不改远程连接
 // 地址」的红线设计），于是 T3/T4 拿真机值去比测试假值必然失败；更糟的是 getOrCreateAnchor
 // 末尾会 saveAnchor()，等于自测去改写用户那个守护红线的锚点文件。沙箱后锚点从空开始、

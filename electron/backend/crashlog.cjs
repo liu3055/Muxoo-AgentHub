@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -22,7 +22,7 @@ const os = require("node:os");
 const MAX_BYTES = 1024 * 1024;
 
 function logDir() {
-  // 测试 / 纯 Node 场景可显式指定目录；否则优先 Electron app（主进程），回落 %APPDATA%\AgentHub
+  // 测试 / 纯 Node 场景可显式指定目录；否则优先 Electron app（主进程），回落 %APPDATA%\Muxoo-AgentHub
   if (process.env.AGENTHUB_CRASHLOG_DIR) return process.env.AGENTHUB_CRASHLOG_DIR;
   let dir = "";
   try {
@@ -30,7 +30,7 @@ function logDir() {
     const app = electron && (electron.app || (electron.default && electron.default.app));
     if (app && typeof app.getPath === "function") dir = app.getPath("userData");
   } catch { /* ELECTRON_RUN_AS_NODE / 纯 Node 下无 electron 模块 */ }
-  if (!dir) dir = path.join(process.env.APPDATA || os.homedir(), "AgentHub");
+  if (!dir) dir = path.join(process.env.APPDATA || os.homedir(), "Muxoo-AgentHub");
   return path.join(dir, "logs");
 }
 

@@ -1,6 +1,6 @@
 "use strict";
 // Generic SDK runtime. Packaged plugins carry their own copy; they must never
-// import a running AgentHub checkout. No account management or upstream code.
+// import a running Muxoo-AgentHub checkout. No account management or upstream code.
 const { RpcPeer } = require("../rpc.cjs");
 const { createNetwork } = require("./network.cjs");
 const protocol = require("../provider-protocol.cjs");

@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 配置元数据表：每个旋钮的类型/默认/范围/热生效/分组/分层。
@@ -27,7 +27,7 @@ const API_FORMATS = ["anthropic_messages", "chat_completions", "responses"];
 //   | apiformat | apikey | modeltable | effort | providerlist | orderlist
 const SCHEMA = {
   // ===== 存储与路径 =====
-  "storage.root":              { type: "path",    def: "",     label: "记忆根目录", group: "存储", hot: false, tier: "basic", desc: "空 = 默认 <用户文件夹>/AgentHub/memory；改动后需重启并自动迁移" },
+  "storage.root":              { type: "path",    def: "",     label: "记忆根目录", group: "存储", hot: false, tier: "basic", desc: "空 = 默认 <用户文件夹>/Muxoo-AgentHub/memory；改动后需重启并自动迁移" },
   "storage.atomicWrite":       { type: "boolean", def: true,   label: "原子写", group: "存储", hot: true, tier: "internal" },
   "storage.backupBeforeWrite": { type: "boolean", def: true,   label: "改写前备份 .bak", group: "存储", hot: true, tier: "basic" },
   "storage.backupKeep":        { type: "number",  def: 5, min: 1, max: 50, label: "备份保留份数", group: "存储", hot: true, tier: "advanced" },

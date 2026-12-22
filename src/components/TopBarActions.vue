@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-23
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -71,7 +71,7 @@ onUnmounted(() => offEvent?.());
 <template>
   <div class="top-actions">
     <span class="ta-ver">{{ version }}</span>
-    <span class="ta-author" title="作者"><i class="ph ph-user"></i>沐晖</span>
+    <span class="ta-author" title="作者"><i class="ph ph-user"></i>沐夏</span>
 
     <span class="ta-sep"></span>
 
@@ -146,7 +146,7 @@ onUnmounted(() => offEvent?.());
 .ta-author .ph {
   font-size: 11px;
   /* 光学对齐：flex 已把图标盒与文字行盒居中，但 Phosphor 字形以基线锚定、
-     line-height:1 的盒内墨迹偏上（canvas 实测墨迹中心比「沐晖」高 1px），
+     line-height:1 的盒内墨迹偏上（canvas 实测墨迹中心比「沐夏」高 1px），
      往下挪 1px 让字形与文字坐在同一行上 */
   transform: translateY(1px);
 }

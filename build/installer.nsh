@@ -1,8 +1,8 @@
-; AgentHub 自定义 NSIS 钩子（经 electron-builder nsis.include 注入）
+; Muxoo-AgentHub 自定义 NSIS 钩子（经 electron-builder nsis.include 注入）
 ; customCheckAppRunning：更新/卸载前把握着主程序 exe 的进程强杀掉，并等到镜像锁放开。
 ;
 ; 为什么不能沿用安装器的默认实现：记忆中枢的 MCP 桥由外部客户端（zcode/codex）以
-; ELECTRON_RUN_AS_NODE 方式从安装目录跑 AgentHub.exe，这些常驻进程握着主程序 exe 的
+; ELECTRON_RUN_AS_NODE 方式从安装目录跑 Muxoo-AgentHub.exe，这些常驻进程握着主程序 exe 的
 ; 镜像锁；默认实现用 tasklist|find 探测 + 非强制 taskkill，会漏杀/杀不干净，残留镜像锁
 ; 让旧版卸载器的原子重命名失败（Abort 退出码 2 → "Failed to uninstall old application
 ; files.: 2"）。所以强杀必须是 /F /T 两轮，而且要**杀到没有同名进程为止**，不是一轮了事。
@@ -31,7 +31,7 @@
   Push $7
   Push $8
   IfFileExists "$INSTDIR\${APP_EXECUTABLE_FILENAME}" 0 AgentHubProbeDone
-  DetailPrint `Closing running AgentHub processes (including MCP bridge)...`
+  DetailPrint `Closing running Muxoo-AgentHub processes (including MCP bridge)...`
   System::Call 'kernel32::GetTickCount() i.r7'
   AgentHubProbeKill:
     nsExec::Exec `taskkill /F /T /IM "${APP_EXECUTABLE_FILENAME}"`
@@ -40,7 +40,7 @@
     Pop $0
     ; 记忆中枢的 MCP 宿主是独立映像名（agenthub-mcp.exe，PR #186/#189）：它由外部 MCP 客户端
     ; 常驻拉起，不是本程序的子进程，按 ${APP_EXECUTABLE_FILENAME} 强杀杀不到。宿主只要还住在
-    ; INSTDIR 里（或硬链着主程序映像），就会锁住 AgentHub.exe / icudtl.dat / v8_context_snapshot.bin，
+    ; INSTDIR 里（或硬链着主程序映像），就会锁住 Muxoo-AgentHub.exe / icudtl.dat / v8_context_snapshot.bin，
     ; 旧版卸载器的原子重命名随即失败（Abort 退出码 2）。新版本已把宿主移到安装目录外，但存量配置
     ; 仍可能从 INSTDIR 拉起旧宿主（见 verify.cjs 的兼容链接），所以这里一并杀；杀不到也无妨。
     nsExec::Exec `taskkill /F /T /IM "agenthub-mcp.exe"`

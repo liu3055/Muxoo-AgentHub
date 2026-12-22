@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="./logo.png" alt="AgentHub Logo" width="128" />
+  <img src="./logo.png" alt="Muxoo-AgentHub Logo" width="128" />
 </p>
 
-# AgentHub — Agent Control Center
+# Muxoo-AgentHub — Agent Control Center
+
+> This project is a secondary development and maintenance fork of the open-source AgentHub project by **沐夏** (Muxoo-AgentHub), with continued updates on top of the original functionality. Repository: [liu3055/Muxoo-AgentHub](https://github.com/liu3055/Muxoo-AgentHub)
 
 <p align="center">
   <a href="./README.md">简体中文</a> · <a href="./README.en.md">English</a>
@@ -10,7 +12,7 @@
 
 > Six things — skills, usage, quota, memory, prompts and local forwarding — pulled into one Windows desktop app.
 
-AgentHub is a locally-run control center (Electron + Vue 3 + TypeScript). It ships no model of its own; it simply takes what is scattered across your AI coding tools and puts it under one roof: duplicate skill installs, where this month's tokens actually went, whether your subscription quota can be used by other clients, agents that never remember your project, the same prompt you keep rewriting in every new session, and quota you hold but cannot plug into your own IDE. Those six problems map to the six sections below.
+Muxoo-AgentHub is a locally-run control center (Electron + Vue 3 + TypeScript). It ships no model of its own; it simply takes what is scattered across your AI coding tools and puts it under one roof: duplicate skill installs, where this month's tokens actually went, whether your subscription quota can be used by other clients, agents that never remember your project, the same prompt you keep rewriting in every new session, and quota you hold but cannot plug into your own IDE. Those six problems map to the six sections below.
 
 The **Windows desktop app** carries all six sections (see [Windows download & install](#windows-download--install)) and the **Docker image** (four-module headless + Web console, see [Docker deployment](#docker-deployment)). The **Local Gateway** exposes your upstream model services as an OpenAI / Anthropic compatible endpoint on the loopback interface, with upstreams added as custom providers.
 
@@ -31,9 +33,9 @@ The **Windows desktop app** carries all six sections (see [Windows download & in
 
 ## Community & Support
 
-- **QQ group**: `110336924` (search the number in QQ to join) — usage questions and issue reports live here
-- **Donate**: the project is completely free and open source. If it saved you some tokens, you are welcome to [buy the author a drink](./SPONSOR.md)
-- **Business**: sponsorship, product placement in this README, custom development (ERP, dashboards, WeChat mini programs) — [get in touch](./SPONSOR.md)
+- **GitHub repository**: [liu3055/Muxoo-AgentHub](https://github.com/liu3055/Muxoo-AgentHub)
+- **Issues / feature requests**: [open an issue](https://github.com/liu3055/Muxoo-AgentHub/issues) (also available from **Settings · Feedback** inside the app)
+- **Support the project**: star the repository, or submit an issue / pull request; see [SPONSOR.md](./SPONSOR.md)
 
 Full details are in [SPONSOR.md](./SPONSOR.md).
 
@@ -66,8 +68,8 @@ The Docker image is a headless form of four modules (Pool Keeper + Local Gateway
 
 ```bash
 # ① Clone the repository
-git clone https://github.com/MUHUIX/AgentHub.git
-cd AgentHub
+git clone https://github.com/liu3055/Muxoo-AgentHub.git
+cd Muxoo-AgentHub
 
 # ② Copy the environment template and edit it
 cp gateway/.env.example gateway/.env
@@ -106,7 +108,7 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 | `TZ` | Asia/Shanghai | Business timezone (check-in and daily quota reset use local time). |
 
 
-> **Keys and tokens are user-defined**: you do not need `openssl` or any random generator. Pick a password you can remember (e.g. `MySecretKey2024` or `MyAdminPass-AgentHub`). The `.env` file is in `.gitignore` and will never be committed.
+> **Keys and tokens are user-defined**: you do not need `openssl` or any random generator. Pick a password you can remember (e.g. `MySecretKey2024` or `MyAdminPass-Muxoo-AgentHub`). The `.env` file is in `.gitignore` and will never be committed.
 
 ### Where accounts come from (Docker ↔ desktop)
 
@@ -155,9 +157,9 @@ The desktop can also register the container as a "self-hosted OpenAI-compatible 
 
 ### Installer
 
-1. Open the [Releases page](https://github.com/MUHUIX/AgentHub/releases/latest)
-2. Download `AgentHub-Setup-x.y.z.exe`
-3. Double-click to install. You can change the install directory; the installer creates an "AgentHub" shortcut on the desktop and in the Start menu
+1. Open the [Releases page](https://github.com/liu3055/Muxoo-AgentHub/releases/latest)
+2. Download `Muxoo-AgentHub-Setup-x.y.z.exe`
+3. Double-click to install. You can change the install directory; the installer creates an "Muxoo-AgentHub" shortcut on the desktop and in the Start menu
 4. After launch the app stays in the system tray — closing the window does not exit. Double-click the tray icon to bring the window back; the right-click menu lets you pause sync and check today's usage
 
 ### Requirements
@@ -168,8 +170,8 @@ The desktop can also register the container as a "self-hosted OpenAI-compatible 
 
 ### Data, updates and backup
 
-- Configuration and most data live in `%APPDATA%\AgentHub`; uninstalling does not remove it
-- Exception: the three "user assets" live in your home directory so you can back them up or commit them directly — Skill Library `~/.agent_skills` (override with `AGENT_SKILLS_HOME`), Memory Hub `~/AgentHub/memory`, Prompt Library `~/AgentHub/prompts`
+- Configuration and most data live in `%APPDATA%\Muxoo-AgentHub`; uninstalling does not remove it
+- Exception: the three "user assets" live in your home directory so you can back them up or commit them directly — Skill Library `~/.agent_skills` (override with `AGENT_SKILLS_HOME`), Memory Hub `~/Muxoo-AgentHub/memory`, Prompt Library `~/Muxoo-AgentHub/prompts`
 - Auto-update: checks GitHub Releases **once an hour** by default. When a new version appears, a red dot shows on the settings gear in the sidebar and on the update button in Settings · General. You can turn the check off in Settings · General
 - The bottom-left "Settings" holds global options (General / WebDAV sync / Sync schedule / Data & backup). Each section also has its own "Configure" button in the top-right corner
 
@@ -211,7 +213,7 @@ Under **Configure · Usage stats** you can toggle each source and point it at a 
 
 Every new agent session forgets your project background, technical decisions and past mistakes. The Memory Hub keeps a local **Markdown memory store**, distils facts worth keeping from conversations, and exposes them to agents over **MCP** — your memory stays a pile of local, readable, diffable md files.
 
-The default store lives in `~/AgentHub/memory`: `projects/<project>/l1/<agent>/<date>.md` holds raw facts, `projects/<project>/l2/...` holds distilled summaries, decisions and knowledge.
+The default store lives in `~/Muxoo-AgentHub/memory`: `projects/<project>/l1/<agent>/<date>.md` holds raw facts, `projects/<project>/l2/...` holds distilled summaries, decisions and knowledge.
 
 ### Pages
 
@@ -293,10 +295,10 @@ Two design points behind **Multi-angle**:
 
 | Content | Location | Synced |
 | --- | --- | --- |
-| Prompt library (one `.md` per prompt) | `~/AgentHub/prompts` | Yes (WebDAV) |
-| Optimize history (last 50) | `%APPDATA%\AgentHub\prompts\history.json` | No, local only |
-| Styles (including custom) | `%APPDATA%\AgentHub\prompts\styles.json` | No, local preference |
-| Online catalogue cache | `%APPDATA%\AgentHub\prompts\catalog` | No, app asset |
+| Prompt library (one `.md` per prompt) | `~/Muxoo-AgentHub/prompts` | Yes (WebDAV) |
+| Optimize history (last 50) | `%APPDATA%\Muxoo-AgentHub\prompts\history.json` | No, local only |
+| Styles (including custom) | `%APPDATA%\Muxoo-AgentHub\prompts\styles.json` | No, local preference |
+| Online catalogue cache | `%APPDATA%\Muxoo-AgentHub\prompts\catalog` | No, app asset |
 
 ### How to use
 
@@ -363,7 +365,7 @@ Each channel's pool, check-in and policies are fully independent: switch channel
 
 > **Two notes on the Qoder channels**
 >
-> - **Inference depends on a locally installed Qoder client**: each request's signature headers and body encoding are produced at runtime by a wasm module bundled with the client and cannot be constructed by hand. AgentHub extracts that capability from the installed client on first use and caches it per version (rebuilt automatically after a client upgrade, no reinstall of AgentHub needed). So **credentials alone, without the client installed, put the account in the pool but cannot send requests** — keep the client installed; the default location, the launcher's default path and custom install paths are all detected.
+> - **Inference depends on a locally installed Qoder client**: each request's signature headers and body encoding are produced at runtime by a wasm module bundled with the client and cannot be constructed by hand. Muxoo-AgentHub extracts that capability from the installed client on first use and caches it per version (rebuilt automatically after a client upgrade, no reinstall of Muxoo-AgentHub needed). So **credentials alone, without the client installed, put the account in the pool but cannot send requests** — keep the client installed; the default location, the launcher's default path and custom install paths are all detected.
 > - **Daily credits**: the button on the pool page is "Claim credits" (100 per day, refreshed at 10:00 UTC+8, valid for 30 days, repeated clicks count as already claimed). The claim endpoint requires the client's own risk-control identity, so the client must be installed. The international free tier excludes DeepSeek / GLM Flash models; a subscription is required to use them.
 
 ### How to use
@@ -453,9 +455,9 @@ Both `Authorization: Bearer <key>` and Anthropic's `x-api-key` header are accept
 
 | Content | Location | Synced |
 | --- | --- | --- |
-| API keys (HMAC + prefix) | `localgw_keys` table in `%APPDATA%\AgentHub\proxy\stats.db` | No (same DB and backup as the rest of the app) |
+| API keys (HMAC + prefix) | `localgw_keys` table in `%APPDATA%\Muxoo-AgentHub\proxy\stats.db` | No (same DB and backup as the rest of the app) |
 | Request log | `localgw_logs` table in the same DB, pruned by `logRetentionDays` | No |
-| Gateway config | the `localgw` block of `%APPDATA%\AgentHub\config.json` | No |
+| Gateway config | the `localgw` block of `%APPDATA%\Muxoo-AgentHub\config.json` | No |
 
 ### How to use
 
@@ -499,10 +501,10 @@ You installed the same skill separately in Codex, Claude Code, ZCode and Cursor,
 Trae's local login state is a ByteCrypto encrypted envelope bound to a device key; a valid file cannot be built externally. The app says so instead of damaging your login state.
 
 **Q: What should I watch with multiple Raccoon accounts?**
-Add them all through AgentHub's **OAuth login**. **Do not click "Log out" in the desktop Raccoon app** — SenseTime's server revokes the old credentials, which invalidates the accounts in your pool.
+Add them all through Muxoo-AgentHub's **OAuth login**. **Do not click "Log out" in the desktop Raccoon app** — SenseTime's server revokes the old credentials, which invalidates the accounts in your pool.
 
 **Q: After syncing the pool to a second machine over WebDAV, a Raccoon account shows "needs re-login".**
-No re-login needed; let it recover. Raccoon's refresh token rotates on every use (each refresh on machine one invalidates the synced copy). Since v1.68.1, a rejected refresh automatically fetches the latest credentials from the other device and retries, and the first machine pushes its fresh copy immediately after its next refresh — so **keep both machines on, with network and WebDAV working, and wait one quota refresh cycle (30 minutes by default)**. Log the same account in only once inside AgentHub: **do not log in again on the second machine via OAuth or the client** — that creates a second session and the server kicks one out, including the first machine. When it really drops, the account bubble explains why (server rejection / concurrent refresh / suspected login elsewhere).
+No re-login needed; let it recover. Raccoon's refresh token rotates on every use (each refresh on machine one invalidates the synced copy). Since v1.68.1, a rejected refresh automatically fetches the latest credentials from the other device and retries, and the first machine pushes its fresh copy immediately after its next refresh — so **keep both machines on, with network and WebDAV working, and wait one quota refresh cycle (30 minutes by default)**. Log the same account in only once inside Muxoo-AgentHub: **do not log in again on the second machine via OAuth or the client** — that creates a second session and the server kicks one out, including the first machine. When it really drops, the account bubble explains why (server rejection / concurrent refresh / suspected login elsewhere).
 
 **Q: Does "Switch to IDE" interrupt the client I'm using?**
 Yes: the app closes the client, writes the login state and reopens it (which is why it always asks first). Save your work before clicking.
@@ -601,7 +603,7 @@ This project needs to read and write account credentials (accessToken / refreshT
 - "Switch to IDE" closes and rewrites the local client's login state; save your work first
 - In Docker form, the credential encryption key (`AGENTHUB_SECRET_KEY`) is the only way to decrypt stored credentials; losing it means losing access to all stored accounts
 - Any loss caused by credential leakage, someone else using your device, misconfiguration or a wrong operation **is borne solely by you, and the author accepts no responsibility**
-- Uninstalling **does not delete** `%APPDATA%\AgentHub`; delete that directory yourself if you want it gone
+- Uninstalling **does not delete** `%APPDATA%\Muxoo-AgentHub`; delete that directory yourself if you want it gone
 
 ### 5. No warranty and rights notice
 
@@ -616,7 +618,9 @@ This project is provided "AS IS", and the author **makes no express or implied w
 
 ## Author
 
-**沐晖** (GitHub: [@MUHUIX](https://github.com/MUHUIX))
+**沐夏** (GitHub: [@liu3055](https://github.com/liu3055))
+
+This project is a secondary modification and continued update of the open-source **AgentHub** project; the original copyright and attribution are retained in [LICENSE](./LICENSE), and copyright for the secondary modifications belongs to 沐夏.
 
 ## License
 
@@ -631,7 +635,7 @@ The two parts are **inseparable** and together form the complete licence and usa
 
 Commercial use requires prior written authorisation from the author. The complete terms (including the full MIT text) are in [LICENSE](./LICENSE).
 
-Copyright (c) 2026 沐晖 (MUHUIX)
+Copyright (c) 2026 沐夏 (liu3055)
 
 ---
 
@@ -661,7 +665,7 @@ If you need to call the relevant model services in production or commercially, u
 
 ### Credential and data risks
 
-Credentials are encrypted with Windows DPAPI before touching disk; pool-sync packages and local backups contain recoverable credentials, and in Docker form `AGENTHUB_SECRET_KEY` is the only key to decrypt them — losing it means losing access to all stored accounts. Uninstalling does **not** delete the data directory (`%APPDATA%\AgentHub`, or the data volume in Docker form); delete it yourself before handing the machine or volume to someone else. Any loss caused by credential leakage, someone else using your device, misconfiguration or a wrong operation **is borne solely by the user**.
+Credentials are encrypted with Windows DPAPI before touching disk; pool-sync packages and local backups contain recoverable credentials, and in Docker form `AGENTHUB_SECRET_KEY` is the only key to decrypt them — losing it means losing access to all stored accounts. Uninstalling does **not** delete the data directory (`%APPDATA%\Muxoo-AgentHub`, or the data volume in Docker form); delete it yourself before handing the machine or volume to someone else. Any loss caused by credential leakage, someone else using your device, misconfiguration or a wrong operation **is borne solely by the user**.
 
 ### No warranty and rights notice
 

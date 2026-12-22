@@ -1,7 +1,7 @@
-/* ===== AgentHub · 提示词库（Prompt Library）=====
-   Copyright (c) 2026 沐晖 (MUHUIX)
-   https://github.com/MUHUIX/AgentHub
-   本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。*/
+/* ===== Muxoo-AgentHub · 提示词库（Prompt Library）=====
+   Copyright (c) 2026 沐夏 (liu3055)
+   https://github.com/liu3055/Muxoo-AgentHub
+   本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。*/
 /* ===== 提示词库模块样式（命名空间 pr- 前缀：规则为全局裸类，靠前缀与其它模块隔离；
    新模块起名请避开 pr- 前缀，勿在本文件外复用这些类名）=====
    设计刻度沿用框架 token：圆角 --r-md/--r-lg、控件高 --ctl-h、间距 --gap-block；主色 --accent。

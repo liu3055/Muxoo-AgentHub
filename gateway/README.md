@@ -1,4 +1,4 @@
-# AgentHub Docker 版（headless：号池管家 + 本地网关 + 提示词库 + 记忆中枢）
+# Muxoo-AgentHub Docker 版（headless：号池管家 + 本地网关 + 提示词库 + 记忆中枢）
 
 > 方案与进度：仓库根 `docs/docker-上线/`。本文件是操作手册，事实以方案文档与代码为准。
 > 不能破的约束：数据目录与桌面版相互独立；对外只提供本地网关（localgw）的 OpenAI / Anthropic 兼容端点，渠道能力通过插件适配。
@@ -61,7 +61,7 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 | `AGENTHUB_DATA_DIR_HOST` | 默认 `../gateway-data` | 宿主数据目录（相对 `gateway/` 解析），容器内挂到 `/data` |
 | `TZ` | 默认 Asia/Shanghai | 签到时刻与日额度重置按本地时间计算 |
 
-> **密钥与令牌都是用户自定义的**：不需要会 `openssl`，也不需要记住随机字符串。选一个你自己记得住的密码即可（比如 `MySecretKey2024` 或 `MyAdminPass-AgentHub`）。`.env` 文件已在 `.gitignore` 中，不会提交到仓库。
+> **密钥与令牌都是用户自定义的**：不需要会 `openssl`，也不需要记住随机字符串。选一个你自己记得住的密码即可（比如 `MySecretKey2024` 或 `MyAdminPass-Muxoo-AgentHub`）。`.env` 文件已在 `.gitignore` 中，不会提交到仓库。
 
 ## 号从哪来（两形态互联）
 
@@ -260,7 +260,7 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 ## 构建
 
 
-`docker build -f gateway/Dockerfile -t agenthub-gateway .`（三阶段：deps → ui 构建 → 运行时 node:22.22.0-bookworm-slim）。
+`docker build -f gateway/Dockerfile -t muxoo-agenthub-gateway .`（三阶段：deps → ui 构建 → 运行时 node:22.22.0-bookworm-slim）。
 国内网络构建可加 `--build-arg NPM_REGISTRY=https://registry.npmmirror.com` 或 `export NPM_REGISTRY=...`。
 
 ## 待实机验证与已知限制（本机无 Docker CLI，如实标注）
@@ -269,14 +269,14 @@ docker compose --env-file gateway/.env -f gateway/docker-compose.yml up -d --bui
 
 本机只能给静态与 headless 证据，下列项**没有一项被声称"已验证"**：
 
-1. `docker compose -f gateway/docker-compose.yml up -d --build` → `docker inspect --format '{{.State.Health.Status}}' agenthub-gateway` = `healthy`。
+1. `docker compose -f gateway/docker-compose.yml up -d --build` → `docker inspect --format '{{.State.Health.Status}}' muxoo-agenthub-gateway` = `healthy`。
 2. 安全闸四态在真容器网络里的表现（②态"宿主映射不可达而容器内可达"尤其要看 DNAT 行为）。
    注：`.github/workflows/docker.yml` 的冒烟步骤已经在 CI 里跑 A/B/C 三态断言，
    那属于"有 Docker 的执行环境"，但它不等于你的 NAS/群晖机型已验证。
 3. `memory` 上限是否够用：**未实测 RSS**。两份 compose 取值不同是有意的 ——
    `gateway/` 那份（开发/现场 build）留 `512M`，`deploy/compose.yml`（用户部署）取 `1G`，
    因为插件子进程与容器共享同一 cgroup（专项 §S7 / R4），512M 下 OOM 会连坐主进程。
-   收紧或放宽请在目标机跑 `docker stats agenthub-gateway` 取曲线后再定，不要照抄数字。
+   收紧或放宽请在目标机跑 `docker stats muxoo-agenthub-gateway` 取曲线后再定，不要照抄数字。
 4. 容器内 `spawn` 插件子进程在 `tini` 作 PID 1 下的信号传递与优雅停机（专项 §八 V3）。
 5. bind mount 下 `plugin-trust.json` / `plugins.json` 的 `0o600` + rename 写入权限（专项 §八 V4）。
 

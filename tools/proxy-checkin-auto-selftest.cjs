@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -17,7 +17,7 @@ if (process.argv[2]) process.env.AGENTHUB_DATA_DIR = process.argv[2];
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-// 未传沙箱目录时自建（此前不传就直接跑在真实 %APPDATA%\AgentHub 上：既会被真实账号数据
+// 未传沙箱目录时自建（此前不传就直接跑在真实 %APPDATA%\Muxoo-AgentHub 上：既会被真实账号数据
 // 顶掉「无记录账号 checkin 为 null」断言，又会在真实库里增删测试账号）
 if (!process.env.AGENTHUB_DATA_DIR) {
   process.env.AGENTHUB_DATA_DIR = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "ah-checkin-auto-"));

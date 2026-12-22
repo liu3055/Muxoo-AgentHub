@@ -55,7 +55,7 @@ ls -ld /volume1/docker/agenthub/data
    - 路径：选 `docker/agenthub/deploy`（**必须选到含 `compose.yml` 的那一层**）
    - 「使用新的容器组」保持默认；来源选「现有 Docker Compose 项目路径」
    - 下一步直到完成，DSM 会自动 `pull` 镜像并 `up -d`
-4. **看健康**：容器列表里 `agenthub-gateway` 应显示**运行中**；
+4. **看健康**：容器列表里 `muxoo-agenthub-gateway` 应显示**运行中**；
    稍等约 15-30 秒（HEALTHCHECK 的 start-period）后健康状态转成 **healthy**。
    若显示 unhealthy，先看容器日志（点容器 → 日志），不要先重启。
 5. **打开控制台**：`http://<NAS-IP>:19528/`，输入 `AGENTHUB_ADMIN_TOKEN`。
@@ -66,8 +66,8 @@ ls -ld /volume1/docker/agenthub/data
 
 ## B：手动建容器（不推荐，仅作应急）
 
-Container Manager → **容器** → **新增** → 搜索/选择 `muhuix/agenthub-gateway`（
-完整路径是 `ghcr.io/muhuix/agenthub-gateway`，**GHCR 的命名空间一律小写**：仓库主是 `MUHUIX`，
+Container Manager → **容器** → **新增** → 搜索/选择 `liu3055/muxoo-agenthub-gateway`（
+完整路径是 `ghcr.io/liu3055/muxoo-agenthub-gateway`，**GHCR 的命名空间一律小写**：仓库主是 `liu3055`，
 但镜像名在 `docker.yml` 里显式 `tr '[:upper:]' '[:lower:]'` 过一遍，搜大写搜不到东西。
 公共镜像匿名可拉，「注册表」里加 `ghcr.io` 时不必填账号）→ 向导：
 

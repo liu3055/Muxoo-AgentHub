@@ -298,10 +298,10 @@ function compatReason(m) {
   if (!ctx) return "";
   const appVersion = ctx.app.getVersion();
   if (m.minAppVersion && compareVersion(appVersion, m.minAppVersion) < 0) {
-    return `需要 AgentHub >= ${m.minAppVersion}`;
+    return `需要 Muxoo-AgentHub >= ${m.minAppVersion}`;
   }
   if (m.maxAppVersion && compareVersion(appVersion, m.maxAppVersion) > 0) {
-    return `仅支持 AgentHub <= ${m.maxAppVersion}`;
+    return `仅支持 Muxoo-AgentHub <= ${m.maxAppVersion}`;
   }
   return "";
 }

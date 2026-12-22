@@ -1,23 +1,23 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 桥的 runtime 定位自测：tools/mcp-memory-server.cjs 靠候选目录找 memory-runtime.json，
 // 而桌面端把它写在 Electron 的 userData 下——目录名大小写随运行方式变（源码运行小写 agenthub、
-// 安装版大写 AgentHub，Linux 的 config 根目录还会跟随 XDG_CONFIG_HOME）。本自测在沙箱 HOME 里
+// 安装版大写 Muxoo-AgentHub，Linux 的 config 根目录还会跟随 XDG_CONFIG_HOME）。本自测在沙箱 HOME 里
 // 逐个摆出这些布局，用假本地服务验证桥确实找到文件并握手成功；再验证一个都没有时报错且点名查过的路径。
 // 用法：node tools/memory-runtime-path-selftest.cjs（纯 Node，不需要 Electron，也不需要桌面端在跑）
 "use strict";
@@ -30,7 +30,7 @@ const { spawn } = require("child_process");
 
 const BRIDGE = path.join(__dirname, "mcp-memory-server.cjs");
 const TOKEN = "selftest-token-0123456789abcdef";
-const OFFLINE_HINT = "AgentHub 未运行";
+const OFFLINE_HINT = "Muxoo-AgentHub 未运行";
 
 let pass = 0;
 let failCount = 0;
@@ -135,11 +135,11 @@ function main() {
 
     const cases = [
       { name: "源码运行：~/.config/agenthub（小写）", dir: path.join(home, ".config", "agenthub"), env: {}, found: true },
-      { name: "安装版：~/.config/AgentHub（大写）", dir: path.join(home, ".config", "AgentHub"), env: {}, found: true },
+      { name: "安装版：~/.config/Muxoo-AgentHub（大写）", dir: path.join(home, ".config", "Muxoo-AgentHub"), env: {}, found: true },
       { name: "XDG_CONFIG_HOME 覆盖：$XDG_CONFIG_HOME/agenthub", dir: path.join(xdg, "agenthub"), env: () => ({ XDG_CONFIG_HOME: xdg }), found: true },
       { name: "macOS 源码运行：~/Library/Application Support/agenthub", dir: path.join(home, "Library", "Application Support", "agenthub"), env: {}, found: true },
       { name: "Windows：%APPDATA%\\agenthub（小写）", dir: path.join(appData, "agenthub"), env: {}, found: true },
-      { name: "Windows：%APPDATA%\\AgentHub（大写）", dir: path.join(appData, "AgentHub"), env: {}, found: true },
+      { name: "Windows：%APPDATA%\\Muxoo-AgentHub（大写）", dir: path.join(appData, "Muxoo-AgentHub"), env: {}, found: true },
       { name: "AGENTHUB_DATA_DIR 显式指定", dir: customData, env: () => ({ AGENTHUB_DATA_DIR: customData }), found: true },
       { name: "盘上没有任何 runtime 文件", dir: null, env: {}, found: false },
     ];
@@ -167,7 +167,7 @@ function main() {
         check("stderr 记下实际采用的 runtime 文件", sameFile, `桥报的是 ${logged || "(无)"}，用例写的是 ${used}`);
       } else {
         check("无 runtime 时返回未运行而非崩溃", res.ok && res.isError === true && res.text.includes(OFFLINE_HINT), JSON.stringify({ ok: res.ok, isError: res.isError, text: res.text }));
-        check("stderr 点名查找过的候选路径", res.stderr.includes(path.join(".config", "agenthub", "memory-runtime.json")) && res.stderr.includes("AgentHub"), res.stderr.trim().split("\n").slice(-1)[0] || "(stderr 为空)");
+        check("stderr 点名查找过的候选路径", res.stderr.includes(path.join(".config", "agenthub", "memory-runtime.json")) && res.stderr.includes("Muxoo-AgentHub"), res.stderr.trim().split("\n").slice(-1)[0] || "(stderr 为空)");
         check("未命中时不误调本地服务", calls.length === 0, JSON.stringify(calls));
       }
     }

@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -171,8 +171,11 @@ onBeforeUnmount(() => { if (doubaoTimer) clearInterval(doubaoTimer); });
 
 
 onMounted(() => {
-  if (activeSourceEnabled.value) usage.loadOverview();
-  app.refreshProgress();
+  // 首帧之后再拉全量总览：getSummary/getDevices 在主进程是同步 SQLite 查询，立即发起会挡住切页绘制帧
+  setTimeout(() => {
+    if (app.activePage === "overview" && activeSourceEnabled.value) usage.loadOverview();
+    app.refreshProgress();
+  }, 100);
 });
 
 watch(() => app.totalMode, () => {
@@ -191,8 +194,17 @@ watch(() => app.sync.running, (now) => {
 });
 
 // 在计费规则页改价/导入后切回总览时刷新（费用字段随价格版本重算，视图常驻需手动触发）
+// 切回总览：缓存尚新（60s 内）不重复全量拉取；确需刷新也延后到首帧之后，
+// 避免 365 格热力图 + 趋势/明细的重新渲染挤在点击那一帧（实测同步长任务约 80ms）
+let lastNavOverviewAt = 0;
 watch(() => app.activePage, (p) => {
-  if (p === "overview" && activeSourceEnabled.value) usage.loadOverview();
+  if (p !== "overview" || !activeSourceEnabled.value) return;
+  const now = Date.now();
+  if (now - lastNavOverviewAt < 60000) return;
+  lastNavOverviewAt = now;
+  setTimeout(() => {
+    if (app.activePage === "overview" && activeSourceEnabled.value) usage.loadOverview();
+  }, 120);
 });
 
 async function changeRange(days: number) {

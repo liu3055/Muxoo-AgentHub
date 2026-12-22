@@ -1,15 +1,15 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 // 配置读写（Node 主进程侧）：框架配置（主题 / 模块顺序）与技能仓库配置（工具 / WebDAV / 调度）
-// 统一落在 Windows 惯例的用户应用数据目录（Electron userData = %APPDATA%\AgentHub），
+// 统一落在 Windows 惯例的用户应用数据目录（Electron userData = %APPDATA%\Muxoo-AgentHub），
 // 深合并默认值，临时文件原子落盘；WebDAV 密码用系统级密钥加密存储。
 // AGENT_SKILLS_HOME 环境变量可把中央技能仓库指到临时目录（自测脚本用），默认 ~/.agent_skills
 "use strict";
@@ -89,11 +89,11 @@ function decryptSecret(stored) {
   }
 }
 
-/** 数据目录：Electron 用 userData（%APPDATA%\AgentHub，目录名由 main.cjs 的 setName 决定）；
- *  纯 Node 环境退回 %APPDATA%\AgentHub（无则用户主目录），保证脚本直跑与主进程读同一份配置。
+/** 数据目录：Electron 用 userData（%APPDATA%\Muxoo-AgentHub，目录名由 main.cjs 的 setName 决定）；
+ *  纯 Node 环境退回 %APPDATA%\Muxoo-AgentHub（无则用户主目录），保证脚本直跑与主进程读同一份配置。
  *  AGENTHUB_DATA_DIR 显式指定时始终优先：自测脚本的沙箱钩子（不设即无感，生产零影响） */
 function dataDir() {
-  const dir = process.env.AGENTHUB_DATA_DIR || (electronApp ? electronApp.getPath("userData") : path.join(process.env.APPDATA || os.homedir(), "AgentHub"));
+  const dir = process.env.AGENTHUB_DATA_DIR || (electronApp ? electronApp.getPath("userData") : path.join(process.env.APPDATA || os.homedir(), "Muxoo-AgentHub"));
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }
@@ -124,11 +124,10 @@ function defaultConfig() {
   return {
     theme: "dark",
     // 界面动效总开关（装饰层，默认开启）；粒子尘场 / 光池追随是它的两个独立子开关，默认关闭
-    // （两者是背景层最吃性能的两项，开启前设置页会给性能提示）；个性化鼠标样式默认开启
+    // （两者是背景层最吃性能的两项，开启前设置页会提示）
     fx: true,
     fxParticles: false,
     fxPools: false,
-    fxCursor: true,
     // 左栏四大模块的显示顺序（用户在「设置 · 个性化」中调整）
     /** 远程网关实例（桌面连远程 Docker 版）：tokenEnc 以 enc:v1: 加密落盘，列表接口只回 hasToken */
     remoteTargets: [],
@@ -216,11 +215,11 @@ function defaultConfig() {
     // ===== 记忆中枢（模块自带配置在 <仓库>/config/memory.config.json，此处只放框架指针） =====
     memory: {
       enabled: true,
-      rootDir: "",   // 空 = 默认 <用户文件夹>/AgentHub/memory
+      rootDir: "",   // 空 = 默认 <用户文件夹>/Muxoo-AgentHub/memory
     },
     // ===== 提示词库（第三板块）=====
     // 库目录（用户资产，参与 WebDAV 同步）与「本机偏好目录」（风格 / 优化历史，不参与同步）
-    // 是两处不同的位置：前者在 ~/AgentHub/prompts，后者在 userData/prompts，勿混用。
+    // 是两处不同的位置：前者在 ~/Muxoo-AgentHub/prompts，后者在 userData/prompts，勿混用。
     prompts: {
       // —— 同步 ——
       syncAuto: true,              // 自动同步默认开（用户确认）
@@ -229,7 +228,7 @@ function defaultConfig() {
       onDeleteConflict: "tombstone", // 一边删一边改时：tombstone=保留删除 | keep-modified=保留修改
       syncVersions: true,          // 版本历史是否随同步上传
       // —— 库 ——
-      rootDir: "",                 // 空 = 默认 <用户文件夹>/AgentHub/prompts（与 memory 同父目录）
+      rootDir: "",                 // 空 = 默认 <用户文件夹>/Muxoo-AgentHub/prompts（与 memory 同父目录）
       versionKeep: 20,             // 每条保留的版本数上限
       trashDays: 30,               // 回收站保留天数
       itemMaxKB: 1024,             // 单条正文上限（KB）
@@ -487,8 +486,8 @@ function normalizePrompts(p) {
   };
 }
 
-/** 提示词库目录（用户资产，参与 WebDAV 同步）：默认 <用户文件夹>/AgentHub/prompts。
- *  与记忆中枢 <用户文件夹>/AgentHub/memory 同父目录，便于用户统一备份。 */
+/** 提示词库目录（用户资产，参与 WebDAV 同步）：默认 <用户文件夹>/Muxoo-AgentHub/prompts。
+ *  与记忆中枢 <用户文件夹>/Muxoo-AgentHub/memory 同父目录，便于用户统一备份。 */
 function promptsLibDir() {
   let custom = "";
   try {
@@ -496,7 +495,7 @@ function promptsLibDir() {
   } catch { /* 配置读不出来时用默认目录，不让调用方拿到空路径 */ }
   const dir = custom && custom.trim()
     ? path.resolve(custom.trim())
-    : path.join(os.homedir(), "AgentHub", "prompts");
+    : path.join(os.homedir(), "Muxoo-AgentHub", "prompts");
   fs.mkdirSync(dir, { recursive: true });
   return dir;
 }

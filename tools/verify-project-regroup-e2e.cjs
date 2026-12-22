@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -30,7 +30,7 @@ function check(name, cond, extra) {
 }
 
 async function main() {
-  const realIndex = path.join(os.homedir(), "AgentHub", "memory", "projects", "_index.json");
+  const realIndex = path.join(os.homedir(), "Muxoo-AgentHub", "memory", "projects", "_index.json");
   if (!fs.existsSync(realIndex)) {
     console.log("跳过：本机没有真实台账（projects/_index.json）");
     return;
@@ -51,17 +51,17 @@ async function main() {
   const card = (slug) => (svc.projects().projects || []).find((p) => p.slug === slug);
   const byName = (name) => (svc.projects().projects || []).filter((p) => p.name === name);
 
-  check("同一仓库的两张 AgentHub 卡同名", byName("AgentHub").length === 2, JSON.stringify(byName("AgentHub").map((p) => p.slug)));
+  check("同一仓库的两张 Muxoo-AgentHub 卡同名", byName("Muxoo-AgentHub").length === 2, JSON.stringify(byName("Muxoo-AgentHub").map((p) => p.slug)));
   check("AgentDrove 两张卡同名", byName("AgentDrove").length === 2, JSON.stringify(byName("AgentDrove").map((p) => p.slug)));
   check("机器串形态的名字不再等于 slug（中文项目名保留原样是正常的）",
     (svc.projects().projects || []).every((p) => !p.name || p.name !== p.slug || !String(p.slug).includes("--")),
     JSON.stringify((svc.projects().projects || []).filter((p) => p.name === p.slug && String(p.slug).includes("--")).map((p) => p.slug)));
 
-  const agenthub = card("huidada1--agenthub");
-  check("gitUrl 已回填（github.com/HUIdada1/AgentHub）", !!agenthub && agenthub.gitUrl === "github.com/HUIdada1/AgentHub", JSON.stringify(agenthub && agenthub.gitUrl));
+  const agenthub = card("liu3055--agenthub");
+  check("gitUrl 已回填（github.com/liu3055/Muxoo-AgentHub）", !!agenthub && agenthub.gitUrl === "github.com/liu3055/Muxoo-AgentHub", JSON.stringify(agenthub && agenthub.gitUrl));
   const alias = card("agenthub");
-  check("无远程卡片继承到 gitUrl（同仓库）", !!alias && alias.gitUrl === "github.com/HUIdada1/AgentHub", JSON.stringify(alias && alias.gitUrl));
-  check("无远程卡片继承到 remotes", !!alias && (alias.remotes || []).includes("HUIdada1/AgentHub"), JSON.stringify(alias && alias.remotes));
+  check("无远程卡片继承到 gitUrl（同仓库）", !!alias && alias.gitUrl === "github.com/liu3055/Muxoo-AgentHub", JSON.stringify(alias && alias.gitUrl));
+  check("无远程卡片继承到 remotes", !!alias && (alias.remotes || []).includes("liu3055/Muxoo-AgentHub"), JSON.stringify(alias && alias.remotes));
   check("其它有本地路径的项目也拿到 gitUrl",
     (svc.projects().projects || []).filter((p) => (p.localPaths || []).length).every((p) => !!p.gitUrl || (p.remotes || []).length === 0),
     JSON.stringify((svc.projects().projects || []).filter((p) => (p.localPaths || []).length && !p.gitUrl).map((p) => p.slug)));

@@ -6,7 +6,7 @@ const semver = require("semver");
 
 const ID = /^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$/;
 const SHA256 = /^[a-f0-9]{64}$/;
-const DOMAIN = "AgentHub plugin package\u0000schema2\u0000sorted-json-v1\u0000";
+const DOMAIN = "Muxoo-AgentHub plugin package\u0000schema2\u0000sorted-json-v1\u0000";
 const MAX_FILES = 4096;
 function check(condition, message) { if (!condition) throw new Error(message); }
 function record(value) { return value !== null && typeof value === "object" && !Array.isArray(value); }

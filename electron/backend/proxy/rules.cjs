@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-21
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -458,7 +458,7 @@ const DEFAULTS = {
       // ===== 鉴权面（OAuth 2.0 + OIDC，2026-10-06 端到端实测） =====
       // 官方文档 https://modelscope.cn/docs/accounts/oauth；元数据 /.well-known/openid-configuration
       // 关键实测：① 动态注册（RFC 7591）POST /oauth/register 只需 client_name+redirect_uris
-      //              即返回 client_id/client_secret，**无需鉴权** → AgentHub 可全自动注册
+      //              即返回 client_id/client_secret，**无需鉴权** → Muxoo-AgentHub 可全自动注册
       //           ② access_token 前缀 ms_oauth、475 字符、有效期 30 天
       //           ③ refresh_token **一次性轮换**（用后失效）→ 续期成功必须立即持久化新 refresh
       //           ④ OAuth 错误以 **HTTP 200 + body.error** 返回（如 invalid_grant）
@@ -1000,7 +1000,7 @@ function migrateFile(file, cur) {
  *
  * 为什么必须有这一步：上面的 `mergeMissing()` 只补「用户文件里缺失的键」，**已有值一律不动**
  * （这是刻意的——保护用户自定义）。于是「内置默认值本身被修正」这类更新，在**已经跑过一次
- * AgentHub 的机器**上永远不生效，只能删文件重来。本次客户端实测版本对齐正属于这一类。
+ * Muxoo-AgentHub 的机器**上永远不生效，只能删文件重来。本次客户端实测版本对齐正属于这一类。
  *
  * 安全边界（不破坏上面那条保护）：
  *   · 只对下面**明确列出的键**生效，其它键一概不碰；

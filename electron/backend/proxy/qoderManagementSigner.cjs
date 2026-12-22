@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -254,7 +254,7 @@ function smokePatchedModule(file) {
         "  process.exit(8);",
         "}",
     ].join("\n");
-    // Electron 主进程里 process.execPath 是 AgentHub.exe，必须用 ELECTRON_RUN_AS_NODE 以 Node 模式跑。
+    // Electron 主进程里 process.execPath 是 Muxoo-AgentHub.exe，必须用 ELECTRON_RUN_AS_NODE 以 Node 模式跑。
     const r = spawnSync(process.execPath, ["--input-type=module", "-e", code, pathToFileURL(file).href], {
         env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" },
         timeout: 20000,

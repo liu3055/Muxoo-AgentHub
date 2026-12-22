@@ -1,15 +1,15 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-23
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
 <!-- 顶部通栏横条（替代原生标题栏 + 原来左右两张卡片）：
-     左 = 品牌（logo + AgentHub），右 = 全局操作（版本 / 作者 / Star / 主题 / 设置 + 窗口三键）。
+     左 = 品牌（logo + Muxoo-AgentHub），右 = 全局操作（版本 / 作者 / Star / 主题 / 设置 + 窗口三键）。
      不是卡片：无圆角、无毛玻璃底，只有一条发丝下边线；贴住窗口顶端，左右通到边缘。
      Electron 下整条是拖拽把手，里面的按钮由 TopBarActions 自己声明 no-drag -->
 <script setup lang="ts">
@@ -20,8 +20,8 @@ import logoUrl from "../assets/logo.png";
 <template>
   <header class="app-topbar glass">
     <div class="tb-brand">
-      <img class="tb-logo" :src="logoUrl" alt="AgentHub" />
-      <span class="tb-name">AgentHub</span>
+      <img class="tb-logo" :src="logoUrl" alt="Muxoo-AgentHub" />
+      <span class="tb-name">Muxoo-AgentHub</span>
     </div>
     <TopBarActions />
   </header>

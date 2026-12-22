@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -54,12 +54,10 @@ function mergeConfigDeep<T>(base: T, patch: unknown): T {
 // 浏览器 mock / 后端加载失败时的兜底默认值；后端权威默认值见 electron/backend/config.cjs
 const defaultConfig: AppConfig = {
   theme: "dark",
-  // 动效默认开启（装饰层默认体验）；粒子尘场 / 光池追随默认关闭（背景层最吃性能的两项），
-  // 个性化鼠标样式默认开启（轻量；保持老用户升级后液滴光标不断档）
+  // 动效默认开启（装饰层默认体验）；粒子尘场 / 光池追随默认关闭（背景层最吃性能的两项）
   fx: true,
   fxParticles: false,
   fxPools: false,
-  fxCursor: true,
   // moduleOrder 直接由 MODULES 派生：MODULES 里新增板块（如 prompts）时这里自动带上，
   // 不需要再手工补一份顺序，避免两处清单不同步导致新板块在左栏「不存在」。
   // ⚠️ 只派生桌面板块：Web 专属板块（服务总览 / 用量中心 / 插件）不进这份持久化清单，
@@ -406,11 +404,10 @@ export const useAppStore = defineStore("app", {
       }
       this.applyTheme(this.config.theme);
       // 界面动效默认开启：只有显式存的 false 才关（旧配置无此字段时跟随新默认）；
-      // 粒子 / 光池默认关、显式 true 才开；鼠标样式默认开、显式 false 才关
+      // 粒子 / 光池默认关、显式 true 才开
       this.applyFx(this.config.fx !== false);
       this.applyFxParticles(this.config.fxParticles === true);
       this.applyFxPools(this.config.fxPools === true);
-      this.applyFxCursor(this.config.fxCursor !== false);
       this.loaded = true;
       // 工具显示名全局一份；启动即拉取，设置保存后 refreshTools 刷新
       this.toolMeta = (await api.listTools().catch(() => null)) || [];
@@ -506,8 +503,7 @@ export const useAppStore = defineStore("app", {
       this.save();
     },
     /** 界面动效总开关（仅展示层）的即时应用：html.fx-off 供 CSS 压停装饰动画；
-        localStorage 镜像供 main.ts 在配置异步加载前同步判定是否安装液滴光标，
-        关闭动效的用户冷启动不闪系统箭头 */
+        localStorage 镜像供 main.ts 在配置异步加载前同步判定首帧动效态 */
     applyFx(on: boolean) {
       this.config.fx = on;
       document.documentElement.classList.toggle("fx-off", !on);
@@ -531,7 +527,7 @@ export const useAppStore = defineStore("app", {
       this.applyFxParticles(on);
       this.save();
     },
-    /** 光池追随子开关（与粒子、鼠标样式互相独立）：一类是鼠标互动光影——
+    /** 光池追随子开关（与粒子互相独立）：一类是鼠标互动光影——
         光池、玻璃反光、卡片聚光、背景光标视差；html.fx-pools-off 隐藏相关图层 */
     applyFxPools(on: boolean) {
       this.config.fxPools = on;
@@ -541,17 +537,6 @@ export const useAppStore = defineStore("app", {
     setFxPools(on: boolean) {
       if (this.config.fxPools === on) return;
       this.applyFxPools(on);
-      this.save();
-    },
-    /** 个性化鼠标样式子开关（液滴光标 + 点击涟漪，默认开启）：只写配置与镜像，
-        DOM 侧由 App.vue 的 watch 调 setCursorFX 装卸（与总开关联动） */
-    applyFxCursor(on: boolean) {
-      this.config.fxCursor = on;
-      mirrorFx("agenthub.fxCursor", on);
-    },
-    setFxCursor(on: boolean) {
-      if (this.config.fxCursor === on) return;
-      this.applyFxCursor(on);
       this.save();
     },
     /** 把当前停留位置写进 localStorage 镜像（轻量模式销毁界面后唤回时据此恢复）。

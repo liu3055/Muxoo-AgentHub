@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -101,6 +101,8 @@ function refreshStatsForEnabled(only?: string) {
 }
 onMounted(async () => {
   refreshStatsForEnabled();
+  const initNow = Date.now();
+  for (const k of ["proxy", "skills", "sync", "memory", "prompts", "localgw"]) sidebarStatAt[k] = initNow;
   // 网关启停/号池同步都经 app:event 广播：侧栏卡片只订阅不轮询。
   // 原来只在切模块时刷一次，本模块内点「启动服务」后卡片会一直停在「网关未启动」
   offProxyEvent = api.onUpdateEvent((e) => {
@@ -140,25 +142,30 @@ onUnmounted(() => {
   scheduleLocalgwRefresh.cancel();
 });
 // 切模块时刷新对应板块的实时统计（号池可能刚被同步 / 技能刚被收纳 / 用量刚落库）
-watch(
-  () => app.activeModule,
-  (m) => {
-    if (m === "proxy") {
-      refreshChannels();
-      refreshProxyMeta();
-    } else if (m === "skills") {
-      refreshSkillsStats();
-    } else if (m === "sync") {
-      ensureUsageSummary(true);
-    } else if (m === "memory") {
-      refreshMemoryStats();
-    } else if (m === "prompts") {
-      refreshPromptsStats();
-    } else if (m === "localgw") {
-      refreshLocalgwStats();
-    }
+// 切模块刷侧栏统计的节流：各统计 IPC 的查询耗时 5~90ms（如 proxy_pool 约 0.1s），
+// 快速来回切模块时没必要每次都重打；事件驱动的实时刷新仍走各自的 schedule*
+const SIDEBAR_STAT_TTL_MS = 60000;
+const sidebarStatAt: Record<string, number> = {};
+function refreshSidebarForModule(m: string) {
+  const now = Date.now();
+  if (now - (sidebarStatAt[m] || 0) < SIDEBAR_STAT_TTL_MS) return;
+  sidebarStatAt[m] = now;
+  if (m === "proxy") {
+    refreshChannels();
+    refreshProxyMeta();
+  } else if (m === "skills") {
+    refreshSkillsStats();
+  } else if (m === "sync") {
+    ensureUsageSummary();
+  } else if (m === "memory") {
+    refreshMemoryStats();
+  } else if (m === "prompts") {
+    refreshPromptsStats();
+  } else if (m === "localgw") {
+    refreshLocalgwStats();
   }
-);
+}
+watch(() => app.activeModule, (m) => refreshSidebarForModule(m));
 
 // ===== 技能仓库 · 轻量真实统计（manifest / 冲突 / 工具目录一层列表，不做全量哈希） =====
 const skillsStats = ref<api.SkillsSideStats | null>(null);

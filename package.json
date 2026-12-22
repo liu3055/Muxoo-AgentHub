@@ -1,8 +1,8 @@
 {
-  "name": "agenthub",
-  "version": "2.10.6",
-  "description": "AgentHub —— Agent中控台：技能仓库 / 用量统计 / 号池管家 / 记忆中枢 / 提示词库 / 本地网关",
-  "author": "沐晖",
+  "name": "muxoo-agenthub",
+  "version": "2.10.7",
+  "description": "Muxoo-AgentHub —— Agent中控台：技能仓库 / 用量统计 / 号池管家 / 记忆中枢 / 提示词库 / 本地网关（基于开源 AgentHub 二次开发）",
+  "author": "沐夏",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "main": "electron/main.cjs",
@@ -54,8 +54,8 @@
     "node": ">=22.5"
   },
   "build": {
-    "appId": "com.huidada1.agenthub",
-    "productName": "AgentHub",
+    "appId": "com.liu3055.muxoo-agenthub",
+    "productName": "Muxoo-AgentHub",
     "electronDist": "node_modules/electron/dist",
     "directories": {
       "output": "release",
@@ -64,8 +64,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "MUHUIX",
-        "repo": "AgentHub",
+        "owner": "liu3055",
+        "repo": "Muxoo-AgentHub",
         "releaseType": "release"
       }
     ],
@@ -125,7 +125,8 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "AgentHub"
-    }
+      "shortcutName": "Muxoo-AgentHub"
+    },
+    "artifactName": "Muxoo-AgentHub-Setup-${version}.${ext}"
   }
 }

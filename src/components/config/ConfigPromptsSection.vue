@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-23
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -225,7 +225,7 @@ onMounted(async () => {
     <!-- ② 提示词库 -->
     <template v-else-if="tab === 'library'">
       <div class="pr-field-row">
-        <div><div class="f-label">库根目录</div><div class="f-desc">默认 <code>~/AgentHub/prompts</code>；留空恢复默认。库目录参与同步，本机偏好（风格/历史）不在此目录</div></div>
+        <div><div class="f-label">库根目录</div><div class="f-desc">默认 <code>~/Muxoo-AgentHub/prompts</code>；留空恢复默认。库目录参与同步，本机偏好（风格/历史）不在此目录</div></div>
         <div class="f-ctl">
           <el-input v-model="libDir" placeholder="留空使用默认目录" style="width: 320px" />
           <el-button size="small" @click="saveDir">保存</el-button>

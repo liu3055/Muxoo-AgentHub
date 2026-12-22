@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 自测脚本（P0 全链路）：分词、写入、索引、检索、失效、回收站、项目归类、digest。
@@ -59,8 +59,8 @@ async function main() {
 
   // 项目 slug 会被 sanitizeSlug 做大小写折叠（NTFS 不区分大小写，见 layout.cjs）：写入时给展示名，
   // 落盘目录 / 检索过滤 / 台账 slug 一律用折叠后的 slug
-  const PROJ = "MUHUIX--AgentHub";
-  const PROJ_SLUG = "muhuix--agenthub";
+  const PROJ = "liu3055--Muxoo-AgentHub";
+  const PROJ_SLUG = "liu3055--muxoo-agenthub";
 
   console.log(`[2] 写入与归类`);
   const w1 = await svc.writeMemory({
@@ -123,7 +123,7 @@ async function main() {
   const w4 = await svc.writeMemory({
     title: "索引改用 SQLite FTS5（修正）",
     body: "修正上一版决定：不再用 LIKE 模糊查询，改用 FTS5。",
-    type: "decision", layer: "l2", agent: "zcode", project: "MUHUIX--AgentHub",
+    type: "decision", layer: "l2", agent: "zcode", project: "liu3055--Muxoo-AgentHub",
     supersedes: [w1.id],
   });
   const old = svc.getById(w1.id);

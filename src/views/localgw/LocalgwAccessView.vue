@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-28
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
       此注释为版权与授权声明，禁止删除。
@@ -226,7 +226,7 @@ const clients = computed(() => {
       tag: "OpenAI 兼容",
       path: "~/.continue/config.json",
       desc: "开源全能 AI 编码伴侣，支持智能补全与侧边栏对话。",
-      snippet: `"models": [{\n  "title": "AgentHub 本地网关",\n  "provider": "openai",\n  "model": "${exampleModel.value}",\n  "apiBase": "${base.value}",\n  "apiKey": "${key}"\n}]`,
+      snippet: `"models": [{\n  "title": "Muxoo-AgentHub 本地网关",\n  "provider": "openai",\n  "model": "${exampleModel.value}",\n  "apiBase": "${base.value}",\n  "apiKey": "${key}"\n}]`,
       tip: "也可以在 Continue 的快捷配置菜单选择 OpenAI Provider，填入上述 Base URL 与 Key。",
     },
     {
@@ -279,7 +279,7 @@ const faqs = [
   },
   {
     q: "如何在局域网内的手机或其他电脑上访问本地网关？",
-    a: "1) 打开 AgentHub「设置 · 本地网关」，将「绑定地址」从 127.0.0.1 修改为 0.0.0.0 并重启网关；\n2) 在 Windows 防火墙中放行本网关端口（默认 9527）；\n3) 在其他设备的客户端填入本机的局域网 IP（如 http://192.168.1.100:9527/v1）。",
+    a: "1) 打开 Muxoo-AgentHub「设置 · 本地网关」，将「绑定地址」从 127.0.0.1 修改为 0.0.0.0 并重启网关；\n2) 在 Windows 防火墙中放行本网关端口（默认 9527）；\n3) 在其他设备的客户端填入本机的局域网 IP（如 http://192.168.1.100:9527/v1）。",
   },
   {
     q: "WSL2 或 Docker 容器内如何连接宿主机的本地网关？",

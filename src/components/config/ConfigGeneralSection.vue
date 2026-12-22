@@ -85,7 +85,7 @@ async function toggleFx(v: string | number | boolean | undefined) {
   }
   try {
     await ElMessageBox.confirm(
-      "液滴鼠标、玻璃反光、滚动渐入等装饰效果会持续占用显卡与 CPU，电脑配置较低时部分界面可能出现卡顿。",
+      "玻璃反光、滚动渐入等装饰效果会持续占用显卡与 CPU，电脑配置较低时部分界面可能出现卡顿。",
       "开启界面动效？",
       { confirmButtonText: "开启动效", cancelButtonText: "暂不开启", type: "warning" }
     );
@@ -130,12 +130,6 @@ async function togglePools(v: string | number | boolean | undefined) {
     return; // 用户取消：不开启
   }
   app.setFxPools(true);
-}
-
-/** 个性化鼠标样式子开关（液滴光标，默认开启）：轻量装饰、开关即时生效，无需性能确认 */
-function toggleCursor(v: string | number | boolean | undefined) {
-  if (!app.config.fx) return;
-  app.setFxCursor(v === true);
 }
 
 // 板块顺序列表展示全部六个板块（含本地网关，可拖动 / 上移下移换位）；
@@ -259,7 +253,7 @@ const DISCLAIMER: { h: string; p: string[] }[] = [
   {
     h: "一、软件性质与用途",
     p: [
-      "AgentHub（以下简称「本软件」）是由作者「沐晖」开发并免费提供的开源工具，仅供技术交流、学习研究与个人合法使用。本软件不构成任何商业产品、服务或承诺，作者不提供任何形式的担保、技术支持义务或质量保证。",
+      "Muxoo-AgentHub（以下简称「本软件」）是由作者「沐夏」开发并免费提供的开源工具，仅供技术交流、学习研究与个人合法使用。本软件不构成任何商业产品、服务或承诺，作者不提供任何形式的担保、技术支持义务或质量保证。",
       "你在下载、安装、复制、修改或使用的任一时刻，即视为已阅读、理解并自愿接受本声明的全部内容；如不同意，请立即停止使用并删除本软件。",
     ],
   },
@@ -410,7 +404,7 @@ onMounted(() => {
       <div class="set-row">
         <div class="set-info">
           <div class="set-name">界面动效</div>
-          <div class="set-desc">装饰性动效（液滴鼠标、玻璃反光等），关闭后界面回到纯静态</div>
+          <div class="set-desc">装饰性动效（玻璃反光、渐入过渡等），关闭后界面回到纯静态</div>
         </div>
         <div
           class="switch"
@@ -447,21 +441,6 @@ onMounted(() => {
             role="switch"
             :aria-checked="!!app.config.fxPools"
             @click="togglePools(!app.config.fxPools)"
-          ></div>
-        </el-tooltip>
-      </div>
-      <div class="set-row">
-        <div class="set-info">
-          <div class="set-name">个性化鼠标样式</div>
-          <div class="set-desc">把系统指针换成一枚跟随光标的液滴（含点击涟漪）；关闭后恢复系统指针</div>
-        </div>
-        <el-tooltip content="先开启「界面动效」" :disabled="!!app.config.fx" placement="top">
-          <div
-            class="switch"
-            :class="{ on: app.config.fxCursor, disabled: !app.config.fx }"
-            role="switch"
-            :aria-checked="!!app.config.fxCursor"
-            @click="toggleCursor(!app.config.fxCursor)"
           ></div>
         </el-tooltip>
       </div>
@@ -583,7 +562,7 @@ onMounted(() => {
     <div class="card">
       <div class="set-row">
         <div class="set-info"><div class="set-name">版本</div></div>
-        <span class="num">{{ version }} · 作者 沐晖</span>
+        <span class="num">{{ version }} · 作者 沐夏</span>
       </div>
       <div class="set-row">
         <div class="set-info">
@@ -620,7 +599,7 @@ onMounted(() => {
           <h3>{{ sec.h }}</h3>
           <p v-for="(p, i) in sec.p" :key="i">{{ p }}</p>
         </section>
-        <div class="dc-foot">—— 作者：沐晖 · AgentHub</div>
+        <div class="dc-foot">—— 作者：沐夏 · Muxoo-AgentHub</div>
       </div>
       <template #footer>
         <button class="btn btn-cta" @click="disclaimerOpen = false">我已知晓</button>

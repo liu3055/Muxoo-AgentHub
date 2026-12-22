@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止复制本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止复制本声明。
  */
 
 // 记忆中枢 · 真实模型联调自检（**手动按需运行，会真实消耗令牌**，不进任何自动流程）：
@@ -30,7 +30,7 @@ const fs0 = require("fs"), os0 = require("os"), path0 = require("path");
 // safeStorage 的加密密钥与应用 userData 绑定，Chromium 在启动早期就初始化 ——
 // 必须在 app ready 之前把 userData 指到「镜像了真实应用 Local State」的临时目录，
 // 否则解不出（enc:v1: 信封）的 API Key，检查会以 401 假失败告终
-const appData0 = path0.join(process.env.APPDATA || os0.homedir(), "AgentHub");
+const appData0 = path0.join(process.env.APPDATA || os0.homedir(), "Muxoo-AgentHub");
 const tempUserData0 = path0.join(os0.tmpdir(), "agenthub-live-check-userdata");
 fs0.mkdirSync(tempUserData0, { recursive: true });
 try {
@@ -38,7 +38,7 @@ try {
 } catch { /* 没有 Local State 就跳过 */ }
 app.setPath("userData", tempUserData0);
 
-const PROJECT = process.argv[2] || "HUIdada1--AgentHub";
+const PROJECT = process.argv[2] || "liu3055--Muxoo-AgentHub";
 
 function copyMd(src, dst) {
   const fs = require("fs"), path = require("path");
@@ -55,7 +55,7 @@ function copyMd(src, dst) {
 
 app.whenReady().then(async () => {
   const fs = require("fs"), os = require("os"), path = require("path");
-  const SRC = path.join(os.homedir(), "AgentHub", "memory");
+  const SRC = path.join(os.homedir(), "Muxoo-AgentHub", "memory");
   const DST = path.join(os.tmpdir(), "agenthub-live-check-" + Date.now());
   let failures = 0;
   try {

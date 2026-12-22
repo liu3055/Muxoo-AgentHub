@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -26,7 +26,7 @@ const fs = require("node:fs");
 const http = require("node:http");
 
 const tmp = process.argv[2] || fs.mkdtempSync(path.join(os.tmpdir(), "agenthub-wb-blocked-"));
-process.env.APPDATA = tmp; // config.cjs 纯 Node 模式退回 %APPDATA%\AgentHub
+process.env.APPDATA = tmp; // config.cjs 纯 Node 模式退回 %APPDATA%\Muxoo-AgentHub
 process.env.LOCALAPPDATA = path.join(tmp, "LocalAppData"); // 切号预检的登录文件目录一并隔离
 
 let pass = 0;

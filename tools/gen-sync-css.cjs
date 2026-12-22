@@ -1,14 +1,14 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
-// 把「用量记录同步」的 global.css 转换为 AgentHub 的 styles/sync.css：
+// 把「用量记录同步」的 global.css 转换为 Muxoo-AgentHub 的 styles/sync.css：
 // 1. 全部规则作用域化到 .sync-scope（框架样式零影响，模块界面与原应用一致）
 // 2. 主题变量块改为引用框架 token（accent/文本/背景随框架主题色与明暗切换）
 // 3. 丢弃原应用的页面壳样式（body/滚动条/侧栏/主列布局），只留组件级样式
@@ -150,7 +150,7 @@ function shouldDrop(sel) {
   if (flat === "*" || flat === "html, body, #app" || flat === "body" || flat === "button" || flat === ":focus-visible" || flat === "::selection") return true;
   if (/^body::(before|after)$/.test(flat)) return true;
   if (/^::-webkit-scrollbar/.test(flat)) return true;
-  // 原应用自身布局壳：侧栏 / 主列 / 内容区 / 顶层网格（AgentHub 有自己的壳）
+  // 原应用自身布局壳：侧栏 / 主列 / 内容区 / 顶层网格（Muxoo-AgentHub 有自己的壳）
   if (/^\.(app-shell|sidebar|main-col|content)\b/.test(flat)) return true;
   return false;
 }

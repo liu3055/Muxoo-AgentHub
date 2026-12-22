@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -93,7 +93,7 @@ function resolveRoute(raw, catalogModels) {
 }
 
 /**
- * 远程目录条目归一（上游 GET autoclaw-model-config → AgentHub catalog.json 条目）。
+ * 远程目录条目归一（上游 GET autoclaw-model-config → Muxoo-AgentHub catalog.json 条目）。
  * 上游顶层直接是 {models:[…]}（无 code/data 信封）；条目允许裸字符串简写。
  * id 一律存剥前缀形态（客户端用它请求），routeId 存完整路由（转发发 X-Request-Model 用）。
  */

@@ -8,7 +8,7 @@
 > ⚠️ 但**发版不会自动出镜像** —— `docker.yml` 要人手跑一次
 > `gh workflow run "Docker image" --ref v<版本>`，所以 latest 有可能落后于桌面版若干天。
 > 查 latest 现在指到哪个版本：
-> `curl -s https://api.github.com/repos/MUHUIX/AgentHub/actions/workflows/docker.yml/runs?per_page=5`
+> `curl -s https://api.github.com/repos/liu3055/Muxoo-AgentHub/actions/workflows/docker.yml/runs?per_page=5`
 > → 取最近一条 `conclusion=success` 且 `head_branch` 是 `v*` 的运行。
 > 分档说明与"怎么让 latest 前进到新版本"见 [`README.md`](README.md) 开头。
 
@@ -20,7 +20,7 @@ docker compose -f deploy/compose.yml pull
 docker compose -f deploy/compose.yml up -d
 ```
 
-`compose.yml` 的镜像是 `ghcr.io/muhuix/agenthub-gateway:${AGENTHUB_IMAGE_TAG:-latest}`。
+`compose.yml` 的镜像是 `ghcr.io/liu3055/muxoo-agenthub-gateway:${AGENTHUB_IMAGE_TAG:-latest}`。
 
 - 默认跟着 `latest` 走：**只有你显式 `pull` 才会换镜像**（容器不会自己更新）。
 - 想锁住版本：在 `deploy/.env` 写 `AGENTHUB_IMAGE_TAG=2.8.0`（不带 `v`，且必须是**已发布并且镜像已出**
@@ -119,5 +119,5 @@ T9 断言会直接判红，摘掉它必红。
 「插件：容器形态只支持 v2 provider 型」一节 —— 本文件不复制该内容。
 
 升级后想确认插件是否随容器恢复：看容器启动日志里的
-`[AgentHub Gateway] 插件更新器已就绪 form=node autoApply=…` 一行，
+`[Muxoo-AgentHub Gateway] 插件更新器已就绪 form=node autoApply=…` 一行，
 或在控制台插件页看列表状态（已启用的插件会在启动时自动恢复运行）。

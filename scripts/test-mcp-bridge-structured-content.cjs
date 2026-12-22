@@ -1,7 +1,7 @@
 /**
  * MCP 桥 structuredContent 形状回归自测：工具返回数组时也必须给合法对象
  * 运行：node scripts/test-mcp-bridge-structured-content.cjs
- * 纯本地：桩 HTTP 服务替代 AgentHub 主进程，桥按 AGENTHUB_MEMORY_RUNTIME 连过去，
+ * 纯本地：桩 HTTP 服务替代 Muxoo-AgentHub 主进程，桥按 AGENTHUB_MEMORY_RUNTIME 连过去，
  * 不启动桌面端、不读写真实记忆。
  *
  * 背景：本地 /call 的 memory_recent 返回的是数组（记忆索引行），桥在 tools/call 里
@@ -36,7 +36,7 @@ const server = http.createServer((req, res) => {
   req.on("data", (c) => { raw += c; });
   req.on("end", () => {
     res.writeHead(200, { "Content-Type": "application/json" });
-    // 与 AgentHub 主进程 /call 同形：{ ok, result }
+    // 与 Muxoo-AgentHub 主进程 /call 同形：{ ok, result }
     res.end(JSON.stringify({ ok: true, result: currentResult }));
   });
 });

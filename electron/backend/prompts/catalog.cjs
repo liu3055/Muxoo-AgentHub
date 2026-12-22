@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-26
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *      此注释为版权与授权声明，禁止删除。
@@ -16,7 +16,7 @@
 //   3) 用户导入：用户自己选的 JSON，落到本地缓存，版权责任在用户。
 //
 // 明确不做：账号体系、云端收藏、投稿、评论、热度排行。
-// 理由：AgentHub 没有服务端，任何需要「用户身份」的能力都得先建后端，不是这一期的事。
+// 理由：Muxoo-AgentHub 没有服务端，任何需要「用户身份」的能力都得先建后端，不是这一期的事。
 //
 // 缓存目录：<userData>/prompts/catalog/
 //   ⚠️ 绝不能放进 config.promptsLibDir()（那是用户的库根，rebuild/listOrphans 会把里面的
@@ -31,8 +31,8 @@ const store = require("./store.cjs");
 // 远程目录：jsDelivr 主（国内可达性好）→ raw.githubusercontent 备。
 // 两条都不通就静默用本地，不弹错——目录是「有更好，没有也能用」的东西。
 const REMOTE_BASES = [
-  "https://cdn.jsdelivr.net/gh/MUHUIX/agenthub-prompts@main/catalog",
-  "https://raw.githubusercontent.com/MUHUIX/agenthub-prompts/main/catalog",
+  "https://cdn.jsdelivr.net/gh/liu3055/Muxoo-AgentHub@main/resources/catalog",
+  "https://raw.githubusercontent.com/liu3055/Muxoo-AgentHub/main/resources/catalog",
 ];
 const FETCH_TIMEOUT_MS = 8000;
 const INDEX_FILE = "index.json";

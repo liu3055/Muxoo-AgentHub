@@ -2728,20 +2728,6 @@ html[data-theme="light"] .sync-scope .icon-btn:hover {
   }
 }
 
-/* 页面切换入场（与 global.css 的 pageFadeIn 同参数：0.32s / --ease / 模糊消散，消除两套时长打架） */
-@keyframes pageIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.995);
-    filter: blur(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-    filter: blur(0);
-  }
-}
-
 /* 热力图格子级联入场（仅透明度，backwards 填充不干扰 hover scale） */
 @keyframes cellIn {
   from {
@@ -2800,10 +2786,6 @@ html[data-theme="light"] .sync-scope .icon-btn:hover {
   100% {
     box-shadow: 0 0 5px var(--accent), 0 0 0 8px transparent;
   }
-}
-
-.sync-scope .page-anim {
-  animation: pageIn 0.32s var(--ease) both;
 }
 
 /* ===== 同步弹窗过渡（配合 <Transition name="sync-pop">） ===== */
@@ -2943,7 +2925,7 @@ html.fx-off .sync-scope .overlay {
    SyncTopBar / SyncDialog 遮罩 / 组下拉都是多根或 Teleport 组件，.sync-scope 只能写在
    它们自己的根元素上，故这几条布局规则必须用 .sync-scope.xxx 连写补一份。 */
 
-/* 模块顶栏：在 AgentHub 主区玻璃壳内嵌入（原应用 appbar 占满顶栏） */
+/* 模块顶栏：在 Muxoo-AgentHub 主区玻璃壳内嵌入（原应用 appbar 占满顶栏） */
 .sync-scope.appbar {
   display: flex;
   align-items: center;

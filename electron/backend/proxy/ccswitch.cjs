@@ -1,14 +1,14 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-28
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
-// 生态接入 · CC Switch：把 AgentHub **本地网关**注册（upsert）为 CC Switch 的 provider 条目
+// 生态接入 · CC Switch：把 Muxoo-AgentHub **本地网关**注册（upsert）为 CC Switch 的 provider 条目
 // 只读写 ~/.cc-switch/cc-switch.db 的 providers 表（固定 id），绝不动其它 provider。
 //
 // 【恢复说明 2026-10-28】本模块随 fdb3e55「反代网关 → 号池管家」改造下线归档，现恢复回主树。
@@ -28,7 +28,7 @@
 //    只有 true 才会把用户的「通用配置片段」合并进来。设 false 等于每次切到本条目就丢掉
 //    用户全局配置里的插件 / 状态栏 / 项目信任 / desktop 偏好等。置 true 不会污染网关路由：
 //    片段提取时已剥掉 model、model_provider、整个 [model_providers] 表与 model_catalog_json。
-// 3) Claude 条目只写 ANTHROPIC_AUTH_TOKEN（Authorization: Bearer）：AgentHub 网关只认该
+// 3) Claude 条目只写 ANTHROPIC_AUTH_TOKEN（Authorization: Bearer）：Muxoo-AgentHub 网关只认该
 //    请求头，实测只发 x-api-key 会 401；同时写两个变量还会触发 Claude Code
 //    「AUTH_TOKEN 与 API_KEY 并存」鉴权告警。meta.apiKeyField 同步声明，避免表单回写。
 // 4) Claude 条目的 *_MODEL 存真实上游模型（接管时 CC Switch 的 model_mapper 会据此把
@@ -85,14 +85,14 @@ try {
 
 /** 固定 id：靠它做幂等 upsert，也保证不触碰用户其它 provider */
 const FIXED = {
-  claude: "agenthub-gateway-claude",
-  codex: "agenthub-gateway-codex",
-  "claude-desktop": "agenthub-gateway-claude-desktop",
+  claude: "muxoo-agenthub-gateway-claude",
+  codex: "muxoo-agenthub-gateway-codex",
+  "claude-desktop": "muxoo-agenthub-gateway-claude-desktop",
 };
 const APP_NAMES = {
-  claude: "AgentHub 网关（Claude Code）",
-  codex: "AgentHub 网关（Codex）",
-  "claude-desktop": "AgentHub 网关（Claude Desktop）",
+  claude: "Muxoo-AgentHub 网关（Claude Code）",
+  codex: "Muxoo-AgentHub 网关（Codex）",
+  "claude-desktop": "Muxoo-AgentHub 网关（Claude Desktop）",
 };
 const ICONS = {
   claude: { icon: "anthropic", iconColor: "#D4915D" },
@@ -108,7 +108,7 @@ const BACKUP_KEEP = 10;
  *  live 配置指向它 = 客户端正被 CC Switch 接管转换；指向网关端口 = 直连。 */
 const CCS_PROXY_PORT = 15721;
 
-/** live 配置指向分类：gateway=直连 AgentHub 网关；ccswitch=经 CC Switch 本地代理；
+/** live 配置指向分类：gateway=直连 Muxoo-AgentHub 网关；ccswitch=经 CC Switch 本地代理；
  *  other=指向其它地址；unset=未配置服务地址。 */
 function classifyLiveTarget(rawUrl, gatewayPort) {
   const url = String(rawUrl || "").trim().replace(/\/+$/, "");
@@ -323,7 +323,7 @@ function buildEntry(appType, { base, apiKey, model }) {
     "disable_response_storage = true",
     "",
     "[model_providers.custom]",
-    'name = "AgentHub"',
+    'name = "Muxoo-AgentHub"',
     `base_url = "${base}/v1"`,
     'wire_api = "responses"',
     "requires_openai_auth = true",
@@ -485,7 +485,7 @@ function register({ appType, apiKey, model, port } = {}) {
     const name = APP_NAMES[t];
     const settings = JSON.stringify(entry.settings_config);
     const meta = JSON.stringify(entry.meta);
-    const notes = `由 AgentHub 生态接入页生成（${new Date(now).toLocaleString("zh-CN")}）`;
+    const notes = `由 Muxoo-AgentHub 生态接入页生成（${new Date(now).toLocaleString("zh-CN")}）`;
     const upd = db.prepare(`UPDATE providers SET name = ?, settings_config = ?, notes = ?, meta = ? WHERE id = ?`)
       .run(name, settings, notes, meta, FIXED[t]);
     let action = "updated";
@@ -499,7 +499,7 @@ function register({ appType, apiKey, model, port } = {}) {
         `INSERT INTO providers (${INSERT_COLS.join(", ")})
          VALUES (${INSERT_COLS.map(() => "?").join(", ")})`
       ).run(
-        FIXED[t], t, name, settings, "https://github.com/MUHUIX/AgentHub", "custom",
+        FIXED[t], t, name, settings, "https://github.com/liu3055/Muxoo-AgentHub", "custom",
         now, sortIndex, notes, ICONS[t].icon, ICONS[t].iconColor, meta, "0", "0"
       );
       action = "inserted";

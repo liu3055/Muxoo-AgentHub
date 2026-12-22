@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AgentHub · 记忆治理 CLI（本机手动触发）
+ * Muxoo-AgentHub · 记忆治理 CLI（本机手动触发）
  *
  * 用法：
  *   node tools/memory-governance-cli.cjs status  [--root <记忆目录>]
@@ -12,8 +12,8 @@
  * 说明：
  *   - scan/plan 只读；apply 写本机侧表 mem_repair_state，不删任何记忆文件；
  *   - apply 必须显式 --yes，避免脚本误触；
- *   - 建议先退出 AgentHub 再跑，避免和应用内的写队列抢 SQLite 锁；
- *   - 默认记忆目录：AgentHub 默认根（Windows: %USERPROFILE%\AgentHub\memory）。
+ *   - 建议先退出 Muxoo-AgentHub 再跑，避免和应用内的写队列抢 SQLite 锁；
+ *   - 默认记忆目录：Muxoo-AgentHub 默认根（Windows: %USERPROFILE%\Muxoo-AgentHub\memory）。
  */
 "use strict";
 

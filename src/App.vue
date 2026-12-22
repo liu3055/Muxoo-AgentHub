@@ -1,98 +1,96 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
-<!-- 沐晖制作：AgentHub Agent中控台入口 -->
+<!-- 沐夏制作：Muxoo-AgentHub Agent中控台入口 -->
 <script setup lang="ts">
 import zhCn from "element-plus/es/locale/lang/zh-cn";
 import { ElConfigProvider } from "element-plus";
-import { onMounted, onUnmounted, ref, watch, computed } from "vue";
-import { animate, stagger } from "motion-v";
+import { defineAsyncComponent, onMounted, onUnmounted, ref, watch, computed } from "vue";
 import { usePreferredReducedMotion } from "@vueuse/core";
 import { useAppStore } from "./stores/app";
 import { useSyncStore } from "./stores/sync";
 import { useUsageStore } from "./stores/usage";
-import { setCursorFX } from "./motion/cursor";
 import Sidebar from "./components/Sidebar.vue";
 import AppTopBar from "./components/AppTopBar.vue";
 import PageTabs from "./components/PageTabs.vue";
-import SettingsDialog from "./components/config/SettingsDialog.vue";
-import ConfigSkillsSection from "./components/config/ConfigSkillsSection.vue";
-import ConfigUsageSection from "./components/config/ConfigUsageSection.vue";
-import ConfigProxySection from "./components/config/ConfigProxySection.vue";
+const SettingsDialog = defineAsyncComponent(() => import("./components/config/SettingsDialog.vue"));
+const ConfigSkillsSection = defineAsyncComponent(() => import("./components/config/ConfigSkillsSection.vue"));
+const ConfigUsageSection = defineAsyncComponent(() => import("./components/config/ConfigUsageSection.vue"));
+const ConfigProxySection = defineAsyncComponent(() => import("./components/config/ConfigProxySection.vue"));
 import SkillsHelpDialog from "./components/SkillsHelpDialog.vue";
 // 各模块的页面视图：各自独立目录，分别开发互不干扰
-import SkillsDashboardView from "./views/skills/SkillsDashboardView.vue";
-import SkillsLibraryView from "./views/skills/SkillsLibraryView.vue";
-import SkillsDedupView from "./views/skills/SkillsDedupView.vue";
-import SkillsSyncView from "./views/skills/SkillsSyncView.vue";
-import SkillsWebdavView from "./views/skills/SkillsWebdavView.vue";
-import SkillsSkillDetailView from "./views/skills/SkillsSkillDetailView.vue";
+const SkillsDashboardView = defineAsyncComponent(() => import("./views/skills/SkillsDashboardView.vue"));
+const SkillsLibraryView = defineAsyncComponent(() => import("./views/skills/SkillsLibraryView.vue"));
+const SkillsDedupView = defineAsyncComponent(() => import("./views/skills/SkillsDedupView.vue"));
+const SkillsSyncView = defineAsyncComponent(() => import("./views/skills/SkillsSyncView.vue"));
+const SkillsWebdavView = defineAsyncComponent(() => import("./views/skills/SkillsWebdavView.vue"));
+const SkillsSkillDetailView = defineAsyncComponent(() => import("./views/skills/SkillsSkillDetailView.vue"));
 // 用量统计模块（原「用量记录同步」）：数据源顶栏 + 五个页面 + 同步进度弹窗
 import SyncTopBar from "./components/sync/SyncTopBar.vue";
 import SyncDialog from "./components/sync/SyncDialog.vue";
-import SyncOverviewView from "./views/sync/OverviewView.vue";
-import SyncDetailView from "./views/sync/DetailView.vue";
-import SyncCostsView from "./views/sync/CostsView.vue";
-import SyncBillingRulesView from "./views/sync/BillingRulesView.vue";
-import SyncLogView from "./views/sync/LogView.vue";
-import ProxyHomeView from "./views/proxy/ProxyHomeView.vue";
-import ProxyAgentsView from "./views/proxy/ProxyAgentsView.vue";
-import ProxyExpiryView from "./views/proxy/ProxyExpiryView.vue";
+const SyncOverviewView = defineAsyncComponent(() => import("./views/sync/OverviewView.vue"));
+const SyncDetailView = defineAsyncComponent(() => import("./views/sync/DetailView.vue"));
+const SyncCostsView = defineAsyncComponent(() => import("./views/sync/CostsView.vue"));
+const SyncBillingRulesView = defineAsyncComponent(() => import("./views/sync/BillingRulesView.vue"));
+const SyncLogView = defineAsyncComponent(() => import("./views/sync/LogView.vue"));
+const ProxyHomeView = defineAsyncComponent(() => import("./views/proxy/ProxyHomeView.vue"));
+const ProxyAgentsView = defineAsyncComponent(() => import("./views/proxy/ProxyAgentsView.vue"));
+const ProxyExpiryView = defineAsyncComponent(() => import("./views/proxy/ProxyExpiryView.vue"));
 // 签到中心：每日签到 / 新手福利 / 活动福利 / 成长任务四节（后端 adminPanels 决定显隐）
-import ProxyCheckinView from "./views/proxy/ProxyCheckinView.vue";
-import ProxyPoolSyncView from "./views/proxy/ProxyPoolSyncView.vue";
-import ProxyLogView from "./views/proxy/ProxyLogView.vue";
+const ProxyCheckinView = defineAsyncComponent(() => import("./views/proxy/ProxyCheckinView.vue"));
+const ProxyPoolSyncView = defineAsyncComponent(() => import("./views/proxy/ProxyPoolSyncView.vue"));
+const ProxyLogView = defineAsyncComponent(() => import("./views/proxy/ProxyLogView.vue"));
 // 记忆中枢模块：9 个页面 + 隐藏配置页（模块级 .memory-scope 样式作用域，可整体剥离）
 // 「待确认」收件箱不再是独立页签，已并入记忆浏览的第三个视图（components/memory/MemReviewPanel）
-import MemoryDashboardView from "./views/memory/DashboardView.vue";
-import MemoryBrowseView from "./views/memory/BrowseView.vue";
-import MemoryProjectsView from "./views/memory/ProjectsView.vue";
-import MemoryProfileView from "./views/memory/ProfileView.vue";
-import MemoryAgentsView from "./views/memory/AgentsView.vue";
-import MemoryHubView from "./views/memory/HubView.vue";
-import MemoryIndexView from "./views/memory/IndexView.vue";
-import MemoryAutoView from "./views/memory/AutoView.vue";
-import MemoryImportView from "./views/memory/ImportView.vue";
-import MemorySyncView from "./views/memory/SyncView.vue";
-import MemoryLogicView from "./views/memory/LogicView.vue";
+const MemoryDashboardView = defineAsyncComponent(() => import("./views/memory/DashboardView.vue"));
+const MemoryBrowseView = defineAsyncComponent(() => import("./views/memory/BrowseView.vue"));
+const MemoryProjectsView = defineAsyncComponent(() => import("./views/memory/ProjectsView.vue"));
+const MemoryProfileView = defineAsyncComponent(() => import("./views/memory/ProfileView.vue"));
+const MemoryAgentsView = defineAsyncComponent(() => import("./views/memory/AgentsView.vue"));
+const MemoryHubView = defineAsyncComponent(() => import("./views/memory/HubView.vue"));
+const MemoryIndexView = defineAsyncComponent(() => import("./views/memory/IndexView.vue"));
+const MemoryAutoView = defineAsyncComponent(() => import("./views/memory/AutoView.vue"));
+const MemoryImportView = defineAsyncComponent(() => import("./views/memory/ImportView.vue"));
+const MemorySyncView = defineAsyncComponent(() => import("./views/memory/SyncView.vue"));
+const MemoryLogicView = defineAsyncComponent(() => import("./views/memory/LogicView.vue"));
 import MemoryDetailDrawer from "./components/memory/MemoryDetailDrawer.vue";
-import ConfigMemorySection from "./components/config/ConfigMemorySection.vue";
+const ConfigMemorySection = defineAsyncComponent(() => import("./components/config/ConfigMemorySection.vue"));
 // 提示词库模块：优化 / 优化历史 / 个人库 / 同步 四页 + 隐藏的详情编辑器（页 id 见方案总纲：prompt-detail）。
 // 「线上提示词库」是二期占位页（MODULES 里 disabled），刻意不挂任何组件——
 // 挂一个空组件等于为一个还没实现的页面白付一次懒挂载开销
-import PromptsOptimizeView from "./views/prompts/OptimizeView.vue";
-import PromptsHistoryView from "./views/prompts/HistoryView.vue";
-import PromptsLibraryView from "./views/prompts/LibraryView.vue";
-import PromptsOnlineView from "./views/prompts/OnlineView.vue";
-import PromptsSyncView from "./views/prompts/SyncView.vue";
-import PromptsPromptDetailView from "./views/prompts/PromptDetailView.vue";
-import ConfigPromptsSection from "./components/config/ConfigPromptsSection.vue";
+const PromptsOptimizeView = defineAsyncComponent(() => import("./views/prompts/OptimizeView.vue"));
+const PromptsHistoryView = defineAsyncComponent(() => import("./views/prompts/HistoryView.vue"));
+const PromptsLibraryView = defineAsyncComponent(() => import("./views/prompts/LibraryView.vue"));
+const PromptsOnlineView = defineAsyncComponent(() => import("./views/prompts/OnlineView.vue"));
+const PromptsSyncView = defineAsyncComponent(() => import("./views/prompts/SyncView.vue"));
+const PromptsPromptDetailView = defineAsyncComponent(() => import("./views/prompts/PromptDetailView.vue"));
+const ConfigPromptsSection = defineAsyncComponent(() => import("./components/config/ConfigPromptsSection.vue"));
 // 本地网关模块：六个页面（总览 / 服务与密钥 / 路由与渠道 / 模型目录 / 请求日志 / 接入与文档）
 // 账号体系复用号池，本模块不建第二套账号模型；后端未接入时各页显示「后端未就绪」占位
-import LocalgwDashboardView from "./views/localgw/LocalgwDashboardView.vue";
-import LocalgwKeysView from "./views/localgw/LocalgwKeysView.vue";
-import LocalgwRoutingView from "./views/localgw/LocalgwRoutingView.vue";
-import LocalgwModelsView from "./views/localgw/LocalgwModelsView.vue";
-import LocalgwLogView from "./views/localgw/LocalgwLogView.vue";
-import LocalgwAccessView from "./views/localgw/LocalgwAccessView.vue";
-import LocalgwStatsView from "./views/localgw/LocalgwStatsView.vue";
-import LocalgwProvidersView from "./views/localgw/LocalgwProvidersView.vue";
-import LocalgwCcSwitchView from "./views/localgw/LocalgwCcSwitchView.vue";
-import LocalgwNetProxyView from "./views/localgw/LocalgwNetProxyView.vue";
-import ConfigLocalgwSection from "./components/config/ConfigLocalgwSection.vue";
+const LocalgwDashboardView = defineAsyncComponent(() => import("./views/localgw/LocalgwDashboardView.vue"));
+const LocalgwKeysView = defineAsyncComponent(() => import("./views/localgw/LocalgwKeysView.vue"));
+const LocalgwRoutingView = defineAsyncComponent(() => import("./views/localgw/LocalgwRoutingView.vue"));
+const LocalgwModelsView = defineAsyncComponent(() => import("./views/localgw/LocalgwModelsView.vue"));
+const LocalgwLogView = defineAsyncComponent(() => import("./views/localgw/LocalgwLogView.vue"));
+const LocalgwAccessView = defineAsyncComponent(() => import("./views/localgw/LocalgwAccessView.vue"));
+const LocalgwStatsView = defineAsyncComponent(() => import("./views/localgw/LocalgwStatsView.vue"));
+const LocalgwProvidersView = defineAsyncComponent(() => import("./views/localgw/LocalgwProvidersView.vue"));
+const LocalgwCcSwitchView = defineAsyncComponent(() => import("./views/localgw/LocalgwCcSwitchView.vue"));
+const LocalgwNetProxyView = defineAsyncComponent(() => import("./views/localgw/LocalgwNetProxyView.vue"));
+const ConfigLocalgwSection = defineAsyncComponent(() => import("./components/config/ConfigLocalgwSection.vue"));
 // 容器（Docker 网关托管）专属板块：这三个视图只在 capabilities 下发对应 module key 时才会被
 // seen()/on() 命中，桌面形态左栏根本没有入口 ⇒ 分支常驻模板里也不会被挂载、不会发请求
-import ContainerOverviewView from "./views/container/ContainerOverview.vue";
-import InsightsUsageView from "./views/insights/InsightsUsageView.vue";
-import InsightsPricingView from "./views/insights/InsightsPricingView.vue";
-import PluginsView from "./views/plugins/PluginsView.vue";
+const ContainerOverviewView = defineAsyncComponent(() => import("./views/container/ContainerOverview.vue"));
+const InsightsUsageView = defineAsyncComponent(() => import("./views/insights/InsightsUsageView.vue"));
+const InsightsPricingView = defineAsyncComponent(() => import("./views/insights/InsightsPricingView.vue"));
+const PluginsView = defineAsyncComponent(() => import("./views/plugins/PluginsView.vue"));
 import { useMemoryStore } from "./stores/memory";
 import * as api from "./api/ipc";
 import { isWebTransport } from "./api/caps";
@@ -280,138 +278,6 @@ function bindBackdrop() {
   };
 }
 
-/** 滚动渐入 + 卡片错落：页面内容块第一次进入视口时，由 motion-v 做一次
-   「上浮 + 淡入 + 轻微过冲回弹」，同批露出的兄弟按 55ms 错峰，层次就出来了。
-   全程只播一次（IO 触发即断开），之后悬停/布局动画完全不受影响。
-   目标选择器覆盖三套体系：框架 .page-body / skills .sk- / 用量同步 .sync-scope */
-function bindReveal() {
-  const io = new IntersectionObserver(
-    (entries) => {
-      // 同一帧露出的归为一组，组内错峰才有"错落"而不是"齐步走"
-      const batch = entries.filter((en) => en.isIntersecting).map((en) => en.target as HTMLElement);
-      if (!batch.length) return;
-      batch.forEach((el) => io.unobserve(el));
-      if (reducedMotion.value === "reduce") return; // 不播动画，元素保持默认可见
-      animate(
-        batch,
-        { opacity: [0, 1], transform: ["translateY(16px) scale(0.985)", "translateY(0px) scale(1)"] },
-        { duration: 0.55, delay: stagger(0.055), ease: [0.22, 1.2, 0.36, 1] as const }
-      );
-    },
-    { threshold: 0.06, rootMargin: "0px 0px -4% 0px" }
-  );
-
-  const SELECTOR = [
-    ".page-body > *",
-    ".kpis > *",
-    ".grid-2 > *",
-    ".sk-page section",
-    ".sk-grid > *",
-    ".top-kpis-grid > .kpi",
-    ".sync-scope .card",
-  ].join(", ");
-
-  const seen = new WeakSet<Element>();
-  function scan(root: ParentNode) {
-    root.querySelectorAll(SELECTOR).forEach((el) => {
-      if (seen.has(el)) return;
-      seen.add(el);
-      io.observe(el);
-    });
-  }
-
-  // 页面懒挂载 / 列表数据后渲染，新节点随时可能出现，子树变动时增量扫描
-  const mo = new MutationObserver((muts) => {
-    muts.forEach((m) => {
-      m.addedNodes.forEach((n) => {
-        if (n.nodeType === 1) scan(n as Element);
-      });
-    });
-  });
-  const pages = document.querySelector(".pages");
-  if (pages) {
-    scan(pages);
-    mo.observe(pages, { childList: true, subtree: true });
-  }
-
-  return () => {
-    io.disconnect();
-    mo.disconnect();
-  };
-}
-
-/** 数字变化平滑过渡：指标卡文本里的数值变化时，用 motion-v 的补间从旧值滚到新值，
-   前缀 / 后缀 / 千分位 / 小数位原样保留。
-   只挑纯文本节点：带子元素的指标卡会被 textContent 覆写掉子节点，故不在目标内；
-   用量同步总览的 .k-value 自带滚动动画，也刻意排除，避免双重补间 */
-function bindCountUp() {
-  const NUM = /(-?[\d,]+(?:\.\d+)?)/;
-  const TARGET = ".kpi b, .agg-item b, .big-num, .ov-num";
-  const last = new WeakMap<HTMLElement, string>();
-  // 自己写进去的中间值：补间每帧都在改 textContent，会反过来触发 MutationObserver；
-  // 不认领这些写入就会「自己触发自己」，在动画中途反向重开，读数是来回抖的
-  const selfWritten = new WeakMap<HTMLElement, string>();
-  const running = new WeakMap<HTMLElement, { stop: () => void }>();
-
-  function parse(text: string) {
-    const m = text.match(NUM);
-    if (!m || m.index === undefined) return null;
-    const value = parseFloat(m[1].replace(/,/g, ""));
-    if (!Number.isFinite(value)) return null;
-    return { prefix: text.slice(0, m.index), suffix: text.slice(m.index + m[1].length), value, raw: m[1] };
-  }
-
-  function onChange(el: HTMLElement) {
-    const text = el.textContent ?? "";
-    if (selfWritten.get(el) === text) return; // 自己刚写的中间帧，不是外部数据变化
-    if (last.get(el) === text) return;
-    const to = parse(text);
-    const from = parse(last.get(el) ?? "");
-    last.set(el, text);
-    // 锚定基线 / 非数值变化 / 减弱动效：直接过，不补间
-    if (!to || !from || to.value === from.value || reducedMotion.value === "reduce") return;
-    if (Math.abs(to.value) >= 1e15 || Math.abs(from.value) >= 1e15) return;
-    // 口径以新文本为准：千分位有没有、小数留几位，滚动过程不跳格式
-    const grouped = to.raw.includes(",");
-    const decimals = (to.raw.split(".")[1] ?? "").length;
-    const fmt = (v: number) =>
-      to.prefix + v.toLocaleString("en-US", { useGrouping: grouped, minimumFractionDigits: decimals, maximumFractionDigits: decimals }) + to.suffix;
-    running.get(el)?.stop();
-    running.set(
-      el,
-      animate(from.value, to.value, {
-        duration: 0.7,
-        easing: [0.16, 1, 0.3, 1],
-        onUpdate: (v: number) => {
-          const s = fmt(v);
-          selfWritten.set(el, s);
-          el.textContent = s;
-        },
-        onComplete: () => {
-          // 收尾对齐到目标文本：浮点补间的最后一帧可能差一位小数
-          selfWritten.set(el, text);
-          el.textContent = text;
-        },
-      } as never)
-    );
-  }
-
-  const mo = new MutationObserver((muts) => {
-    muts.forEach((m) => {
-      const el = (m.target as HTMLElement).closest?.(TARGET) as HTMLElement | null;
-      if (el) onChange(el);
-    });
-  });
-  // 观察根取整个应用：侧栏「渠道额度」的数字不在 .pages 里，只盯 .pages 会漏掉它
-  const root = document.querySelector(".app");
-  if (!root) return () => {};
-  // 基线：已存在的数字只记录不滚动，之后的真实变化才补间
-  root.querySelectorAll<HTMLElement>(TARGET).forEach((el) => last.set(el, el.textContent ?? ""));
-  mo.observe(root, { childList: true, subtree: true, characterData: true });
-
-  return () => mo.disconnect();
-}
-
 /** 粒子场：极淡的慢速尘粒铺在最底层（z-index: -2，在液态色块之下被玻璃一起折射），
    随页面滚动有 2% 速率的视差，纯粹的氛围层，不抢任何主体信息。
    受「粒子尘场」子开关控制（默认关）：开启会持续重绘并驱动毛玻璃重新采样 */
@@ -565,7 +431,9 @@ function unmountFxLayers() {
   });
 }
 function mountFx() {
-  fxBinds = [bindRipple(), bindReveal(), bindCountUp()];
+  // 数字滚动补间（bindCountUp）会逐帧改写整屏 KPI 文本并反复触发样式/布局，
+  // 切页后出现肉眼可见的"加载感"；为保秒切，仅保留点击涟漪。
+  fxBinds = [bindRipple()];
   mountFxLayers();
 }
 /** 拆除动效绑定并复位 JS 写入的残留样式（背景偏移归零等），配合 html.fx-off 回到纯静态 */
@@ -629,13 +497,12 @@ onUnmounted(() => {
 });
 
 /** 「界面动效」总开关（设置 · 通用）：CSS 侧由 store.applyFx 切的 html.fx-off 即时压停，
-    JS 侧这里整体拆装装饰绑定与液滴光标 */
+    JS 侧这里整体拆装装饰绑定 */
 watch(
   () => app.config.fx,
   (on) => {
     unmountFx();
     if (on) mountFx();
-    setCursorFX(on && app.config.fxCursor !== false);
   }
 );
 
@@ -646,12 +513,6 @@ watch([() => app.config.fxParticles, () => app.config.fxPools], () => {
   unmountFxLayers();
   mountFxLayers();
 });
-
-/** 「个性化鼠标样式」子开关：液滴光标装卸（与总开关联动，任一关掉即恢复系统指针） */
-watch(
-  () => app.config.fxCursor,
-  () => setCursorFX(app.config.fx && app.config.fxCursor !== false)
-);
 
 /** 记忆中枢默认页签：ui.defaultTab（首次进入该模块时落到配置页签，之后记住用户点过的页） */
 watch(
@@ -686,7 +547,69 @@ watch(
   },
   { immediate: true }
 );
+
+// 后台预热页面 chunk（只 import 不挂载）：当前模块所有页 + 各模块首页。
+// 目的是首次点页签/首次切模块不出现异步加载空白；内存只增加模块代码，不增加隐藏页面 DOM。
+const prefetchedKeys = new Set<string>();
+function prefetchKey(key: string) {
+  if (prefetchedKeys.has(key)) return;
+  const fn = PAGE_LOADERS[key];
+  if (!fn) return;
+  prefetchedKeys.add(key);
+  fn().catch(() => prefetchedKeys.delete(key));
+}
+function prefetchModulePages(mod: string) {
+  for (const key of Object.keys(PAGE_LOADERS)) {
+    if (key.startsWith(`${mod}/`)) prefetchKey(key);
+  }
+}
+function prefetchFirstPages() {
+  for (const mod of app.orderedModules) {
+    const first = app.moduleOf(mod.key)?.pages?.[0];
+    if (first) prefetchKey(`${mod.key}/${first.id}`);
+  }
+}
+watch(
+  () => app.loaded,
+  (ok) => {
+    if (!ok) return;
+    // 启动首屏稳定后再预取，不和首帧抢资源
+    setTimeout(prefetchFirstPages, 350);
+    setTimeout(() => prefetchModulePages(app.activeModule), 180);
+  },
+  { immediate: true }
+);
+watch(
+  () => app.activeModule,
+  (m) => {
+    if (app.loaded) setTimeout(() => prefetchModulePages(m), 60);
+  }
+);
 const seen = (mod: string, page: string) => !!visited.value[`${mod}/${page}`];
+
+/** 热页 LRU（最多保留 WARM_PAGE_LIMIT 个页面保持排版叠放）：最近访问的页面切换只翻转 opacity/pointer-events；
+ *  更早页面落回 display:none，避免把所有访问过的页面都留在布局/绘制缓存里把内存抬高 */
+const WARM_PAGE_LIMIT = 8;
+const warmMap = ref<Record<string, boolean>>({});
+const warmOrder: string[] = [];
+const pageKey = (mod: string, page: string) => `${mod}/${page}`;
+function warmOn(mod: string, page: string) {
+  return on(mod, page) || !!warmMap.value[pageKey(mod, page)];
+}
+watch(
+  () => pageKey(app.activeModule, app.activePage),
+  (k) => {
+    const idx = warmOrder.indexOf(k);
+    if (idx >= 0) warmOrder.splice(idx, 1);
+    warmOrder.unshift(k);
+    warmMap.value[k] = true;
+    while (warmOrder.length > WARM_PAGE_LIMIT) {
+      const gone = warmOrder.pop()!;
+      delete warmMap.value[gone];
+    }
+  },
+  { immediate: true }
+);
 
 /** 当前 (模块, 页) 是否是 MODULES 里声明过的合法组合（config 是各模块隐藏的配置页，不在 MODULES 中）。
  *  正常路径恒真 —— 左侧栏只发 MODULES 里的页 id，恢复上次位置时也校验过；
@@ -694,6 +617,59 @@ const seen = (mod: string, page: string) => !!visited.value[`${mod}/${page}`];
  *  模板据此给「没有任何视图承接的页」一块可见提示，而不是留一片空白主区。
  *  为什么用 MODULES 反查而不是维护一份「有视图的页清单」：后者是模板分支的复制品，
  *  新增页面时漏同步就会把正常页误判成不存在（宁可漏报，不可误报）。 */
+
+// 页面 chunk 预热表：仅加载 JS/CSS，不挂载组件（挂载仍按 visited 懒进行）
+const PAGE_LOADERS: Record<string, () => Promise<unknown>> = {
+  "skills/dashboard": () => import("./views/skills/SkillsDashboardView.vue"),
+  "skills/library": () => import("./views/skills/SkillsLibraryView.vue"),
+  "skills/dedup": () => import("./views/skills/SkillsDedupView.vue"),
+  "skills/sync": () => import("./views/skills/SkillsSyncView.vue"),
+  "skills/webdav": () => import("./views/skills/SkillsWebdavView.vue"),
+  "skills/skill-detail": () => import("./views/skills/SkillsSkillDetailView.vue"),
+  "sync/overview": () => import("./views/sync/OverviewView.vue"),
+  "sync/detail": () => import("./views/sync/DetailView.vue"),
+  "sync/costs": () => import("./views/sync/CostsView.vue"),
+  "sync/billing": () => import("./views/sync/BillingRulesView.vue"),
+  "sync/log": () => import("./views/sync/LogView.vue"),
+  "proxy/home": () => import("./views/proxy/ProxyHomeView.vue"),
+  "proxy/agents": () => import("./views/proxy/ProxyAgentsView.vue"),
+  "proxy/checkin": () => import("./views/proxy/ProxyCheckinView.vue"),
+  "proxy/expiry": () => import("./views/proxy/ProxyExpiryView.vue"),
+  "proxy/poolsync": () => import("./views/proxy/ProxyPoolSyncView.vue"),
+  "proxy/proxylog": () => import("./views/proxy/ProxyLogView.vue"),
+  "memory/dashboard": () => import("./views/memory/DashboardView.vue"),
+  "memory/browse": () => import("./views/memory/BrowseView.vue"),
+  "memory/projects": () => import("./views/memory/ProjectsView.vue"),
+  "memory/profile": () => import("./views/memory/ProfileView.vue"),
+  "memory/hub": () => import("./views/memory/HubView.vue"),
+  "memory/agents": () => import("./views/memory/AgentsView.vue"),
+  "memory/index": () => import("./views/memory/IndexView.vue"),
+  "memory/auto": () => import("./views/memory/AutoView.vue"),
+  "memory/import": () => import("./views/memory/ImportView.vue"),
+  "memory/sync": () => import("./views/memory/SyncView.vue"),
+  "memory/logic": () => import("./views/memory/LogicView.vue"),
+  "prompts/optimize": () => import("./views/prompts/OptimizeView.vue"),
+  "prompts/history": () => import("./views/prompts/HistoryView.vue"),
+  "prompts/library": () => import("./views/prompts/LibraryView.vue"),
+  "prompts/online": () => import("./views/prompts/OnlineView.vue"),
+  "prompts/sync": () => import("./views/prompts/SyncView.vue"),
+  "prompts/prompt-detail": () => import("./views/prompts/PromptDetailView.vue"),
+  "localgw/dashboard": () => import("./views/localgw/LocalgwDashboardView.vue"),
+  "localgw/keys": () => import("./views/localgw/LocalgwKeysView.vue"),
+  "localgw/models": () => import("./views/localgw/LocalgwModelsView.vue"),
+  "localgw/stats": () => import("./views/localgw/LocalgwStatsView.vue"),
+  "localgw/routing": () => import("./views/localgw/LocalgwRoutingView.vue"),
+  "localgw/providers": () => import("./views/localgw/LocalgwProvidersView.vue"),
+  "localgw/ccswitch": () => import("./views/localgw/LocalgwCcSwitchView.vue"),
+  "localgw/netproxy": () => import("./views/localgw/LocalgwNetProxyView.vue"),
+  "localgw/log": () => import("./views/localgw/LocalgwLogView.vue"),
+  "localgw/access": () => import("./views/localgw/LocalgwAccessView.vue"),
+  "container/overview": () => import("./views/container/ContainerOverview.vue"),
+  "insights/usage": () => import("./views/insights/InsightsUsageView.vue"),
+  "insights/pricing": () => import("./views/insights/InsightsPricingView.vue"),
+  "plugins/list": () => import("./views/plugins/PluginsView.vue"),
+};
+
 const pageValid = computed(
   () => app.activePage === "config" || app.moduleOf(app.activeModule).pages.some((p) => p.id === app.activePage)
 );
@@ -736,87 +712,87 @@ const pageValid = computed(
     <PageTabs />
     <main class="main glass">
       <!-- 用量统计模块的数据源顶栏（原应用 AppBar）：仅「用量统计 · 总览」页显示；样式作用域在组件根上 -->
-      <SyncTopBar v-if="on('sync', 'overview')" />
+      <SyncTopBar v-if="seen('sync', 'overview')" v-show="on('sync', 'overview')" />
       <div class="pages" v-show="!app.pluginView">
-        <SkillsDashboardView v-if="seen('skills', 'dashboard')" v-show="on('skills', 'dashboard')" :class="{ 'page-anim': on('skills', 'dashboard') }" />
-        <SkillsLibraryView v-if="seen('skills', 'library')" v-show="on('skills', 'library')" :class="{ 'page-anim': on('skills', 'library') }" />
-        <SkillsDedupView v-if="seen('skills', 'dedup')" v-show="on('skills', 'dedup')" :class="{ 'page-anim': on('skills', 'dedup') }" />
-        <SkillsSyncView v-if="seen('skills', 'sync')" v-show="on('skills', 'sync')" :class="{ 'page-anim': on('skills', 'sync') }" />
-        <SkillsWebdavView v-if="seen('skills', 'webdav')" v-show="on('skills', 'webdav')" :class="{ 'page-anim': on('skills', 'webdav') }" />
-        <SkillsSkillDetailView v-if="seen('skills', 'skill-detail')" v-show="on('skills', 'skill-detail')" :class="{ 'page-anim': on('skills', 'skill-detail') }" />
+        <SkillsDashboardView v-if="seen('skills', 'dashboard')" :class="{ 'pg-off': !on('skills', 'dashboard') && warmOn('skills', 'dashboard'), 'pg-cold': !warmOn('skills', 'dashboard') }" :inert="on('skills', 'dashboard') ? undefined : true" />
+        <SkillsLibraryView v-if="seen('skills', 'library')" :class="{ 'pg-off': !on('skills', 'library') && warmOn('skills', 'library'), 'pg-cold': !warmOn('skills', 'library') }" :inert="on('skills', 'library') ? undefined : true" />
+        <SkillsDedupView v-if="seen('skills', 'dedup')" :class="{ 'pg-off': !on('skills', 'dedup') && warmOn('skills', 'dedup'), 'pg-cold': !warmOn('skills', 'dedup') }" :inert="on('skills', 'dedup') ? undefined : true" />
+        <SkillsSyncView v-if="seen('skills', 'sync')" :class="{ 'pg-off': !on('skills', 'sync') && warmOn('skills', 'sync'), 'pg-cold': !warmOn('skills', 'sync') }" :inert="on('skills', 'sync') ? undefined : true" />
+        <SkillsWebdavView v-if="seen('skills', 'webdav')" :class="{ 'pg-off': !on('skills', 'webdav') && warmOn('skills', 'webdav'), 'pg-cold': !warmOn('skills', 'webdav') }" :inert="on('skills', 'webdav') ? undefined : true" />
+        <SkillsSkillDetailView v-if="seen('skills', 'skill-detail')" :class="{ 'pg-off': !on('skills', 'skill-detail') && warmOn('skills', 'skill-detail'), 'pg-cold': !warmOn('skills', 'skill-detail') }" :inert="on('skills', 'skill-detail') ? undefined : true" />
         <!-- 用量统计五页：.sync-page 的样式作用域要求自身同时带 .sync-scope（见 styles/sync.css） -->
-        <SyncOverviewView v-if="seen('sync', 'overview')" v-show="on('sync', 'overview')" class="sync-scope" :class="{ 'page-anim': on('sync', 'overview') }" />
-        <SyncDetailView v-if="seen('sync', 'detail')" v-show="on('sync', 'detail')" class="sync-scope" :class="{ 'page-anim': on('sync', 'detail') }" />
-        <SyncCostsView v-if="seen('sync', 'costs')" v-show="on('sync', 'costs')" class="sync-scope" :class="{ 'page-anim': on('sync', 'costs') }" />
-        <SyncBillingRulesView v-if="seen('sync', 'billing')" v-show="on('sync', 'billing')" class="sync-scope" :class="{ 'page-anim': on('sync', 'billing') }" />
-        <SyncLogView v-if="seen('sync', 'log')" v-show="on('sync', 'log')" class="sync-scope" :class="{ 'page-anim': on('sync', 'log') }" />
-        <ProxyHomeView v-if="seen('proxy', 'home')" v-show="on('proxy', 'home')" :class="{ 'page-anim': on('proxy', 'home') }" />
-        <ProxyAgentsView v-if="seen('proxy', 'agents')" v-show="on('proxy', 'agents')" :class="{ 'page-anim': on('proxy', 'agents') }" />
-        <ProxyCheckinView v-if="seen('proxy', 'checkin')" v-show="on('proxy', 'checkin')" :class="{ 'page-anim': on('proxy', 'checkin') }" />
-        <ProxyExpiryView v-if="seen('proxy', 'expiry')" v-show="on('proxy', 'expiry')" :class="{ 'page-anim': on('proxy', 'expiry') }" />
-        <ProxyPoolSyncView v-if="seen('proxy', 'poolsync')" v-show="on('proxy', 'poolsync')" :class="{ 'page-anim': on('proxy', 'poolsync') }" />
-        <ProxyLogView v-if="seen('proxy', 'proxylog')" v-show="on('proxy', 'proxylog')" :class="{ 'page-anim': on('proxy', 'proxylog') }" />
+        <SyncOverviewView v-if="seen('sync', 'overview')" :class="{ 'pg-off': !on('sync', 'overview') && warmOn('sync', 'overview'), 'pg-cold': !warmOn('sync', 'overview') }" :inert="on('sync', 'overview') ? undefined : true" class="sync-scope" />
+        <SyncDetailView v-if="seen('sync', 'detail')" :class="{ 'pg-off': !on('sync', 'detail') && warmOn('sync', 'detail'), 'pg-cold': !warmOn('sync', 'detail') }" :inert="on('sync', 'detail') ? undefined : true" class="sync-scope" />
+        <SyncCostsView v-if="seen('sync', 'costs')" :class="{ 'pg-off': !on('sync', 'costs') && warmOn('sync', 'costs'), 'pg-cold': !warmOn('sync', 'costs') }" :inert="on('sync', 'costs') ? undefined : true" class="sync-scope" />
+        <SyncBillingRulesView v-if="seen('sync', 'billing')" :class="{ 'pg-off': !on('sync', 'billing') && warmOn('sync', 'billing'), 'pg-cold': !warmOn('sync', 'billing') }" :inert="on('sync', 'billing') ? undefined : true" class="sync-scope" />
+        <SyncLogView v-if="seen('sync', 'log')" :class="{ 'pg-off': !on('sync', 'log') && warmOn('sync', 'log'), 'pg-cold': !warmOn('sync', 'log') }" :inert="on('sync', 'log') ? undefined : true" class="sync-scope" />
+        <ProxyHomeView v-if="seen('proxy', 'home')" :class="{ 'pg-off': !on('proxy', 'home') && warmOn('proxy', 'home'), 'pg-cold': !warmOn('proxy', 'home') }" :inert="on('proxy', 'home') ? undefined : true" />
+        <ProxyAgentsView v-if="seen('proxy', 'agents')" :class="{ 'pg-off': !on('proxy', 'agents') && warmOn('proxy', 'agents'), 'pg-cold': !warmOn('proxy', 'agents') }" :inert="on('proxy', 'agents') ? undefined : true" />
+        <ProxyCheckinView v-if="seen('proxy', 'checkin')" :class="{ 'pg-off': !on('proxy', 'checkin') && warmOn('proxy', 'checkin'), 'pg-cold': !warmOn('proxy', 'checkin') }" :inert="on('proxy', 'checkin') ? undefined : true" />
+        <ProxyExpiryView v-if="seen('proxy', 'expiry')" :class="{ 'pg-off': !on('proxy', 'expiry') && warmOn('proxy', 'expiry'), 'pg-cold': !warmOn('proxy', 'expiry') }" :inert="on('proxy', 'expiry') ? undefined : true" />
+        <ProxyPoolSyncView v-if="seen('proxy', 'poolsync')" :class="{ 'pg-off': !on('proxy', 'poolsync') && warmOn('proxy', 'poolsync'), 'pg-cold': !warmOn('proxy', 'poolsync') }" :inert="on('proxy', 'poolsync') ? undefined : true" />
+        <ProxyLogView v-if="seen('proxy', 'proxylog')" :class="{ 'pg-off': !on('proxy', 'proxylog') && warmOn('proxy', 'proxylog'), 'pg-cold': !warmOn('proxy', 'proxylog') }" :inert="on('proxy', 'proxylog') ? undefined : true" />
         <!-- 记忆中枢九页：各页自带 .memory-scope 容器（样式作用域见 styles/memory.css）；
              模型与网关已上移到「设置」弹窗（平台级配置），调用统计并入仪表盘；待确认并入记忆浏览 -->
-        <MemoryDashboardView v-if="seen('memory', 'dashboard')" v-show="on('memory', 'dashboard')" class="page" :class="{ 'page-anim': on('memory', 'dashboard') }" />
-        <MemoryBrowseView v-if="seen('memory', 'browse')" v-show="on('memory', 'browse')" class="page" :class="{ 'page-anim': on('memory', 'browse') }" />
-        <MemoryProjectsView v-if="seen('memory', 'projects')" v-show="on('memory', 'projects')" class="page" :class="{ 'page-anim': on('memory', 'projects') }" />
-        <MemoryProfileView v-if="seen('memory', 'profile')" v-show="on('memory', 'profile')" class="page" :class="{ 'page-anim': on('memory', 'profile') }" />
+        <MemoryDashboardView v-if="seen('memory', 'dashboard')" :class="{ 'pg-off': !on('memory', 'dashboard') && warmOn('memory', 'dashboard'), 'pg-cold': !warmOn('memory', 'dashboard') }" :inert="on('memory', 'dashboard') ? undefined : true" class="page" />
+        <MemoryBrowseView v-if="seen('memory', 'browse')" :class="{ 'pg-off': !on('memory', 'browse') && warmOn('memory', 'browse'), 'pg-cold': !warmOn('memory', 'browse') }" :inert="on('memory', 'browse') ? undefined : true" class="page" />
+        <MemoryProjectsView v-if="seen('memory', 'projects')" :class="{ 'pg-off': !on('memory', 'projects') && warmOn('memory', 'projects'), 'pg-cold': !warmOn('memory', 'projects') }" :inert="on('memory', 'projects') ? undefined : true" class="page" />
+        <MemoryProfileView v-if="seen('memory', 'profile')" :class="{ 'pg-off': !on('memory', 'profile') && warmOn('memory', 'profile'), 'pg-cold': !warmOn('memory', 'profile') }" :inert="on('memory', 'profile') ? undefined : true" class="page" />
         <!-- 接入与迁移：Agent 接入 + 导入历史 + 多机同步三段合一（v1.90 起为默认页签） -->
-        <MemoryHubView v-if="seen('memory', 'hub')" v-show="on('memory', 'hub')" class="page" :class="{ 'page-anim': on('memory', 'hub') }" />
+        <MemoryHubView v-if="seen('memory', 'hub')" :class="{ 'pg-off': !on('memory', 'hub') && warmOn('memory', 'hub'), 'pg-cold': !warmOn('memory', 'hub') }" :inert="on('memory', 'hub') ? undefined : true" class="page" />
         <!-- 旧三段页签保留渲染：老配置显式勾选过它们的用户仍能打开（默认白名单已切到 hub） -->
-        <MemoryAgentsView v-if="seen('memory', 'agents')" v-show="on('memory', 'agents')" class="page" :class="{ 'page-anim': on('memory', 'agents') }" />
-        <MemoryIndexView v-if="seen('memory', 'index')" v-show="on('memory', 'index')" class="page" :class="{ 'page-anim': on('memory', 'index') }" />
-        <MemoryAutoView v-if="seen('memory', 'auto')" v-show="on('memory', 'auto')" class="page" :class="{ 'page-anim': on('memory', 'auto') }" />
-        <MemoryImportView v-if="seen('memory', 'import')" v-show="on('memory', 'import')" class="page" :class="{ 'page-anim': on('memory', 'import') }" />
-        <MemorySyncView v-if="seen('memory', 'sync')" v-show="on('memory', 'sync')" class="page" :class="{ 'page-anim': on('memory', 'sync') }" />
-        <MemoryLogicView v-if="seen('memory', 'logic')" v-show="on('memory', 'logic')" class="page" :class="{ 'page-anim': on('memory', 'logic') }" />
+        <MemoryAgentsView v-if="seen('memory', 'agents')" :class="{ 'pg-off': !on('memory', 'agents') && warmOn('memory', 'agents'), 'pg-cold': !warmOn('memory', 'agents') }" :inert="on('memory', 'agents') ? undefined : true" class="page" />
+        <MemoryIndexView v-if="seen('memory', 'index')" :class="{ 'pg-off': !on('memory', 'index') && warmOn('memory', 'index'), 'pg-cold': !warmOn('memory', 'index') }" :inert="on('memory', 'index') ? undefined : true" class="page" />
+        <MemoryAutoView v-if="seen('memory', 'auto')" :class="{ 'pg-off': !on('memory', 'auto') && warmOn('memory', 'auto'), 'pg-cold': !warmOn('memory', 'auto') }" :inert="on('memory', 'auto') ? undefined : true" class="page" />
+        <MemoryImportView v-if="seen('memory', 'import')" :class="{ 'pg-off': !on('memory', 'import') && warmOn('memory', 'import'), 'pg-cold': !warmOn('memory', 'import') }" :inert="on('memory', 'import') ? undefined : true" class="page" />
+        <MemorySyncView v-if="seen('memory', 'sync')" :class="{ 'pg-off': !on('memory', 'sync') && warmOn('memory', 'sync'), 'pg-cold': !warmOn('memory', 'sync') }" :inert="on('memory', 'sync') ? undefined : true" class="page" />
+        <MemoryLogicView v-if="seen('memory', 'logic')" :class="{ 'pg-off': !on('memory', 'logic') && warmOn('memory', 'logic'), 'pg-cold': !warmOn('memory', 'logic') }" :inert="on('memory', 'logic') ? undefined : true" class="page" />
         <!-- 提示词库五页：各页自带 .page.prompts-scope 容器（样式作用域见 styles/prompts.css）；
              页 id 与 MODULES 一一对应；prompt-detail 是隐藏页（从库/优化结果点卡片进入），不进横条菜单 -->
-        <PromptsOptimizeView v-if="seen('prompts', 'optimize')" v-show="on('prompts', 'optimize')" :class="{ 'page-anim': on('prompts', 'optimize') }" />
-        <PromptsHistoryView v-if="seen('prompts', 'history')" v-show="on('prompts', 'history')" :class="{ 'page-anim': on('prompts', 'history') }" />
-        <PromptsLibraryView v-if="seen('prompts', 'library')" v-show="on('prompts', 'library')" :class="{ 'page-anim': on('prompts', 'library') }" />
-        <PromptsOnlineView v-if="seen('prompts', 'online')" v-show="on('prompts', 'online')" :class="{ 'page-anim': on('prompts', 'online') }" />
-        <PromptsSyncView v-if="seen('prompts', 'sync')" v-show="on('prompts', 'sync')" :class="{ 'page-anim': on('prompts', 'sync') }" />
-        <PromptsPromptDetailView v-if="seen('prompts', 'prompt-detail')" v-show="on('prompts', 'prompt-detail')" :class="{ 'page-anim': on('prompts', 'prompt-detail') }" />
+        <PromptsOptimizeView v-if="seen('prompts', 'optimize')" :class="{ 'pg-off': !on('prompts', 'optimize') && warmOn('prompts', 'optimize'), 'pg-cold': !warmOn('prompts', 'optimize') }" :inert="on('prompts', 'optimize') ? undefined : true" />
+        <PromptsHistoryView v-if="seen('prompts', 'history')" :class="{ 'pg-off': !on('prompts', 'history') && warmOn('prompts', 'history'), 'pg-cold': !warmOn('prompts', 'history') }" :inert="on('prompts', 'history') ? undefined : true" />
+        <PromptsLibraryView v-if="seen('prompts', 'library')" :class="{ 'pg-off': !on('prompts', 'library') && warmOn('prompts', 'library'), 'pg-cold': !warmOn('prompts', 'library') }" :inert="on('prompts', 'library') ? undefined : true" />
+        <PromptsOnlineView v-if="seen('prompts', 'online')" :class="{ 'pg-off': !on('prompts', 'online') && warmOn('prompts', 'online'), 'pg-cold': !warmOn('prompts', 'online') }" :inert="on('prompts', 'online') ? undefined : true" />
+        <PromptsSyncView v-if="seen('prompts', 'sync')" :class="{ 'pg-off': !on('prompts', 'sync') && warmOn('prompts', 'sync'), 'pg-cold': !warmOn('prompts', 'sync') }" :inert="on('prompts', 'sync') ? undefined : true" />
+        <PromptsPromptDetailView v-if="seen('prompts', 'prompt-detail')" :class="{ 'pg-off': !on('prompts', 'prompt-detail') && warmOn('prompts', 'prompt-detail'), 'pg-cold': !warmOn('prompts', 'prompt-detail') }" :inert="on('prompts', 'prompt-detail') ? undefined : true" />
         <!-- 本地网关十页：页面形式照搬旧版「反代网关」七页（总览 / API Keys / 模型目录 /
              用量统计 / 自定义提供商 / 生态接入 / 网络代理）+ 路由与渠道 / 请求日志 / 接入与文档。
              各页自带 .page 容器（样式作用域见 styles/localgw.css）；
              后端 IPC 未接入时页面各自降级为「后端未就绪」占位，不影响其它模块 -->
-        <LocalgwDashboardView v-if="seen('localgw', 'dashboard')" v-show="on('localgw', 'dashboard')" :class="{ 'page-anim': on('localgw', 'dashboard') }" />
-        <LocalgwKeysView v-if="seen('localgw', 'keys')" v-show="on('localgw', 'keys')" :class="{ 'page-anim': on('localgw', 'keys') }" />
-        <LocalgwModelsView v-if="seen('localgw', 'models')" v-show="on('localgw', 'models')" :class="{ 'page-anim': on('localgw', 'models') }" />
-        <LocalgwStatsView v-if="seen('localgw', 'stats')" v-show="on('localgw', 'stats')" :class="{ 'page-anim': on('localgw', 'stats') }" />
-        <LocalgwRoutingView v-if="seen('localgw', 'routing')" v-show="on('localgw', 'routing')" :class="{ 'page-anim': on('localgw', 'routing') }" />
-        <LocalgwProvidersView v-if="seen('localgw', 'providers')" v-show="on('localgw', 'providers')" :class="{ 'page-anim': on('localgw', 'providers') }" />
-        <LocalgwCcSwitchView v-if="seen('localgw', 'ccswitch')" v-show="on('localgw', 'ccswitch')" :class="{ 'page-anim': on('localgw', 'ccswitch') }" />
-        <LocalgwNetProxyView v-if="seen('localgw', 'netproxy')" v-show="on('localgw', 'netproxy')" :class="{ 'page-anim': on('localgw', 'netproxy') }" />
-        <LocalgwLogView v-if="seen('localgw', 'log')" v-show="on('localgw', 'log')" :class="{ 'page-anim': on('localgw', 'log') }" />
-        <LocalgwAccessView v-if="seen('localgw', 'access')" v-show="on('localgw', 'access')" :class="{ 'page-anim': on('localgw', 'access') }" />
+        <LocalgwDashboardView v-if="seen('localgw', 'dashboard')" :class="{ 'pg-off': !on('localgw', 'dashboard') && warmOn('localgw', 'dashboard'), 'pg-cold': !warmOn('localgw', 'dashboard') }" :inert="on('localgw', 'dashboard') ? undefined : true" />
+        <LocalgwKeysView v-if="seen('localgw', 'keys')" :class="{ 'pg-off': !on('localgw', 'keys') && warmOn('localgw', 'keys'), 'pg-cold': !warmOn('localgw', 'keys') }" :inert="on('localgw', 'keys') ? undefined : true" />
+        <LocalgwModelsView v-if="seen('localgw', 'models')" :class="{ 'pg-off': !on('localgw', 'models') && warmOn('localgw', 'models'), 'pg-cold': !warmOn('localgw', 'models') }" :inert="on('localgw', 'models') ? undefined : true" />
+        <LocalgwStatsView v-if="seen('localgw', 'stats')" :class="{ 'pg-off': !on('localgw', 'stats') && warmOn('localgw', 'stats'), 'pg-cold': !warmOn('localgw', 'stats') }" :inert="on('localgw', 'stats') ? undefined : true" />
+        <LocalgwRoutingView v-if="seen('localgw', 'routing')" :class="{ 'pg-off': !on('localgw', 'routing') && warmOn('localgw', 'routing'), 'pg-cold': !warmOn('localgw', 'routing') }" :inert="on('localgw', 'routing') ? undefined : true" />
+        <LocalgwProvidersView v-if="seen('localgw', 'providers')" :class="{ 'pg-off': !on('localgw', 'providers') && warmOn('localgw', 'providers'), 'pg-cold': !warmOn('localgw', 'providers') }" :inert="on('localgw', 'providers') ? undefined : true" />
+        <LocalgwCcSwitchView v-if="seen('localgw', 'ccswitch')" :class="{ 'pg-off': !on('localgw', 'ccswitch') && warmOn('localgw', 'ccswitch'), 'pg-cold': !warmOn('localgw', 'ccswitch') }" :inert="on('localgw', 'ccswitch') ? undefined : true" />
+        <LocalgwNetProxyView v-if="seen('localgw', 'netproxy')" :class="{ 'pg-off': !on('localgw', 'netproxy') && warmOn('localgw', 'netproxy'), 'pg-cold': !warmOn('localgw', 'netproxy') }" :inert="on('localgw', 'netproxy') ? undefined : true" />
+        <LocalgwLogView v-if="seen('localgw', 'log')" :class="{ 'pg-off': !on('localgw', 'log') && warmOn('localgw', 'log'), 'pg-cold': !warmOn('localgw', 'log') }" :inert="on('localgw', 'log') ? undefined : true" />
+        <LocalgwAccessView v-if="seen('localgw', 'access')" :class="{ 'pg-off': !on('localgw', 'access') && warmOn('localgw', 'access'), 'pg-cold': !warmOn('localgw', 'access') }" :inert="on('localgw', 'access') ? undefined : true" />
         <!-- 容器专属三板块（服务总览 / 用量中心 / 外置插件）：数据全部来自容器管理面 REST 与 localgw_* RPC，
              桌面形态拿不到 capabilities ⇒ 这些分支永远 false ⇒ 一行都不挂载 -->
-        <ContainerOverviewView v-if="seen('container', 'overview')" v-show="on('container', 'overview')" class="page" :class="{ 'page-anim': on('container', 'overview') }" />
-        <InsightsUsageView v-if="seen('insights', 'usage')" v-show="on('insights', 'usage')" class="page" :class="{ 'page-anim': on('insights', 'usage') }" />
-        <InsightsPricingView v-if="seen('insights', 'pricing')" v-show="on('insights', 'pricing')" class="page" :class="{ 'page-anim': on('insights', 'pricing') }" />
-        <PluginsView v-if="seen('plugins', 'list')" v-show="on('plugins', 'list')" class="page" :class="{ 'page-anim': on('plugins', 'list') }" />
+        <ContainerOverviewView v-if="seen('container', 'overview')" :class="{ 'pg-off': !on('container', 'overview') && warmOn('container', 'overview'), 'pg-cold': !warmOn('container', 'overview') }" :inert="on('container', 'overview') ? undefined : true" class="page" />
+        <InsightsUsageView v-if="seen('insights', 'usage')" :class="{ 'pg-off': !on('insights', 'usage') && warmOn('insights', 'usage'), 'pg-cold': !warmOn('insights', 'usage') }" :inert="on('insights', 'usage') ? undefined : true" class="page" />
+        <InsightsPricingView v-if="seen('insights', 'pricing')" :class="{ 'pg-off': !on('insights', 'pricing') && warmOn('insights', 'pricing'), 'pg-cold': !warmOn('insights', 'pricing') }" :inert="on('insights', 'pricing') ? undefined : true" class="page" />
+        <PluginsView v-if="seen('plugins', 'list')" :class="{ 'pg-off': !on('plugins', 'list') && warmOn('plugins', 'list'), 'pg-cold': !warmOn('plugins', 'list') }" :inert="on('plugins', 'list') ? undefined : true" class="page" />
         <!-- 各模块的配置页：右上「配置」按钮切换到这里的页面（page + cfg-body 组合出页壳与留白）；
              配置页内部的二级子板块 tab 由各 section 自己渲染 -->
-        <div v-if="seen('skills', 'config')" v-show="on('skills', 'config')" class="page cfg-body" :class="{ 'page-anim': on('skills', 'config') }">
+        <div v-if="seen('skills', 'config')" :class="{ 'pg-off': !on('skills', 'config') && warmOn('skills', 'config'), 'pg-cold': !warmOn('skills', 'config') }" :inert="on('skills', 'config') ? undefined : true" class="page cfg-body">
           <ConfigSkillsSection />
         </div>
-        <div v-if="seen('sync', 'config')" v-show="on('sync', 'config')" class="page cfg-body" :class="{ 'page-anim': on('sync', 'config') }">
+        <div v-if="seen('sync', 'config')" :class="{ 'pg-off': !on('sync', 'config') && warmOn('sync', 'config'), 'pg-cold': !warmOn('sync', 'config') }" :inert="on('sync', 'config') ? undefined : true" class="page cfg-body">
           <ConfigUsageSection />
         </div>
-        <div v-if="seen('proxy', 'config')" v-show="on('proxy', 'config')" class="page cfg-body" :class="{ 'page-anim': on('proxy', 'config') }">
+        <div v-if="seen('proxy', 'config')" :class="{ 'pg-off': !on('proxy', 'config') && warmOn('proxy', 'config'), 'pg-cold': !warmOn('proxy', 'config') }" :inert="on('proxy', 'config') ? undefined : true" class="page cfg-body">
           <ConfigProxySection />
         </div>
-        <div v-if="seen('memory', 'config')" v-show="on('memory', 'config')" class="page cfg-body" :class="{ 'page-anim': on('memory', 'config') }">
+        <div v-if="seen('memory', 'config')" :class="{ 'pg-off': !on('memory', 'config') && warmOn('memory', 'config'), 'pg-cold': !warmOn('memory', 'config') }" :inert="on('memory', 'config') ? undefined : true" class="page cfg-body">
           <ConfigMemorySection />
         </div>
-        <div v-if="seen('prompts', 'config')" v-show="on('prompts', 'config')" class="page cfg-body" :class="{ 'page-anim': on('prompts', 'config') }">
+        <div v-if="seen('prompts', 'config')" :class="{ 'pg-off': !on('prompts', 'config') && warmOn('prompts', 'config'), 'pg-cold': !warmOn('prompts', 'config') }" :inert="on('prompts', 'config') ? undefined : true" class="page cfg-body">
           <ConfigPromptsSection />
         </div>
-        <div v-if="seen('localgw', 'config')" v-show="on('localgw', 'config')" class="page cfg-body" :class="{ 'page-anim': on('localgw', 'config') }">
+        <div v-if="seen('localgw', 'config')" :class="{ 'pg-off': !on('localgw', 'config') && warmOn('localgw', 'config'), 'pg-cold': !warmOn('localgw', 'config') }" :inert="on('localgw', 'config') ? undefined : true" class="page cfg-body">
           <ConfigLocalgwSection />
         </div>
         <!-- 兜底：当前 (模块, 页) 没有任何视图承接时的可见提示（正常路径不会出现，见 pageValid）。

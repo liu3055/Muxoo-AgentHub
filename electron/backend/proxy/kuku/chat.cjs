@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-29
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -220,7 +220,7 @@ async function runChat(ctx) {
   const body = ctx.body || {};
   const emit = typeof ctx.emit === "function" ? ctx.emit : () => {};
   // ctx.model 才是"要转发给上游的那一个"（网关已按目录/别名/反向映射解过），body.model 是客户端请求名。
-  // 优先用 ctx.model：统一虚拟名（如 AgentHub-1.0）拿去做 resolveModel 会被判"未知名"而静默回退 auto，
+  // 优先用 ctx.model：统一虚拟名（如 Muxoo-AgentHub-1.0）拿去做 resolveModel 会被判"未知名"而静默回退 auto，
   // 表现就是"选了 A、实际用的是 auto"。
   const requestedModel = String(ctx.model || body.model || "").trim();
   const model = models.resolveModel(requestedModel);

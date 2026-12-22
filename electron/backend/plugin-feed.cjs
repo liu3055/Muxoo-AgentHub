@@ -113,7 +113,7 @@ function catalog(entries, { installed = new Map(), hostVersion = "0.0.0", target
     const platformOk = platformMatches(entry, target);
     const hostOk = !(entry.minHostVersion && compareVersion(hostVersion, entry.minHostVersion) < 0);
     const supported = platformOk && hostOk;
-    const reason = !platformOk ? "当前系统暂不支持该插件" : !hostOk ? `需要 AgentHub >= ${entry.minHostVersion}` : "";
+    const reason = !platformOk ? "当前系统暂不支持该插件" : !hostOk ? `需要 Muxoo-AgentHub >= ${entry.minHostVersion}` : "";
     const local = installed.get(entry.id);
     if (local) {
       const updatable = supported && compareVersion(local.version, entry.version) < 0;

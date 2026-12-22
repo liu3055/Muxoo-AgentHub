@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -14,6 +14,20 @@
 const path = require("node:path");
 const fs = require("node:fs");
 const { app, BrowserWindow, Tray, Menu, nativeImage, shell, ipcMain, nativeTheme, Notification, globalShortcut } = require("electron");
+
+// 目录名用 productName 大小写（userData = %APPDATA%\Muxoo-AgentHub），与安装名/任务栏一致。
+// 放在加载 backend 模块之前设置，确保所有模块读到的 userData 都是新品牌目录。
+app.setName("Muxoo-AgentHub");
+// 二次改名迁移：首次启动新品牌时，若旧版数据目录存在而新目录不存在，整目录搬过来，
+// 保留升级用户的配置、号池凭据与本地数据库；迁移失败不阻断启动（按全新目录运行）。
+try {
+  const appDataRoot = app.getPath("appData");
+  const newUserData = path.join(appDataRoot, "Muxoo-AgentHub");
+  const legacyUserData = path.join(appDataRoot, "AgentHub");
+  if (!fs.existsSync(newUserData) && fs.existsSync(legacyUserData)) {
+    fs.renameSync(legacyUserData, newUserData);
+  }
+} catch { /* 跨卷或权限不足时放弃迁移，不影响启动 */ }
 
 // ===== 闪退取证（本地补丁 __agenthubCrashTrace）=====
 // 1.42.0 出现静默退出：Windows 无 Application Error 事件、无 minidump、应用自身零日志，
@@ -33,7 +47,7 @@ function memUsage() {
   return `rss=${Math.round(m.rss / MB)}MB heap=${Math.round(m.heapUsed / MB)}MB ext=${Math.round(m.external / MB)}MB`;
 }
 function crashLogFile() {
-  return path.join(process.env.APPDATA || app.getPath("appData"), "AgentHub", "logs", "crash.log");
+  return path.join(process.env.APPDATA || app.getPath("appData"), "Muxoo-AgentHub", "logs", "crash.log");
 }
 function __crashLog(kind, detail) {
   if (__crashCount > 50) return;
@@ -95,7 +109,7 @@ process.on("uncaughtException", (e) => {
   // 避免用户看到「双击没反应/一闪而过」却拿不到任何信息。
   if (bootPhase === "requires") {
     try {
-      require("electron").dialog.showErrorBox("AgentHub 启动失败", `原生组件加载失败：${(e && e.message) || e}\n日志：${crashLogFile()}`);
+      require("electron").dialog.showErrorBox("Muxoo-AgentHub 启动失败", `原生组件加载失败：${(e && e.message) || e}\n日志：${crashLogFile()}`);
     } catch { /* 无 GUI 时只退出 */ }
     app.exit(1);
   }
@@ -239,9 +253,6 @@ bootStage("requires");
 
 const DEV_URL = process.env.VITE_DEV_SERVER_URL || "http://localhost:1420";
 
-// 目录名用 productName 大小写（userData = %APPDATA%\AgentHub），与安装名/任务栏一致
-app.setName("AgentHub");
-
 let mainWindow = null;
 let tray = null;
 let quitting = false;
@@ -357,9 +368,9 @@ function createWindow() {
     y: clamped.y,
     minWidth: 920,
     minHeight: 640,
-    title: "AgentHub",
+    title: "Muxoo-AgentHub",
     icon: iconPath("icon.png"),
-    // 无边框：原生标题栏（「AgentHub · Agent中控台」+ 最小化/最大化/关闭）整条去掉，
+    // 无边框：原生标题栏（「Muxoo-AgentHub · Agent中控台」+ 最小化/最大化/关闭）整条去掉，
     // 改由渲染层自绘 —— 左上角品牌卡 + 右上角横条卡最右侧的窗口按钮（见 TopBarActions.vue）。
     // 拖拽靠 CSS 的 -webkit-app-region: drag；缩放仍由系统边缘热区负责（resizable 默认 true）
     frame: false,
@@ -530,7 +541,7 @@ function triggerSync() {
   const cfg = config.loadConfig();
   if (remotesync.isRunning()) return;
   if (!remotesync.configured(cfg)) {
-    notify("AgentHub", "请先在「技能仓库 · WebDAV 同步」页配置服务器地址和账号");
+    notify("Muxoo-AgentHub", "请先在「技能仓库 · WebDAV 同步」页配置服务器地址和账号");
     return;
   }
   remotesync.run(cfg).catch(() => {});
@@ -542,7 +553,7 @@ function triggerUsageSync() {
   // 运行中/恢复中不重复触发：原来直接 run 抛错只 console.error，托盘用户毫无反馈
   const p = usagesync.progress();
   if (p && (p.running || p.restoring)) {
-    notify("AgentHub", p.restoring ? "正在恢复备份，请稍候" : "用量同步正在进行中");
+    notify("Muxoo-AgentHub", p.restoring ? "正在恢复备份，请稍候" : "用量同步正在进行中");
     return;
   }
   const cfg = usageConfig.loadConfig();
@@ -551,7 +562,7 @@ function triggerUsageSync() {
     if (r && r.ok === true) usageScheduler.noteFullSync(Date.now());
   }).catch((e) => {
     console.error("[usage-sync]", e);
-    notify("AgentHub", `用量同步启动失败：${String((e && e.message) || e)}`);
+    notify("Muxoo-AgentHub", `用量同步启动失败：${String((e && e.message) || e)}`);
   });
 }
 
@@ -753,7 +764,7 @@ function refreshTrayMenu() {
   if (tray) {
     try {
       const hasWindow = !!mainWindow && !mainWindow.isDestroyed();
-      tray.setToolTip(hasWindow ? "AgentHub · Agent中控台" : "AgentHub · 界面已释放（点此唤回）");
+      tray.setToolTip(hasWindow ? "Muxoo-AgentHub · Agent中控台" : "Muxoo-AgentHub · 界面已释放（点此唤回）");
     } catch { /* 托盘不可用时忽略 */ }
   }
 }
@@ -791,7 +802,7 @@ function toggleLightweightMode(next) {
     __crashLog("lightweight-toggle", `lightweightMode=${cfg.schedule.lightweightMode}（来自托盘）`);
   } catch (e) {
     __crashLog("lightweight-toggle-failed", String((e && e.message) || e));
-    notify("AgentHub", "轻量模式开关写入失败，请到「设置 · 通用」重试");
+    notify("Muxoo-AgentHub", "轻量模式开关写入失败，请到「设置 · 通用」重试");
   }
   refreshTrayMenu();
 }
@@ -799,7 +810,7 @@ function toggleLightweightMode(next) {
 function createTray() {
   const icon = iconPath("tray.png");
   tray = new Tray(icon.isEmpty() ? iconPath("icon.png") : icon);
-  tray.setToolTip("AgentHub · Agent中控台");
+  tray.setToolTip("Muxoo-AgentHub · Agent中控台");
   refreshTrayMenu();
   tray.on("double-click", showWindow);
 }
@@ -866,23 +877,23 @@ function notifyUsageSync(okFlag, message) {
 watch.setOnEvent(({ kind, summary, count }) => {
   refreshTrayMenu();
   if (kind === "conflict") {
-    notify("AgentHub 技能仓库", `发现 ${count || 0} 个需要裁决的冲突，已跳过自动收纳`);
+    notify("Muxoo-AgentHub 技能仓库", `发现 ${count || 0} 个需要裁决的冲突，已跳过自动收纳`);
     return;
   }
   if (kind === "synced" && summary) {
-    notify("AgentHub 技能仓库", `自动收纳完成：${summary.imported} 个新增 · 挂载 ${summary.mounted} 处 · 合并重复 ${summary.merged} 份`);
+    notify("Muxoo-AgentHub 技能仓库", `自动收纳完成：${summary.imported} 个新增 · 挂载 ${summary.mounted} 处 · 合并重复 ${summary.merged} 份`);
   }
 });
 
 // ===== 单实例锁 =====
 // 开发旁路：AGENTHUB_ALLOW_MULTI=1 时跳过单实例锁，并隔离 userData，
-// 使 `npm run dev` 能在安装版 AgentHub 仍在运行时并存（否则新实例拿不到锁会干净退出，
+// 使 `npm run dev` 能在安装版 Muxoo-AgentHub 仍在运行时并存（否则新实例拿不到锁会干净退出，
 // concurrently -k 随即把 vite 一起关掉——表现为"npm run dev 一闪而过"）。
 // 仅用于本地开发调试，生产不设该变量，行为与原来完全一致。
 const ALLOW_MULTI = process.env.AGENTHUB_ALLOW_MULTI === "1";
 if (ALLOW_MULTI) {
   // userData 隔离：避免与安装版争抢同一个库/日志/缓存
-  app.setPath("userData", path.join(app.getPath("appData"), "AgentHub-dev"));
+  app.setPath("userData", path.join(app.getPath("appData"), "Muxoo-AgentHub-dev"));
 }
 const gotLock = ALLOW_MULTI ? true : app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -1041,7 +1052,7 @@ if (!gotLock) {
     __crashLog("whenReady-failed", __describe(e));
     // 没有窗口时继续活着就是「无窗口僵尸」；明确告知原因并退出。已有窗口则弹窗提示后保留。
     try {
-      require("electron").dialog.showErrorBox("AgentHub 启动异常", `初始化失败：${(e && e.message) || e}\n日志：${crashLogFile()}`);
+      require("electron").dialog.showErrorBox("Muxoo-AgentHub 启动异常", `初始化失败：${(e && e.message) || e}\n日志：${crashLogFile()}`);
     } catch { /* 无 GUI */ }
     if (!mainWindow) app.exit(1);
   });

@@ -5,7 +5,7 @@
  * 只把用户手写并打了 [pinned] 标记的行原样带到新版本。这里负责识别这些行。
  *
  * 关键约束：自动生成的提示语本身含 "[pinned]" 字样——
- *   <!-- 本文件由 AgentHub 记忆中枢生成；手改内容请加 [pinned] 前缀，下次生成不会覆盖 -->
+ *   <!-- 本文件由 Muxoo-AgentHub 记忆中枢生成；手改内容请加 [pinned] 前缀，下次生成不会覆盖 -->
  * 若按字面 includes("[pinned]") 取行，上一版自己的提示行也会被当成用户手改内容再追加一遍，
  * 于是每次重新生成都往正文尾部堆一份提示；实测六天从 2 行涨到 17 行，memory_core 读出来的
  * 画像被重复注释占满并触发 token 截断。因此凡是「自动生成」的行必须先排除。
@@ -13,7 +13,7 @@
 "use strict";
 
 const PINNED_TAG = "[pinned]";
-const GENERATED_HINT = "本文件由 AgentHub 记忆中枢生成";
+const GENERATED_HINT = "本文件由 Muxoo-AgentHub 记忆中枢生成";
 
 /** 该行是否为需要保留的用户手改行（自动生成的提示行不算） */
 function isPinnedLine(line) {

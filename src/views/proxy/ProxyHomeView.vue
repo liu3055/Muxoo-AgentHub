@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -92,9 +92,21 @@ function stopPoll() {
   pollTimer = undefined;
 }
 
+// 切入页时的自动刷新：6 秒内已刷过就不重复；刷新延后到页面首帧之后，
+// 避免 proxy_status / proxy_oplog_list 的主进程同步查询挡住切换帧
+let lastActivateRefreshAt = 0;
+function refreshOnActivate() {
+  const now = Date.now();
+  if (now - lastActivateRefreshAt < 60000) return;
+  lastActivateRefreshAt = now;
+  setTimeout(() => {
+    if (active.value) void refresh();
+  }, 90);
+}
+
 watch(active, (on) => {
   if (on) {
-    refresh();
+    refreshOnActivate();
     startPoll();
   } else {
     stopPoll();
@@ -103,7 +115,7 @@ watch(active, (on) => {
 });
 
 onMounted(() => {
-  refresh();
+  refreshOnActivate();
   startPoll();
   offEvent = api.onUpdateEvent((e) => {
     const p = e as { event?: string; type?: string };

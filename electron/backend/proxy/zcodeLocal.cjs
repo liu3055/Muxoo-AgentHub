@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -33,7 +33,7 @@
 //     校验，指纹变更会被判会话冲突踢线（relay 下发 KICKED，客户端只重连不换身份，永不自愈；
 //     本机 2026-09-29 实证：切号换指纹后远程当天失效，反查 app.asar 代码坐实）。
 //     因此 live 指纹必须终生恒定（anchor.remoteMid 锚定），切号绝不碰它；每号一枚的专属
-//     指纹只体现在账号 meta.deviceMid（AgentHub 自身领取请求头按号注入），官方客户端里
+//     指纹只体现在账号 meta.deviceMid（Muxoo-AgentHub 自身领取请求头按号注入），官方客户端里
 //     领套餐走「领取模式」人工窗口：临时借出 → 人工领取 → 恢复锚定值（见 applyDeviceMid）。
 "use strict";
 const fs = require("node:fs");
@@ -272,8 +272,8 @@ function readProfiles() {
   return out;
 }
 
-// ===== meta.sw 切号快照的加密封装（值逐个走 AgentHub DPAPI 信封，meta 落库不明文） =====
-// 前缀撞名陷阱（必须显式处理）：zcode 的 enc:v1: 密文与 AgentHub DPAPI 信封前缀同为 enc:v1:，
+// ===== meta.sw 切号快照的加密封装（值逐个走 Muxoo-AgentHub DPAPI 信封，meta 落库不明文） =====
+// 前缀撞名陷阱（必须显式处理）：zcode 的 enc:v1: 密文与 Muxoo-AgentHub DPAPI 信封前缀同为 enc:v1:，
 // config.encryptSecret 对"已是密文形态"的值直接跳过封装（撞名透传）。若把 zcode enc 串原样塞进 meta，
 // 读侧 decryptSecret 会把它当自己的信封去解密——safeStorage 可用的环境里必然解不开 → 静默回 ""，
 // relay pass_hash 这类 enc 原样值会无声丢失。规避：seal 前加 "ZCV1:" 命名空间前缀，unseal 时先剥再走 DPAPI。

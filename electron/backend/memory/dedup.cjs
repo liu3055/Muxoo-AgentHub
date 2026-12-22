@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 四层递进去重：L1 精确哈希 / L2 文本近似 / L3 BM25 候选 / L4 语义判定（LLM）。
@@ -437,7 +437,7 @@ class DedupEngine {
     // 作废收口，不让用户在"处理失败"上反复点击（与 index.resolveReview 同口径）
     if (action !== "dismiss" && (!data.targetId || !data.newId || !svc.getById(data.targetId) || !svc.getById(data.newId))) {
       // 只读库写不进作废标记：如实失败，不能报"已作废"却没落库
-      if (!svc.index.reviewResolve(id, "stale")) return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+      if (!svc.index.reviewResolve(id, "stale")) return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
       return { ok: true, stale: true, message: "建议引用的记忆已不存在（可能已被删除或并入其它记忆），该建议已自动作废" };
     }
     if (action === "adoptNew") {

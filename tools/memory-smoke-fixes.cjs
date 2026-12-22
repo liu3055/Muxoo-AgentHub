@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 第三轮回归断言：把已修复的高/中危逐条钉成可证伪的测试。
@@ -312,18 +312,18 @@ async function main() {
   // v1.42.1 之前 writeMemory 拼小写 slug 路径、watcher 拿目录真名，NTFS 上同一文件在索引里
   // 留下两行只差大小写（同 id 同内容）：界面显示两遍、删一条留幽灵；项目卡也按大小写裂成两张。
   // 这里照原样造出那两行，断言 normalizeCase 收敛成磁盘口径的一行、且用户状态不丢。
-  const cased = await svc.writeMemory({ title: "大小写脏行条", body: "同一文件在索引里留下两行只差大小写，收敛必须只留磁盘口径的一行。", type: "note", project: "AgentHub" });
+  const cased = await svc.writeMemory({ title: "大小写脏行条", body: "同一文件在索引里留下两行只差大小写，收敛必须只留磁盘口径的一行。", type: "note", project: "Muxoo-AgentHub" });
   const casedRow = svc.index.db.prepare("SELECT * FROM mem WHERE id = ?").get(cased.id);
   const segs = casedRow.path.split("/");
-  const segIdx = segs.indexOf("agenthub") >= 0 ? segs.indexOf("agenthub") : segs.indexOf("AgentHub");
-  segs[segIdx] = segs[segIdx] === "agenthub" ? "AgentHub" : "agenthub";
+  const segIdx = segs.indexOf("agenthub") >= 0 ? segs.indexOf("agenthub") : segs.indexOf("Muxoo-AgentHub");
+  segs[segIdx] = segs[segIdx] === "agenthub" ? "Muxoo-AgentHub" : "agenthub";
   const ghostPath = segs.join("/");
   const cols = Object.keys(casedRow);
   // 只给「索引独有」的状态上值：pinned/starred 在 note 类文件里以 frontmatter 为准（reindexFile 的
   // fm.pinned 优先），拿它断言测不到合并；dup_index / dedup_status / ai_processed 只存在索引里
   svc.index.db.prepare(`INSERT OR REPLACE INTO mem (${cols.join(",")}) VALUES (${cols.map(() => "?").join(",")})`)
     .run(...cols.map((c) => (c === "path" ? ghostPath : c === "dup_index" ? 3 : c === "ai_processed" ? 1 : c === "dedup_status" ? "dedup-l2" : casedRow[c])));
-  svc.index.db.prepare("UPDATE mem SET project = 'AgentHub' WHERE id = ?").run(cased.id); // 历史行的 project 还留着目录真名
+  svc.index.db.prepare("UPDATE mem SET project = 'Muxoo-AgentHub' WHERE id = ?").run(cased.id); // 历史行的 project 还留着目录真名
   check("造出同 id 双 path 的历史状态",
     svc.index.db.prepare("SELECT COUNT(*) AS c FROM mem WHERE id = ?").get(cased.id).c === 2, ghostPath);
   const caseFixed = svc.normalizeCase();
@@ -338,7 +338,7 @@ async function main() {
   // 台账里同项目的两条大小写条目（老版本新建卡留下）：normalize 合并成一条，卡片随之只剩一张
   const regFile = path.join(root, "projects", "_index.json");
   const regJson = JSON.parse(fs.readFileSync(regFile, "utf8"));
-  regJson.projects.push({ slug: "AgentHub", name: "AgentHub", remotes: ["r2"], aliases: ["ah"], localPaths: [], agents: [], origin: "git", created: 2, updated: 2 });
+  regJson.projects.push({ slug: "Muxoo-AgentHub", name: "Muxoo-AgentHub", remotes: ["r2"], aliases: ["ah"], localPaths: [], agents: [], origin: "git", created: 2, updated: 2 });
   fs.writeFileSync(regFile, JSON.stringify(regJson, null, 2));
   const cardsBefore = svc.projects().projects.filter((p) => p.slug.toLowerCase() === "agenthub").length;
   svc.registry.normalize();
@@ -369,13 +369,13 @@ async function main() {
   const linksAfter = linksOf();
   check("收敛后 mem_link 不被连带清空", linksBefore > 0 && linksAfter === linksBefore, JSON.stringify({ linksBefore, linksAfter }));
 
-  // 3) 大小写孪生项目「合并到自身」必须被拦：NTFS 上 projects/AgentHub 与 projects/agenthub 是同一目录，
+  // 3) 大小写孪生项目「合并到自身」必须被拦：NTFS 上 projects/Muxoo-AgentHub 与 projects/agenthub 是同一目录，
   //    放过去会把目标项目的文件当残留整目录进回收站（老代码只认精确相等）
   const twinReg = JSON.parse(fs.readFileSync(regFile, "utf8"));
-  twinReg.projects.push({ slug: "AgentHub", name: "AgentHub", remotes: [], aliases: [], localPaths: [], agents: [], origin: "git", created: 3, updated: 3 });
+  twinReg.projects.push({ slug: "Muxoo-AgentHub", name: "Muxoo-AgentHub", remotes: [], aliases: [], localPaths: [], agents: [], origin: "git", created: 3, updated: 3 });
   fs.writeFileSync(regFile, JSON.stringify(twinReg, null, 2));
   const filesBeforeMerge = svc.store.walkMemoryFiles().length;
-  const twinMerge = await svc.projectMerge("AgentHub", "agenthub");
+  const twinMerge = await svc.projectMerge("Muxoo-AgentHub", "agenthub");
   check("大小写孪生项目合并被拦下且不动磁盘",
     twinMerge.ok === false && svc.store.walkMemoryFiles().length === filesBeforeMerge,
     JSON.stringify({ twinMerge, filesBeforeMerge, filesAfter: svc.store.walkMemoryFiles().length }));

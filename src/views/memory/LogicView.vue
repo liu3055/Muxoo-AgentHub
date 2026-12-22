@@ -1,18 +1,18 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
 <!--
-  AgentHub · 记忆中枢（Memory Hub）
-  Copyright (c) 2026 沐晖 (MUHUIX)
-  https://github.com/MUHUIX/AgentHub
-  本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+  Muxoo-AgentHub · 记忆中枢（Memory Hub）
+  Copyright (c) 2026 沐夏 (liu3055)
+  https://github.com/liu3055/Muxoo-AgentHub
+  本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
 -->
 <!-- 记忆中枢 · 记忆逻辑说明：工作原理、核心三层分层体系、全生命周期工作流与思维导图可视化 -->
 <script setup lang="ts">
@@ -325,11 +325,11 @@ function onPointerUp() {
         >
           <!-- 思维导图核心树状拓扑 -->
           <div class="mindmap-tree">
-            <!-- 根节点：AgentHub 记忆中枢 -->
+            <!-- 根节点：Muxoo-AgentHub 记忆中枢 -->
             <div class="mm-node mm-root">
               <div class="mm-node-inner">
                 <i class="ph ph-brain mm-icon"></i>
-                <div class="mm-node-title">AgentHub 记忆中枢</div>
+                <div class="mm-node-title">Muxoo-AgentHub 记忆中枢</div>
                 <div class="mm-node-sub">跨 Agent 统一外置大脑与决策事实源</div>
               </div>
             </div>

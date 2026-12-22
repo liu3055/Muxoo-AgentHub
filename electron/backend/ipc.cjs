@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -186,7 +186,7 @@ function register(ctx) {
   // 注入也打不开任意地址，白名单比「只校验 http(s)」更难被滥用。
   ipcMain.handle("open_external_url", handle(async ({ url } = {}) => {
     const target = String(url || "");
-    const allow = /^https:\/\/github\.com\/MUHUIX\/AgentHub(\/|$|\?)/i.test(target);
+    const allow = /^https:\/\/github\.com\/liu3055\/Muxoo-AgentHub(\/|$|\?)/i.test(target);
     if (!allow) return { ok: false, message: "只允许打开本项目仓库的链接" };
     await shell.openExternal(target);
     return { ok: true };

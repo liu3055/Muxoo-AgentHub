@@ -1,8 +1,8 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
@@ -65,11 +65,13 @@ function onWheel(e: WheelEvent) {
 // 切换模块后回到条头
 watch(
   () => app.activeModule,
-  () =>
-    nextTick(() => {
-      if (scrollEl.value) scrollEl.value.scrollLeft = 0;
-      updateFades();
-    })
+  () => {
+    // 在 pre flush（组件 DOM 尚未 patch、旧布局未失效）时把页签条滚回开头：
+    // 不做 rAF/nextTick 延后——切页后再写 scrollLeft 会强制整页同步样式/布局（实测约 57ms）。
+    if (scrollEl.value) scrollEl.value.scrollLeft = 0;
+    // 渐隐提示等新页签布局落定后再算，此时读取 scrollWidth 不会强制重排
+    setTimeout(updateFades, 320);
+  }
 );
 onMounted(updateFades);
 </script>

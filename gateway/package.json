@@ -1,7 +1,7 @@
 {
-  "name": "agenthub-gateway",
+  "name": "muxoo-agenthub-gateway",
   "version": "0.0.0-private",
-  "description": "AgentHub Docker headless 形态 · 号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块（版本号以仓库根 package.json 为准）",
+  "description": "Muxoo-AgentHub Docker headless 形态 · 号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块（版本号以仓库根 package.json 为准）",
   "private": true,
   "main": "src/index.cjs",
   "scripts": {

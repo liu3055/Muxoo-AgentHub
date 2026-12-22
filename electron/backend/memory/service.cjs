@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 核心服务层：写记忆、读记忆、失效替换、回收站、项目操作、索引维护、
@@ -278,7 +278,7 @@ class MemoryService {
     return this.withWrite(async () => {
       const cfg = this.flat();
       if (this.index.readOnly) {
-        return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再写入" };
+        return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再写入" };
       }
       if (cfg["privacy.pause"]) {
         return { ok: false, message: "隐私模式已开启，写入被暂停（可在记忆中枢设置中关闭）" };
@@ -354,7 +354,7 @@ class MemoryService {
 
       const id = newId(new Date(now));
       const dateStr = isoDate(now);
-      // 索引 path 以磁盘真实大小写为准（canonicalRel）：目录是历史大写时（AgentHub）
+      // 索引 path 以磁盘真实大小写为准（canonicalRel）：目录是历史大写时（Muxoo-AgentHub）
       // 否则 slug 小写会拼出 projects/agenthub/… 与 watcher 的 reindexFile 路径分叉，
       // 造成同一 id 两条 path（界面显示两遍、删一条留幽灵）
       const rel = this.store.canonicalRel(layout.memoryRelPath({ slug: cls.slug, layer, agent, type, dateStr, id }));
@@ -523,7 +523,7 @@ class MemoryService {
   async updateMemory(id, patch, relPath) {
     return this.withWrite(async () => {
       if (this.index.readOnly) {
-        return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再编辑" };
+        return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再编辑" };
       }
       const row = this.index.getById(id, relPath);
       if (!row) return { ok: false, message: "记忆不存在" };
@@ -622,7 +622,7 @@ class MemoryService {
 
   async deleteMemory(id, { purge = false, relPath } = {}) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再删除" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再删除" };
     }
     return this.withWrite(() => this._deleteMemoryLocked(id, { purge, relPath }));
   }
@@ -655,7 +655,7 @@ class MemoryService {
 
   async markSuperseded(id, byId, reason) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
     }
     return this.withWrite(() => this._markSupersededLocked(id, byId, reason));
   }
@@ -705,7 +705,7 @@ class MemoryService {
   // 撤销必须落在文件上才算数，失败要如实告知。
   async unmarkSuperseded(id) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
     }
     return this.withWrite(() => this._unmarkSupersededLocked(id));
   }
@@ -742,7 +742,7 @@ class MemoryService {
 
   async trashRestore(name, destRel) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再还原" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再还原" };
     }
     return this.withWrite(async () => {
       let rel = destRel || (this.store.trashMeta(name) || {}).originPath;
@@ -888,7 +888,7 @@ class MemoryService {
    */
   async cleanupRun({ conflictPaths } = {}) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再清理" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再清理" };
     }
     return this.withWrite(async () => {
       const scan = this.cleanupScan({ conflictPaths });
@@ -1242,7 +1242,7 @@ class MemoryService {
    *
    * 为什么需要：`projectAssignSilent` 对「目标路径 == 当前路径」直接跳过，而合并末尾的
    * 源目录清理会把已经搬空的目录整体 rmSync。两者叠加时，少数行会留在源项目下但文件
-   * 已经不在（实测 AgentHub 合并后残留 7 条 bodyMissing 行）。这些行会让「全部记忆」里
+   * 已经不在（实测 Muxoo-AgentHub 合并后残留 7 条 bodyMissing 行）。这些行会让「全部记忆」里
    * 残留幽灵记录，也让源卡删除后条数统计对不上。
    * 处理：文件已不存在的行直接删（内容在回收站）；文件仍在的再搬一次归属。
    * @returns {number} 清掉的失效行数
@@ -1302,7 +1302,7 @@ class MemoryService {
    * 幂等：没有重复组时不动任何文件。dryRun 只返回计划。
    */
   async consolidateProjects({ dryRun = false } = {}) {
-    if (this.index.readOnly) return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+    if (this.index.readOnly) return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
     return this.withWrite(async () => this._consolidateProjectsLocked({ dryRun }));
   }
 
@@ -1458,7 +1458,7 @@ class MemoryService {
 
   async projectAssign(ids, slug) {
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
     }
     return this.withWrite(async () => {
       // 新建卡片的名字取 slug 反解的仓库名（比整串机器名可读）；已有卡片由 get 命中、名字不动
@@ -1517,11 +1517,11 @@ class MemoryService {
   }
 
   async projectMerge(fromSlug, toSlug) {
-    // 大小写孪生（AgentHub / agenthub）在 NTFS 上是同一个项目目录：放过去会把目标项目的文件
+    // 大小写孪生（Muxoo-AgentHub / agenthub）在 NTFS 上是同一个项目目录：放过去会把目标项目的文件
     // 当「残留」整目录进回收站（老代码只认精确相等，靠上游 slug 精确匹配才侥幸拦住）
     if (String(fromSlug).toLowerCase() === String(toSlug).toLowerCase()) return { ok: false, message: "不能把项目并入自身" };
     if (this.index.readOnly) {
-      return { ok: false, message: "索引库来自更新版本的 AgentHub，当前处于只读模式：请升级应用后再操作" };
+      return { ok: false, message: "索引库来自更新版本的 Muxoo-AgentHub，当前处于只读模式：请升级应用后再操作" };
     }
     return this.withWrite(async () => {
       const target = this.registry.get(toSlug);
@@ -1666,7 +1666,7 @@ class MemoryService {
   // ---------- 索引维护 ----------
 
   reindexFile(rel, legacyRows, opts = {}) {
-    // 入口先归一为磁盘真实大小写：watcher 拿到的是目录真名（projects/AgentHub/…），
+    // 入口先归一为磁盘真实大小写：watcher 拿到的是目录真名（projects/Muxoo-AgentHub/…），
     // 而 slug 小写路径（projects/agenthub/…）也会走到这里。两者若不归一，
     // 同一文件会在索引里留下两条只差大小写的 path（同 id 双 path）。
     rel = this.store.canonicalRel(rel);
@@ -1764,8 +1764,8 @@ class MemoryService {
     }
     // projects/<slug>/ 下的文件如果 frontmatter 缺 project 字段（glossary.md 等系统产出没有该字段位），
     // 按路径归属：否则全部落成「通用」，L2 列表里多份同标题的术语表分不清归属。
-    // 折小写与 classify 产出的 slug 同口径：目录真名可能是历史大写（projects/AgentHub/），
-    // 不折会让同一项目在 project 列里出现 AgentHub / agenthub 两种取值、项目卡随之裂开
+    // 折小写与 classify 产出的 slug 同口径：目录真名可能是历史大写（projects/Muxoo-AgentHub/），
+    // 不折会让同一项目在 project 列里出现 Muxoo-AgentHub / agenthub 两种取值、项目卡随之裂开
     const pathSlug = ((rel.match(/^projects\/([^/]+)\//) || [])[1] || "").toLowerCase() || null;
     // 术语表标题带项目短名（slug 取最后一段）：否则 L2 列表里 N 份都叫「术语表」的记录无法分辨
     const glossarySlug = (rel.match(/^projects\/([^/]+)\/l2\/glossary\.md$/) || [])[1];
@@ -1940,7 +1940,7 @@ class MemoryService {
   pruneOrphans(onDisk) {
     if (this.index.readOnly) return 0;
     const files = onDisk instanceof Set ? onDisk : new Set(this.store.walkMemoryFiles());
-    // 比对折大小写：磁盘遍历给的是目录真名（projects/AgentHub/…），而历史脏行可能是
+    // 比对折大小写：磁盘遍历给的是目录真名（projects/Muxoo-AgentHub/…），而历史脏行可能是
     // projects/agenthub/…。按字符串精确比对时它既不在 files 里、也不是孤儿（文件确实存在），
     // 两边都漏 —— index-scan 反复扫也清不掉它。
     const folded = new Set([...files].map((p) => String(p).toLowerCase()));

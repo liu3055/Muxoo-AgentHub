@@ -1,4 +1,4 @@
-/* ===== AgentHub 设计系统 v3 =====
+/* ===== Muxoo-AgentHub 设计系统 v3 =====
    方向：简约科技 / 液态玻璃 / 单一绿色 accent / 大厂氛围 / 克制动效。
    深色默认，亮色对称。尺寸刻度收敛成三套，新元素一律从中取值，不再出现散值：
    - 圆角四档：壳 18 / 卡片 12 / 控件与外嵌面 8 / 胶囊 999
@@ -24,9 +24,6 @@
   --accent-strong: #6ae89c;
   --accent-dim: rgba(68, 224, 127, 0.12);
   --accent-line: rgba(68, 224, 127, 0.35);
-  /* 液滴光标：实心核颜色 + 外环/光晕辉光色 */
-  --cursor-core: #eafff2;
-  --cursor-glow: rgba(68, 224, 127, 0.55);
   /* 主行动按钮（.btn-cta）三段渐变：深绿 → 主色 → 高光带，亮斑横移做均匀渐变动效 */
   --cta-1: #12a150;
   --cta-2: #3ddc84;
@@ -123,8 +120,6 @@
   --accent-strong: #167a49;
   --accent-dim: rgba(30, 158, 95, 0.1);
   --accent-line: rgba(30, 158, 95, 0.35);
-  --cursor-core: #0b3d24;
-  --cursor-glow: rgba(30, 158, 95, 0.5);
   --cta-1: #0f7a45;
   --cta-2: #1e9e5f;
   --cta-3: #6ee0a4;
@@ -215,12 +210,10 @@ body {
   inset: -28%;
   z-index: -1;
   pointer-events: none;
-  will-change: transform;
 }
 .ambient i {
   position: absolute;
   border-radius: 50%;
-  will-change: transform;
 }
 .ambient i:nth-child(1) {
   width: 48vmax;
@@ -434,7 +427,6 @@ body {
   pointer-events: none;
   background: radial-gradient(closest-side, var(--pool-a), transparent 74%);
   transform: translate3d(-60vmax, -60vmax, 0);
-  will-change: transform;
 }
 .pool + .pool {
   width: 24vmax;
@@ -537,6 +529,23 @@ body {
 .pages {
   flex: 1;
   min-height: 0;
+  position: relative;
+}
+/* 已访问页面常驻叠放：隐藏页只设 opacity:0 + pointer-events:none（+ inert 属性），
+   不用 display:none 丢弃排版。切换只翻转当前页根节点 opacity，不再触发整页样式重算/布局
+   （实测切到重页面时 display:none→block 的样式重算+布局要 50~100ms，叠放后只剩单帧合成） */
+.pages > * {
+  position: absolute;
+  inset: 0;
+  min-width: 0;
+}
+.pages > .pg-off {
+  opacity: 0;
+  pointer-events: none;
+}
+/* 超出热页 LRU 的页面回到 display:none，释放布局/绘制缓存 */
+.pages > .pg-cold {
+  display: none !important;
 }
 /* 外置插件页面（iframe）：与 .pages 同层同尺寸，占满主区域剩余高度。
    背景写死深色：插件界面自带深色设计，避免加载瞬间白闪；
@@ -836,8 +845,8 @@ body {
   border-radius: var(--r-lg);
   border: 1px solid var(--glass-bd);
   background: var(--glass-a);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  /* 不再嵌套 backdrop-filter：卡片位于已模糊的 .glass 主舞台内，再 blur(18px) 视觉差别很小，
+     却会为每张卡额外创建回读层，空闲 GPU/渲染进程内存与合成开销明显升高 */
   box-shadow: var(--glass-glow), var(--glass-shadow);
   padding: 14px 16px;
   position: relative;
@@ -1915,22 +1924,7 @@ body {
       transform: none;
     }
   }
-  .page-anim {
-    animation: pageFadeIn 0.32s var(--ease) both;
-  }
-  /* 页面入场升级：上浮 + 轻微模糊消散，切换页面像玻璃从雾里显影（只动 opacity/transform/filter） */
-  @keyframes pageFadeIn {
-    from {
-      opacity: 0;
-      transform: translateY(8px) scale(0.995);
-      filter: blur(5px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      filter: blur(0);
-    }
-  }
+
 }
 
 /* 关掉动效时：环境色块停在初始位置（漂移动画本身已按 no-preference 关闭），
@@ -2644,114 +2638,6 @@ body {
   }
 }
 
-/* --- 9) 液滴光标 + 点击涟漪（液态玻璃设计稿 v5 的标志性鼠标交互）---
-   DOM 与行为由 src/motion/cursor.ts 创建（触屏 / 减弱动效下不安装，系统光标不受影响）；
-   cursor:none 只挂在 body.cursor-on 上 —— 安装成功且 rAF 已启动才加类，JS 异常时系统光标兜底。
-   输入框保留 text 光标（输入场景需要 I-beam） */
-.cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 2147483000;
-  pointer-events: none;
-}
-/* x-halo：一团更大更慢的光晕垫底（位置由 JS lerp 驱动） */
-.cursor .x-halo {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 90px;
-  height: 90px;
-  margin: -45px 0 0 -45px;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--accent-dim), transparent 72%);
-  will-change: transform;
-}
-/* x-drop：外环液滴，弹簧追赶 + 按速度方向压扁拉伸（transform 由 JS 驱动），
-   尺寸 / 配色过渡交给 CSS —— 悬停可交互元素时融化放大成柔光斑 */
-.cursor .x-drop {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 30px;
-  height: 30px;
-  margin: -15px 0 0 -15px;
-  border-radius: 50%;
-  border: 1.5px solid var(--cursor-glow);
-  box-shadow: 0 0 14px -2px var(--cursor-glow), inset 0 0 8px -4px var(--cursor-glow);
-  will-change: transform;
-  transition: width 0.28s var(--ease-spring), height 0.28s var(--ease-spring),
-    margin 0.28s var(--ease-spring), border-color 0.2s, background 0.25s, box-shadow 0.25s;
-}
-/* 悬停可交互元素：液滴融化放大成柔光斑 */
-.cursor.hot .x-drop {
-  width: 46px;
-  height: 46px;
-  margin: -23px 0 0 -23px;
-  background: var(--accent-dim);
-  border-color: var(--accent-line);
-  box-shadow: 0 0 22px -2px var(--accent-line), inset 0 0 12px -4px var(--accent-line);
-}
-/* x-core：实心核，即时跟随保证操作精度 */
-.cursor .x-core {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--cursor-core);
-  box-shadow: 0 0 8px var(--cursor-glow);
-  will-change: transform;
-  transition: opacity 0.2s;
-}
-.cursor.hot .x-core {
-  opacity: 0.9;
-}
-/* cursor:none 通配到 body 下全部元素：Element 弹层 / 自绘下拉 / Teleport 挂到 body 的
-   浮层都是 body 子孙，漏掉任何一张都会露出系统箭头造成"双光标"割裂。
-   输入类控件保留 text（I-beam 输入场景需要），其余全部交给液滴光标 */
-body.cursor-on,
-body.cursor-on *,
-body.cursor-on *::before,
-body.cursor-on *::after {
-  cursor: none !important;
-}
-body.cursor-on input,
-body.cursor-on textarea,
-body.cursor-on select,
-body.cursor-on .el-input__inner,
-body.cursor-on .el-textarea__inner {
-  cursor: text;
-}
-/* 点击涟漪：从光标荡开的扩散环（dropWave 动画占用 transform，居中用负 margin） */
-.dropwave {
-  position: fixed;
-  z-index: 2147482999;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border-radius: 50%;
-  border: 1.5px solid var(--accent);
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .dropwave {
-    animation: dropWave 0.55s var(--ease) forwards;
-  }
-  @keyframes dropWave {
-    from {
-      transform: scale(0.4);
-      opacity: 0.9;
-    }
-    to {
-      transform: scale(5.2);
-      opacity: 0;
-    }
-  }
-}
-
 /* --- 5) prefers-reduced-motion 全局兜底 ---
    global.css 自身的动效均已按 no-preference 门控，但 sync.css / skills.css / element.css
    存在十余个未约束的 infinite 动画（shimmer / pulse / sheen 等），这里统一收口：
@@ -2768,6 +2654,40 @@ body.cursor-on .el-textarea__inner {
     animation-duration: 1.2s !important;
     animation-iteration-count: infinite !important;
   }
+}
+
+/* --- 6.0) 性能默认：常驻/装饰性 CSS 动画一律压停 ---
+   这些动画在毛玻璃壳后面会持续触发 backdrop-filter 重采样；实测空闲 CPU 可到 35%+（4 核），
+   使页面切换发卡、功耗与 GPU 内存升高。这里默认只保留一次性过渡与功能性 loading 指示。
+   需先于 6.1/设置开关生效：html.fx-motion-lite 由 main.ts 在首帧前挂上。 */
+html.fx-motion-lite *,
+html.fx-motion-lite *::before,
+html.fx-motion-lite *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+}
+/* 功能性「进行中」指示豁免（转圈 / 加载 / 同步阶段 / 骨架屏）；其余装饰动画全部只播一次即止 */
+html.fx-motion-lite .btn-cta.is-loading svg,
+html.fx-motion-lite .el-loading-spinner .circular,
+html.fx-motion-lite .el-icon.is-loading {
+  animation-duration: 1.2s !important;
+  animation-iteration-count: infinite !important;
+}
+html.fx-motion-lite .sync-scope .syncbar .stitle svg {
+  animation-duration: 1.4s !important;
+  animation-iteration-count: infinite !important;
+}
+html.fx-motion-lite .sync-scope .stage.active .sdot {
+  animation-duration: 1.6s !important;
+  animation-iteration-count: infinite !important;
+}
+html.fx-motion-lite .sync-scope .skeleton::after {
+  animation-duration: 1.4s !important;
+  animation-iteration-count: infinite !important;
+}
+html.fx-motion-lite [class*="spin" i] {
+  animation-duration: 1s !important;
+  animation-iteration-count: infinite !important;
 }
 
 /* --- 6) 界面动效开关（设置 · 通用，html.fx-off 由 store.applyFx 切换）---

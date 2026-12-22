@@ -14,7 +14,7 @@
 1. 用户手动把第三方 provider 包放到 `<dataDir>/providers/<pack-id>/`
 2. 在 `LocalgwSettingsView → 扩展点` 打开开关，并填扫描目录（默认 `<dataDir>/providers`）
 3. 实现 `localgw_providers_doctor`：验证签名（pack.json 里的 ed25519 签名）+ hash + 版本兼容性
-4. 实现 `localgw_providers_exec`：spawn 子进程，走 stdio JSON-RPC（与 AgentHub 插件宿主同款协议，参考 `electron/backend/plugin-host.cjs`）
+4. 实现 `localgw_providers_exec`：spawn 子进程，走 stdio JSON-RPC（与 Muxoo-AgentHub 插件宿主同款协议，参考 `electron/backend/plugin-host.cjs`）
 5. **必须先 pilot 1~2 个渠道跑通再全量引入**（方案 §1.4）
 
 ## 为什么本期不引入

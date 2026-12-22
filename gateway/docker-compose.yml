@@ -1,4 +1,4 @@
-# AgentHub Docker 部署（headless：号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 + Web 控制台）
+# Muxoo-AgentHub Docker 部署（headless：号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 + Web 控制台）
 #
 # 启动（在仓库根执行）：
 #   ① 复制环境变量模板：cp gateway/.env.example gateway/.env
@@ -41,15 +41,15 @@
 # 硬约束：gateway/.env 已在 .gitignore 中，绝不提交到仓库；模板文件是 .env.example
 
 services:
-  agenthub-gateway:
+  muxoo-agenthub-gateway:
     build:
       context: ..
       dockerfile: gateway/Dockerfile
       args:
         # 国内直连官方源易超时：export NPM_REGISTRY=https://registry.npmmirror.com 后再 up --build
         NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
-    image: agenthub-gateway:local
-    container_name: agenthub-gateway
+    image: muxoo-agenthub-gateway:local
+    container_name: muxoo-agenthub-gateway
     # 崩溃 / OOM / 宿主重启后服务要自己回来。选 unless-stopped 而不是 always：
     # always 会让用户手动 `docker stop` 之后、机器一重启又自启，反而更难理解。
     # ⚠️ 这一度是回归（task-1 整体重写本文件时丢了它，见方案风险 R8），gw-gates 现已有断言盯它

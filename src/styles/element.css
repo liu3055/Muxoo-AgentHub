@@ -1,5 +1,5 @@
 /* ============================================================
-   Element Plus 融入 AgentHub 主题（技能仓库模块的表单控件用它）
+   Element Plus 融入 Muxoo-AgentHub 主题（技能仓库模块的表单控件用它）
    主色/语义色对齐 global.css 的绿色 accent 系，中性色（底/边/字）双主题对齐。
    深色写在 html.dark（须在本文件于 dark/css-vars.css 之后引入时生效），
    浅色写在 html[data-theme="light"]。
@@ -182,7 +182,7 @@ html[data-theme="light"] {
 .el-progress-bar__outer { background-color: var(--panel-3); }
 
 /* ============================================================
-   手感对齐：Element 组件套上 AgentHub 的控件刻度与玻璃质感。
+   手感对齐：Element 组件套上 Muxoo-AgentHub 的控件刻度与玻璃质感。
    刻度来源 global.css：控件高度 30 / 24，圆角 8 / 12 / 18 / 999。
    （上面是取色，这一段是"长成什么样"，改版式只动这里）
    ============================================================ */

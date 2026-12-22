@@ -1,7 +1,7 @@
-# AgentHub Docker 镜像（headless 形态：号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 + Web 控制台）
+# Muxoo-AgentHub Docker 镜像（headless 形态：号池管家 + 本地网关 + 提示词库 + 记忆中枢四模块 + Web 控制台）
 #
 # 构建（在仓库根执行，build context = 仓库根）：
-#   docker build -f gateway/Dockerfile -t agenthub-gateway .
+#   docker build -f gateway/Dockerfile -t muxoo-agenthub-gateway .
 # 运行：docker compose -f gateway/docker-compose.yml up -d
 #
 # 排除规则在仓库根 .dockerignore（build context 是仓库根，gateway/ 下的同名文件对它无效）

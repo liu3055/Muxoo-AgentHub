@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -103,23 +103,23 @@ const ccswitch = require("../electron/backend/proxy/ccswitch.cjs");
   assert.strictEqual(r.clone, undefined); // 防呆：register 不返回无关字段
   assert.strictEqual(r.ok, true, "register codex 应 ok");
   assert.strictEqual(r.action, "inserted", "codex 首次应为 inserted");
-  assert.strictEqual(r.name, "AgentHub 网关（Codex）", "register 应回传真实条目名，供提示语直接使用");
+  assert.strictEqual(r.name, "Muxoo-AgentHub 网关（Codex）", "register 应回传真实条目名，供提示语直接使用");
   console.log("✓ register codex inserted");
 
   // 4.5) 注册 claude-desktop：proxy 模型映射模式（meta.claudeDesktopModelRoutes 四角色全映射同一上游模型）
   r = ccswitch.register({ appType: "claude-desktop", apiKey: "sk-test-123", model: "deepseek-v4-flash", port: 9527 });
   assert.strictEqual(r.ok, true, "register claude-desktop 应 ok: " + JSON.stringify(r));
   assert.strictEqual(r.action, "inserted", "claude-desktop 首次应为 inserted");
-  assert.strictEqual(r.name, "AgentHub 网关（Claude Desktop）", "claude-desktop 应回传真实条目名");
+  assert.strictEqual(r.name, "Muxoo-AgentHub 网关（Claude Desktop）", "claude-desktop 应回传真实条目名");
   console.log("✓ register claude-desktop inserted");
 
   // 5) 校验最终库内容
   const db2 = new Database(dbFile);
   const rows = db2.prepare("SELECT * FROM providers ORDER BY sort_index").all();
   db2.close();
-  const claudeRow = rows.find((x) => x.id === "agenthub-gateway-claude");
-  const codexRow = rows.find((x) => x.id === "agenthub-gateway-codex");
-  const desktopRow = rows.find((x) => x.id === "agenthub-gateway-claude-desktop");
+  const claudeRow = rows.find((x) => x.id === "muxoo-agenthub-gateway-claude");
+  const codexRow = rows.find((x) => x.id === "muxoo-agenthub-gateway-codex");
+  const desktopRow = rows.find((x) => x.id === "muxoo-agenthub-gateway-claude-desktop");
   assert.ok(claudeRow, "应有 claude 固定条目");
   assert.ok(codexRow, "应有 codex 固定条目");
   assert.ok(desktopRow, "应有 claude-desktop 固定条目");

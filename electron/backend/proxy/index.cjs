@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-21
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -993,7 +993,7 @@ function currentLocalLogins() {
 /**
  * OAuth 内嵌授权窗（商汤小浣熊专用）：授权页开在我们自己的沙箱 BrowserWindow 里，
  * 登录收尾时页面会跳 office-raccoon://auth/callback?code=xxx 深链——在本窗内截获该地址
- * （will-navigate 拦截 + windowOpen 拦截 + 加载失败兜底三路），授权码只进 AgentHub：
+ * （will-navigate 拦截 + windowOpen 拦截 + 加载失败兜底三路），授权码只进 Muxoo-AgentHub：
  * 不进系统浏览器、不拉起官方客户端，官方客户端因此拿不到也消费不掉这个一次性授权码。
  * 一次性 in-memory session：多账号连登时上一个账号的网页登录态不残留，每次都从零开始登录。
  */
@@ -1759,7 +1759,7 @@ function register(ipcMain) {
       events.emit({ type: "oauth-done", channel: ch, ...result });
     }, { openAuthWindow }, { captchaVerifyParam, vendor });
     // 带授权地址的渠道在系统浏览器打开（小浣熊走内嵌授权窗，不回 url——深链回调绝不能进浏览器
-    // 再被系统交给官方客户端：授权码是一次性的，官方客户端消费掉 AgentHub 就永远收不到回调）
+    // 再被系统交给官方客户端：授权码是一次性的，官方客户端消费掉 Muxoo-AgentHub 就永远收不到回调）
     if (r.ok && r.url) await platform.openExternal(r.url);
     // port 一并回传：AutoClaw 国际版回环登录会占用 z.ai 登记的白名单端口，前端展示/排障需要它；
     // userCode 一并回传：Cline 设备授权要显示「用户码」供手动输码（verification_uri_complete

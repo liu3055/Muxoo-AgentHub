@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-21
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -305,9 +305,6 @@ export interface AppConfig {
   /** 光池追随（界面动效的子开关，默认关闭）：鼠标互动光影——
       两团跟随光标游走的光斑、玻璃壳随光标的反光、卡片悬停聚光与液态背景的光标视差 */
   fxPools: boolean;
-  /** 个性化鼠标样式（界面动效的子开关，默认开启）：液滴光标 + 点击涟漪；
-      关闭后恢复系统指针，业务逻辑不受影响 */
-  fxCursor: boolean;
   moduleOrder: ModuleKey[];
   /** 四大板块启用开关（issue #91）：关闭后左上角置灰不可点、后台完全不运行；
       唯一写入口是 module_toggle IPC，这里的值只作展示同步。
@@ -747,7 +744,7 @@ export interface PromptsConfig {
   /** 是否同步版本历史，默认 true */
   syncVersions: boolean;
   // ===== 库 =====
-  /** 库根目录；空 = 默认 ~/AgentHub/prompts（由后端 promptsLibDir() 解析） */
+  /** 库根目录；空 = 默认 ~/Muxoo-AgentHub/prompts（由后端 promptsLibDir() 解析） */
   rootDir: string;
   /** 每条提示词保留的历史版本数，默认 20 */
   versionKeep: number;
@@ -962,7 +959,7 @@ export interface CcSwitchEntry {
   registered: boolean;
   name?: string;
 }
-/** live 配置的实际指向（真实流量路径的地面真相）：gateway=直连 AgentHub 网关；
+/** live 配置的实际指向（真实流量路径的地面真相）：gateway=直连 Muxoo-AgentHub 网关；
  *  ccswitch=经 CC Switch 本地代理（需其运行）；other=指向其它地址；unset=未配置服务地址 */
 export interface CcSwitchLiveRoute {
   url: string;
@@ -987,7 +984,7 @@ export interface CcSwitchRegisterResult {
   backupPath?: string;
   dbPath?: string;
   appType?: CcSwitchAppType;
-  /** 写入 CC Switch 的真实条目名（与列表里显示的一致，如「AgentHub 网关（Claude Code）」） */
+  /** 写入 CC Switch 的真实条目名（与列表里显示的一致，如「Muxoo-AgentHub 网关（Claude Code）」） */
   name?: string;
   message?: string;
 }

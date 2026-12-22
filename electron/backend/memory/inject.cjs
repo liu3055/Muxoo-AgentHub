@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 配置注入与受控块管理：写 Agent 的 MCP 配置条目 + 指令块，全部幂等且可一键卸载。
@@ -27,7 +27,7 @@ const BLOCK_END = "<!-- agenthub-memory:end -->";
 const SERVER_KEY = "agenthub-memory";
 
 const INSTRUCTION_BLOCK = `${BLOCK_BEGIN}
-## 记忆中枢（AgentHub · 本机项目记忆）
+## 记忆中枢（Muxoo-AgentHub · 本机项目记忆）
 - 适用：**本机项目**的上下文、决策意图、踩坑记录与规范（存在本地磁盘，随项目走）。
 - **唯一事实源铁律（Code-First）**：
   1. **磁盘物理代码是唯一的绝对现实**；记忆仅是历史参考、意图说明或避坑指南，**绝不代表当前代码现状**。
@@ -303,7 +303,7 @@ function tomlManagedCommand(adapter) {
 // 只做文本级受控块操作（对齐 TOML 铁律：绝不全量解析用户 patch——它允许 !!js 表达式，
 // 通用 YAML 解析无法安全覆盖）；块内文本写入前用 js-yaml 单块解析自证（js-yaml 缺失则跳过）。
 
-const CORDIS_BEGIN = "# agenthub-memory:begin （AgentHub 记忆 MCP，由 AgentHub 写入）";
+const CORDIS_BEGIN = "# agenthub-memory:begin （Muxoo-AgentHub 记忆 MCP，由 Muxoo-AgentHub 写入）";
 const CORDIS_END = "# agenthub-memory:end";
 
 function ymlString(s) {
@@ -528,7 +528,7 @@ function cordisManagedCommand(adapter) {
 //       - id: agenthub-memory-mcp
 //         name: '@deepseek-ai/dsh-mcp-client'
 //         config:
-//           command: 'D:\AgentHub\AgentHub.exe'
+//           command: 'D:\Muxoo-AgentHub\Muxoo-AgentHub.exe'
 // 这类块同样会因为「宿主＝主程序」被 NSIS 误判，升级装不上。收敛时只改它的 command 一行，
 // 不动块内其它字段、不动用户 patch 的其余内容。
 const LEGACY_ID_RE = /^\s*-\s+id:\s*agenthub-memory-mcp\s*$/m;

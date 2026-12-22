@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · Agent 接入编排：一键注入（MCP 条目 + 指令受控块）、一键卸载、片段导出、自定义 Agent。
@@ -89,7 +89,7 @@ class AgentAccess {
     if (!cmd.hostExists || !cmd.bridgeExists) {
       return {
         ok: false,
-        message: "启动路径不可达：请先确认 AgentHub 安装目录与 resources/mcp/mcp-memory-server.cjs 存在",
+        message: "启动路径不可达：请先确认 Muxoo-AgentHub 安装目录与 resources/mcp/mcp-memory-server.cjs 存在",
         command: cmd,
       };
     }
@@ -134,7 +134,7 @@ class AgentAccess {
     const runtimeRoot = instDir ? `${instDir}-runtime` : "";
     // 与 verify.cjs 的 mcpHostRoot 兜底表达式逐字同形，否则 APPDATA 缺失时识别不到旧路径
     const hostRoot = process.env.APPDATA || process.env.USERPROFILE
-      ? path.resolve(path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming"), "AgentHub", "mcp-host"))
+      ? path.resolve(path.join(process.env.APPDATA || path.join(process.env.USERPROFILE || "", "AppData", "Roaming"), "Muxoo-AgentHub", "mcp-host"))
       : "";
     const lower = (s) => String(s).toLowerCase();
     const within = (full, root) => {
@@ -229,7 +229,7 @@ class AgentAccess {
     const cmd = verify.connectionCommand({ appPath: this.appPath, resourcesPath: this.resourcesPath, agentId: adapter.id });
     // 桥脚本缺失时给出的是「无参启动主程序」的坏片段——用户贴回去会每开会话弹一个主窗口，必须拦截
     if (!cmd.hostExists || !cmd.bridgeExists) {
-      return { ok: false, message: "启动路径不可达：请先确认 AgentHub 安装目录与 resources/mcp/mcp-memory-server.cjs 存在", command: cmd };
+      return { ok: false, message: "启动路径不可达：请先确认 Muxoo-AgentHub 安装目录与 resources/mcp/mcp-memory-server.cjs 存在", command: cmd };
     }
     return {
       ok: true,

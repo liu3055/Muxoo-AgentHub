@@ -1,10 +1,10 @@
 /**
  * MCP 桥空闲看门狗自测：桌面端没了就自行退出，别锁着安装目录
  * 运行：node scripts/test-mcp-bridge-idle-exit.cjs
- * 纯本地：临时 runtime 文件 + 真实桥子进程，不启动 AgentHub。
+ * 纯本地：临时 runtime 文件 + 真实桥子进程，不启动 Muxoo-AgentHub。
  *
  * 背景：桌面端退出后会删除 memory-runtime.json，桥已经没有可服务的对象，却仍以
- * AgentHub.exe 的镜像常驻。Windows 不允许删除/替换正在运行的 exe，于是自动更新时
+ * Muxoo-AgentHub.exe 的镜像常驻。Windows 不允许删除/替换正在运行的 exe，于是自动更新时
  * NSIS 卸载旧文件失败（"Failed to uninstall old application files … : 2"），
  * 用户只能手动去任务管理器结束进程。看门狗让桥在「runtime 连续缺失超过阈值」或
  * 「父进程已退出」时自行退出。

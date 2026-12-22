@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-21
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -589,7 +589,7 @@ function raccoonJwtPayload(token) {
  *
  * 与 WB 扫描的差异：
  *   · 无 .logged-out 标记、无历史快照——只有当前一份凭据（多账号采集靠分时登录）
- *   · 解密失败多为「AgentHub 与客户端不同 Windows 用户」，如实回报而非静默跳过
+ *   · 解密失败多为「Muxoo-AgentHub 与客户端不同 Windows 用户」，如实回报而非静默跳过
  *   · 渠道启用门：未启用的区不产出候选（对齐 store.QODER_INTL_ENABLED）
  */
 function scanQoder() {
@@ -1003,7 +1003,7 @@ function importCandidate(candidate, channelOverride) {
     if (candidate.encrypted && isQoder) {
       const reason = String(candidate.file || "").split("：").slice(1).join("：").trim();
       throw new Error(
-        `Qoder 登录态解密失败${reason ? `：${reason}` : ""}。请确认 AgentHub 与 Qoder 客户端以同一 Windows 用户运行，且客户端已登录`
+        `Qoder 登录态解密失败${reason ? `：${reason}` : ""}。请确认 Muxoo-AgentHub 与 Qoder 客户端以同一 Windows 用户运行，且客户端已登录`
       );
     }
     throw new Error(
@@ -1152,7 +1152,7 @@ function buildTraeAuthUrl(host, opts) {
 /** 回调页外壳：自包含单页（无外部资源），tone=ok/err/wait 决定图标与主色。
  *  响应头 charset 由 server 入口统一设置，页面内再放规范 <meta charset> 双保险——
  *  旧版只写无引号 meta 且无响应头，中文环境浏览器按 GBK 解码 UTF-8 字节出乱码 */
-const oauthPageShell = (tone, title, detail, extraBodyHtml = "") => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AgentHub 登录</title><style>
+const oauthPageShell = (tone, title, detail, extraBodyHtml = "") => `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Muxoo-AgentHub 登录</title><style>
 *{box-sizing:border-box}
 body{font-family:system-ui,'Microsoft YaHei UI','PingFang SC',sans-serif;background:radial-gradient(1100px 560px at 50% -12%,rgba(68,224,127,.07),transparent 60%),#0b0d0f;color:#dfe5ea;display:grid;place-items:center;min-height:100vh;margin:0;-webkit-font-smoothing:antialiased}
 .card{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:42px 52px;text-align:center;max-width:520px;margin:16px;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:in .5s ease both}
@@ -1443,11 +1443,11 @@ async function saveTraeAccount(accessToken, refreshToken, channel, extra) {
 // ===== 商汤小浣熊：内嵌授权窗截获深链回调（授权码不经过官方客户端） =====
 // 官方登录的收尾是深链回调 office-raccoon://auth/callback?code=xxx（一次性授权码）。
 // 在系统浏览器里打开授权页时，这个深链会被操作系统交给本机的官方客户端（或让用户手动选择），
-// 授权码被官方客户端消费掉 → AgentHub 既拿不到回调、粘贴同一段 URL 换码还会回 200035
+// 授权码被官方客户端消费掉 → Muxoo-AgentHub 既拿不到回调、粘贴同一段 URL 换码还会回 200035
 // （授权码不存在/已消费），这就是「oauth 登录收不到回调」的根因。
-// 因此这里改为：授权页在 AgentHub 自己的内嵌授权窗里打开，窗口层拦截一切 office-raccoon://
+// 因此这里改为：授权页在 Muxoo-AgentHub 自己的内嵌授权窗里打开，窗口层拦截一切 office-raccoon://
 // 跳转、就地提取授权码（不进系统浏览器、不惊动官方客户端）→ 换 token 入池。
-// 其余渠道本就不经过深链：trae 回环 HTTP / workbuddy·zcode 服务端轮询，回调天然只到 AgentHub。
+// 其余渠道本就不经过深链：trae 回环 HTTP / workbuddy·zcode 服务端轮询，回调天然只到 Muxoo-AgentHub。
 // 手动粘贴深链 URL 保留为兜底（窗口被关、页面形态变化时用），复用 oauthSession.submit。
 
 function raccoonCfg() {
@@ -3410,7 +3410,7 @@ function finishOAuth(result) {
 // 官方登录页形态：{portal}/portal#/login?source=electron&redirect_uri=http://127.0.0.1:<port>/auth/callback&state=<state>
 // 登录成功 → 前端导航到 redirect_uri 并带 ?code=…&state=… → 本进程用 code 调
 // POST /api/auth/exchange 换 accessToken/refreshToken（实测协议，登录工具同款）。
-// 因为回调地址就是本机回环、授权码由 AgentHub 自己消费，所以不依赖官方客户端在场。
+// 因为回调地址就是本机回环、授权码由 Muxoo-AgentHub 自己消费，所以不依赖官方客户端在场。
 
 /** LobsterAI 配置（headers.json.lobster） */
 function lobsterCfg() {
@@ -3740,7 +3740,7 @@ function modelscopeHost(channel) {
 async function registerModelScopeApp(redirectUri, name, channel) {
   const c = modelscopeCfg(channel);
   const body = JSON.stringify({
-    client_name: String(name || "AgentHub").slice(0, 60),
+    client_name: String(name || "Muxoo-AgentHub").slice(0, 60),
     redirect_uris: [redirectUri],
     grant_types: ["authorization_code", "refresh_token"],
     response_types: ["code"],
@@ -3749,7 +3749,7 @@ async function registerModelScopeApp(redirectUri, name, channel) {
   });
   const r = await adapters.httpJson(c.oauthRegisterUrl, {
     method: "POST",
-    headers: { "content-type": "application/json", accept: "application/json", "user-agent": c.userAgent || "AgentHub" },
+    headers: { "content-type": "application/json", accept: "application/json", "user-agent": c.userAgent || "Muxoo-AgentHub" },
     body,
   }).catch((e) => ({ ok: false, status: 0, data: null, message: String((e && e.message) || e) }));
   if (!r.ok || !r.data || !r.data.client_id || !r.data.client_secret) {
@@ -3774,7 +3774,7 @@ async function exchangeModelScopeCode(code, sess, channel) {
   }).toString();
   const r = await adapters.httpJson(c.oauthTokenUrl, {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json", "user-agent": c.userAgent || "AgentHub" },
+    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json", "user-agent": c.userAgent || "Muxoo-AgentHub" },
     body: form,
   }).catch((e) => ({ ok: false, status: 0, data: null, message: String((e && e.message) || e) }));
   const d = r.data || {};
@@ -3788,7 +3788,7 @@ async function exchangeModelScopeCode(code, sess, channel) {
   // 取身份：OAuth 场景用 userinfo.sub（最稳）；username 作展示名
   const ui = await adapters.httpJson(c.oauthUserinfoUrl, {
     method: "GET",
-    headers: { authorization: `Bearer ${d.access_token}`, accept: "application/json", "user-agent": c.userAgent || "AgentHub" },
+    headers: { authorization: `Bearer ${d.access_token}`, accept: "application/json", "user-agent": c.userAgent || "Muxoo-AgentHub" },
   }).catch(() => ({ ok: false, data: null }));
   const info = (ui && ui.data) || {};
   const uid = String(info.sub || "").trim();
@@ -3814,7 +3814,7 @@ async function refreshModelScopeToken(clientId, clientSecret, refreshToken, chan
   }).toString();
   const r = await adapters.httpJson(c.oauthTokenUrl, {
     method: "POST",
-    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json", "user-agent": c.userAgent || "AgentHub" },
+    headers: { "content-type": "application/x-www-form-urlencoded", accept: "application/json", "user-agent": c.userAgent || "Muxoo-AgentHub" },
     body: form,
   }).catch((e) => ({ ok: false, status: 0, data: null, message: String((e && e.message) || e) }));
   const d = r.data || {};
@@ -3910,7 +3910,7 @@ async function importModelScopeToken(token, channel) {
       "OpenAPI-Token": tk,
       "X-Modelfun-Token": tk,
       accept: "application/json",
-      "user-agent": c.userAgent || "AgentHub",
+      "user-agent": c.userAgent || "Muxoo-AgentHub",
       origin: base,
       referer: `${base}${c.refererPath || "/my/overview"}`,
     },
@@ -3926,7 +3926,7 @@ async function importModelScopeToken(token, channel) {
     method: "GET",
     headers: {
       authorization: `Bearer ${tk}`, "OpenAPI-Token": tk, "X-Modelfun-Token": tk,
-      accept: "application/json", "user-agent": c.userAgent || "AgentHub", origin: base, referer: `${base}${c.refererPath}`,
+      accept: "application/json", "user-agent": c.userAgent || "Muxoo-AgentHub", origin: base, referer: `${base}${c.refererPath}`,
     },
   }).catch(() => ({ ok: false, status: 0, data: null }));
   if (bal.status === 401 || bal.status === 403) {
@@ -4025,7 +4025,7 @@ async function beginModelScopeOAuth(channel, onDone, helpers) {
   }
   const callbackUrl = `http://127.0.0.1:${port}/oauth/callback`;
   // 动态注册（RFC 7591）：只需 client_name + redirect_uris
-  const reg = await registerModelScopeApp(callbackUrl, "AgentHub", ch);
+  const reg = await registerModelScopeApp(callbackUrl, "Muxoo-AgentHub", ch);
   if (!reg.ok) {
     try { server.close(); } catch { /* */ }
     return { ok: false, message: reg.message };

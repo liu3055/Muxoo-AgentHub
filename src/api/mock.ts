@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-21
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -38,7 +38,6 @@ function defaultConfig(): AppConfig {
     fx: true,
     fxParticles: false,
     fxPools: false,
-    fxCursor: true,
     moduleOrder: MODULES.map((m) => m.key),
     tools: {
       zcode: { enabled: true, paths: [".zcode/skills"] },
@@ -690,7 +689,7 @@ const PROXY_RULES = [  { file: "model_map.json", desc: "Trae 模型映射（显�
 // 记忆配置的预览状态（可写）：与 MOCK_AUTO 同理——配置页保存后 config_get 必须读得回去，
 // 否则「页签显隐」这类写在配置里的开关在预览/探针里拨了没反应。点路径 entries 直接映射进树。
 const MOCK_CFG: Record<string, unknown> = {
-  storage: { root: "C:\\Users\\demo\\AgentHub\\memory", atomicWrite: true, backupBeforeWrite: true, backupKeep: 5, maxFileSizeKB: 512, trashKeepDays: 90 },
+  storage: { root: "C:\\Users\\demo\\Muxoo-AgentHub\\memory", atomicWrite: true, backupBeforeWrite: true, backupKeep: 5, maxFileSizeKB: 512, trashKeepDays: 90 },
   index: { dualIndex: true, titleBoost: 3, debounceMs: 2000 },
   search: { recallTopK: 20, finalTopK: 8, timeDecayHalfLife: 30, synonymsEnabled: true, graphExpansionDepth: 1, graphExpansionMax: 5 },
   classify: { fuzzyThreshold: 0.62, gitPreferred: true, autoCreateProject: false, pathReverse: true },
@@ -798,22 +797,22 @@ function mockRunning() {
 
 // ===== 记忆中枢：浏览器预览样例（结构对齐 electron/backend/memory 的真实返回） =====
 const MEM_PROJECTS = [
-  { slug: "MUHUIX--AgentHub", name: "AgentHub", remotes: ["MUHUIX/AgentHub"], aliases: [], localPaths: ["D:\\private\\AgentHub"], origin: "git", updated: NOW - 3600000, count: 42, l2: 6, latest: NOW - 600000, agents: ["zcode", "codex"] },
+  { slug: "liu3055--muxoo-agenthub", name: "Muxoo-AgentHub", remotes: ["liu3055/Muxoo-AgentHub"], aliases: [], localPaths: ["D:\\private\\Muxoo-AgentHub"], origin: "git", updated: NOW - 3600000, count: 42, l2: 6, latest: NOW - 600000, agents: ["zcode", "codex"] },
   { slug: "wechat-mini-order", name: "微信小程序-订单", remotes: [], aliases: ["wx-order"], localPaths: ["E:\\code\\wx-order"], origin: "fuzzy-auto", updated: NOW - 86400000 * 5, count: 12, l2: 1, latest: NOW - 86400000 * 5, agents: ["zcode"] },
 ];
 
 const MEM_ROWS = [
-  { id: "mem_20260924_ab12cd", path: "projects/MUHUIX--AgentHub/l2/decisions/mem_20260924_ab12cd.md", anchor: null, type: "decision", layer: "l2", title: "索引方案选型", summary: "决定下个版本把索引换成 FTS5，配合 bigram 预分词与外部分量表，检索用 ORDER BY rank。", tags: ["索引", "性能", "FTS5"], project: "MUHUIX--AgentHub", agent: "zcode", created: NOW - 3600000, updated: NOW - 3600000, importance: 4, pinned: true, starred: false, superseded: false, validTo: null, supersededBy: null },
-  { id: "mem_20260924_cd34ef", path: "projects/MUHUIX--AgentHub/l1/zcode/2026-09-24.md", anchor: "mem_20260924_cd34ef", type: "daily", layer: "l1", title: "记忆中枢方案讨论", summary: "今天讨论了记忆中枢的架构：MCP 接入、WebDAV 同步、两层记忆与渐进式披露。", tags: ["记忆中枢", "MCP"], project: "MUHUIX--AgentHub", agent: "zcode", created: NOW - 7200000, updated: NOW - 7200000, importance: 3, pinned: false, starred: true, superseded: false, validTo: null, supersededBy: null },
-  { id: "mem_20260920_ef56gh", path: "projects/MUHUIX--AgentHub/l1/codex/2026-09-20.md", anchor: "mem_20260920_ef56gh", type: "daily", layer: "l1", title: "MCP 配置注入踩坑", summary: "codex 的 config.toml 已有 [mcp_servers] 父表，注入不能重复写父表，只能文本级行增删。", tags: ["MCP", "Codex"], project: "MUHUIX--AgentHub", agent: "codex", created: NOW - 86400000 * 4, updated: NOW - 86400000 * 4, importance: 3, pinned: false, starred: false, superseded: false, validTo: null, supersededBy: null },
-  { id: "mem_20260910_ij78kl", path: "projects/MUHUIX--AgentHub/l2/decisions/mem_20260910_ij78kl.md", anchor: null, type: "decision", layer: "l2", title: "早期索引方案（已失效）", summary: "最初打算用 LIKE 模糊查询做检索。", tags: ["索引"], project: "MUHUIX--AgentHub", agent: "zcode", created: NOW - 86400000 * 14, updated: NOW - 86400000 * 14, importance: 2, pinned: false, starred: false, superseded: true, validTo: NOW - 3600000, supersededBy: "mem_20260924_ab12cd" },
+  { id: "mem_20260924_ab12cd", path: "projects/liu3055--muxoo-agenthub/l2/decisions/mem_20260924_ab12cd.md", anchor: null, type: "decision", layer: "l2", title: "索引方案选型", summary: "决定下个版本把索引换成 FTS5，配合 bigram 预分词与外部分量表，检索用 ORDER BY rank。", tags: ["索引", "性能", "FTS5"], project: "liu3055--muxoo-agenthub", agent: "zcode", created: NOW - 3600000, updated: NOW - 3600000, importance: 4, pinned: true, starred: false, superseded: false, validTo: null, supersededBy: null },
+  { id: "mem_20260924_cd34ef", path: "projects/liu3055--muxoo-agenthub/l1/zcode/2026-09-24.md", anchor: "mem_20260924_cd34ef", type: "daily", layer: "l1", title: "记忆中枢方案讨论", summary: "今天讨论了记忆中枢的架构：MCP 接入、WebDAV 同步、两层记忆与渐进式披露。", tags: ["记忆中枢", "MCP"], project: "liu3055--muxoo-agenthub", agent: "zcode", created: NOW - 7200000, updated: NOW - 7200000, importance: 3, pinned: false, starred: true, superseded: false, validTo: null, supersededBy: null },
+  { id: "mem_20260920_ef56gh", path: "projects/liu3055--muxoo-agenthub/l1/codex/2026-09-20.md", anchor: "mem_20260920_ef56gh", type: "daily", layer: "l1", title: "MCP 配置注入踩坑", summary: "codex 的 config.toml 已有 [mcp_servers] 父表，注入不能重复写父表，只能文本级行增删。", tags: ["MCP", "Codex"], project: "liu3055--muxoo-agenthub", agent: "codex", created: NOW - 86400000 * 4, updated: NOW - 86400000 * 4, importance: 3, pinned: false, starred: false, superseded: false, validTo: null, supersededBy: null },
+  { id: "mem_20260910_ij78kl", path: "projects/liu3055--muxoo-agenthub/l2/decisions/mem_20260910_ij78kl.md", anchor: null, type: "decision", layer: "l2", title: "早期索引方案（已失效）", summary: "最初打算用 LIKE 模糊查询做检索。", tags: ["索引"], project: "liu3055--muxoo-agenthub", agent: "zcode", created: NOW - 86400000 * 14, updated: NOW - 86400000 * 14, importance: 2, pinned: false, starred: false, superseded: true, validTo: NOW - 3600000, supersededBy: "mem_20260924_ab12cd" },
 ];
 
 const MEM_DIGEST_TEXT = [
   "# 记忆索引摘要",
   "共 2 个项目 / 54 条记忆",
   "",
-  "## MUHUIX--AgentHub（42 条，最近 2026-09-24）",
+  "## liu3055--muxoo-agenthub（42 条，最近 2026-09-24）",
   "- 索引方案选型 — 决定下个版本把索引换成 FTS5…（2026-09-24）",
   "- 记忆中枢方案讨论 — 今天讨论了记忆中枢的架构…（2026-09-24）",
   "## wechat-mini-order（12 条，最近 2026-09-19）",
@@ -1221,7 +1220,7 @@ const CCS_STATE: CcSwitchStatus = {
     claude: { url: "http://127.0.0.1:9527", target: "gateway" as const },
     codex: { url: "https://api.openai.com/v1", target: "other" as const },
   },
-  entries: [{ appType: "claude" as const, registered: true, name: "AgentHub 网关（Claude Code）" }],
+  entries: [{ appType: "claude" as const, registered: true, name: "Muxoo-AgentHub 网关（Claude Code）" }],
 };
 /** 网关运行态（内存态，启停/改端口直接翻转，预览里点按钮有反应） */
 const LGW_STATE = { running: false, port: 9527, bind: "127.0.0.1", autostart: false, startedAt: 0 };
@@ -1547,7 +1546,7 @@ export const mock = {
         return {
           config: JSON.parse(JSON.stringify(MOCK_CFG)),
           schema: {
-            "storage.root": { type: "path", def: "", label: "记忆根目录", group: "存储", hot: false, desc: "空 = 默认 <用户文件夹>/AgentHub/memory" },
+            "storage.root": { type: "path", def: "", label: "记忆根目录", group: "存储", hot: false, desc: "空 = 默认 <用户文件夹>/Muxoo-AgentHub/memory" },
             "storage.atomicWrite": { type: "boolean", def: true, label: "原子写", group: "存储", hot: true },
             "storage.backupBeforeWrite": { type: "boolean", def: true, label: "改写前备份 .bak", group: "存储", hot: true },
             "storage.backupKeep": { type: "number", def: 5, min: 1, max: 50, label: "备份保留份数", group: "存储", hot: true },
@@ -1590,7 +1589,7 @@ export const mock = {
             "ui.tabs": { type: "multiselect", options: ["dashboard", "browse", "projects", "profile", "hub", "agents", "index", "auto", "import", "sync", "logic"], def: ["dashboard", "browse", "projects", "profile", "hub", "auto", "sync", "logic"], label: "显示的页签", group: "界面", hot: true },
             "ui.realtimeRefresh": { type: "boolean", def: true, label: "浏览页实时刷新", group: "界面", hot: true },
           },
-          root: "C:\\Users\\demo\\AgentHub\\memory",
+          root: "C:\\Users\\demo\\Muxoo-AgentHub\\memory",
           diff: [{ key: "search.timeDecayHalfLife", value: 90, default: 30 }],
         };
       case "memory_config_save": {
@@ -1608,11 +1607,11 @@ export const mock = {
       case "memory_config_export":
         return { ok: true, json: "{}" };
       case "memory_root_get":
-        return { root: "C:\\Users\\demo\\AgentHub\\memory", defaultRoot: "C:\\Users\\demo\\AgentHub\\memory" };
+        return { root: "C:\\Users\\demo\\Muxoo-AgentHub\\memory", defaultRoot: "C:\\Users\\demo\\Muxoo-AgentHub\\memory" };
       case "memory_root_set":
         return { ok: true, root: String(args?.dir || ""), migrated: !!args?.migrate };
       case "memory_status":
-        return { enabled: true, root: "C:\\Users\\demo\\AgentHub\\memory", bridge: { running: true, port: 53842, tokenReady: true, pid: 1234 }, index: { rows: MEM_ROWS.length, fts: MEM_ROWS.length, ftsW: MEM_ROWS.length, consistent: true, projects: 2, today: 2, pending: 3, sizeBytes: 1560000, walBytes: 0, lastBuildAt: NOW - 7200000, lastScanAt: NOW - 60000, rootDir: "C:\\Users\\demo\\AgentHub\\memory" }, verifiedAgents: 1, beats: [{ agent: "zcode", last_call: NOW - 600000, calls: 8, writes: 12, searches: 31, errors: 0, last_tool: "memory_search" }] };
+        return { enabled: true, root: "C:\\Users\\demo\\Muxoo-AgentHub\\memory", bridge: { running: true, port: 53842, tokenReady: true, pid: 1234 }, index: { rows: MEM_ROWS.length, fts: MEM_ROWS.length, ftsW: MEM_ROWS.length, consistent: true, projects: 2, today: 2, pending: 3, sizeBytes: 1560000, walBytes: 0, lastBuildAt: NOW - 7200000, lastScanAt: NOW - 60000, rootDir: "C:\\Users\\demo\\Muxoo-AgentHub\\memory" }, verifiedAgents: 1, beats: [{ agent: "zcode", last_call: NOW - 600000, calls: 8, writes: 12, searches: 31, errors: 0, last_tool: "memory_search" }] };
       case "memory_toggle":
         return { ok: true, enabled: !!args?.enabled };
       case "memory_costs_estimate":
@@ -1664,7 +1663,7 @@ export const mock = {
       case "memory_get":
         return { memory: { ...MEM_ROWS[0], body: "决定下个版本把索引换成 FTS5，配合 bigram 预分词与外部分量表，检索用 ORDER BY rank。\n\n另：批量写入必须包事务。" }, related: [{ id: MEM_ROWS[1].id, title: MEM_ROWS[1].title, summary: MEM_ROWS[1].summary }], timeline: [{ id: MEM_ROWS[3].id, title: MEM_ROWS[3].title, created: MEM_ROWS[3].created, validTo: NOW - 3600000, supersededBy: MEM_ROWS[0].id, current: false }, { id: MEM_ROWS[0].id, title: MEM_ROWS[0].title, created: MEM_ROWS[0].created, validTo: null, supersededBy: null, current: true }] };
       case "memory_write":
-        return { ok: true, id: "mem_preview_new", path: "projects/MUHUIX--AgentHub/l1/zcode/2026-09-24.md", anchor: "mem_preview_new", project: "MUHUIX--AgentHub" };
+        return { ok: true, id: "mem_preview_new", path: "projects/liu3055--muxoo-agenthub/l1/zcode/2026-09-24.md", anchor: "mem_preview_new", project: "liu3055--muxoo-agenthub" };
       case "memory_update":
         return { ok: true, id: String(args?.id || "") };
       case "memory_delete":
@@ -1678,7 +1677,7 @@ export const mock = {
       case "memory_tags":
         return { tags: [{ name: "索引", count: 12 }, { name: "MCP", count: 9 }, { name: "性能", count: 6 }] };
       case "memory_trash_list":
-        return { items: [{ name: "1758672000000-projects__MUHUIX--AgentHub__l1__zcode__2026-09-18.md", trashedAt: NOW - 86400000, originPath: "projects/MUHUIX--AgentHub/l1/zcode/2026-09-18.md", size: 812 }] };
+        return { items: [{ name: "1758672000000-projects__liu3055--muxoo-agenthub__l1__zcode__2026-09-18.md", trashedAt: NOW - 86400000, originPath: "projects/liu3055--muxoo-agenthub/l1/zcode/2026-09-18.md", size: 812 }] };
       case "memory_trash_restore":
         return { ok: true };
       case "memory_trash_purge":
@@ -1686,7 +1685,7 @@ export const mock = {
       case "memory_projects":
         return { projects: MEM_PROJECTS, general: { count: 8, latest: NOW - 10800000 } };
       case "memory_project_detail":
-        return { project: MEM_PROJECTS[0], agents: [{ agent: "zcode", c: 30 }, { agent: "codex", c: 12 }], files: [{ path: "projects/MUHUIX--AgentHub/l1/zcode/2026-09-24.md", c: 3 }] };
+        return { project: MEM_PROJECTS[0], agents: [{ agent: "zcode", c: 30 }, { agent: "codex", c: 12 }], files: [{ path: "projects/liu3055--muxoo-agenthub/l1/zcode/2026-09-24.md", c: 3 }] };
       case "memory_project_merge":
         return { ok: true, moved: 0 };
       case "memory_project_rename":
@@ -1696,11 +1695,11 @@ export const mock = {
       case "memory_project_attach":
         return { ok: true, isRepo: true, addedRemotes: ["example/demo-repo"], localPath: "C:/tmp/work/demo-repo" };
       case "memory_project_organize":
-        return { ok: true, dryRun: true, groups: 1, merged: 0, moved: 0, adopted: 0, healed: 0, pruned: 0, regrouped: 0, normalized: 0, plan: [{ target: "muhuix--agenthub", targetName: "AgentHub", sources: [{ slug: "agenthub", name: "AgentHub", count: 312 }] }] };
+        return { ok: true, dryRun: true, groups: 1, merged: 0, moved: 0, adopted: 0, healed: 0, pruned: 0, regrouped: 0, normalized: 0, plan: [{ target: "liu3055--agenthub", targetName: "Muxoo-AgentHub", sources: [{ slug: "agenthub", name: "Muxoo-AgentHub", count: 312 }] }] };
       case "memory_project_suggest":
-        return { items: [{ id: "rq_1", slug: "MUHUIX--AgentHub", name: "AgentHub", score: 0.79, candidate: "记忆中枢设计", memoryId: MEM_ROWS[1].id, title: MEM_ROWS[1].title, path: MEM_ROWS[1].path }] };
+        return { items: [{ id: "rq_1", slug: "liu3055--muxoo-agenthub", name: "Muxoo-AgentHub", score: 0.79, candidate: "记忆中枢设计", memoryId: MEM_ROWS[1].id, title: MEM_ROWS[1].title, path: MEM_ROWS[1].path }] };
       case "memory_index_status":
-        return { rows: MEM_ROWS.length, fts: MEM_ROWS.length, ftsW: MEM_ROWS.length, consistent: true, projects: 2, today: 2, pending: 3, sizeBytes: 1560000, walBytes: 20480, lastBuildAt: NOW - 7200000, lastScanAt: NOW - 60000, rootDir: "C:\\Users\\demo\\AgentHub\\memory" };
+        return { rows: MEM_ROWS.length, fts: MEM_ROWS.length, ftsW: MEM_ROWS.length, consistent: true, projects: 2, today: 2, pending: 3, sizeBytes: 1560000, walBytes: 20480, lastBuildAt: NOW - 7200000, lastScanAt: NOW - 60000, rootDir: "C:\\Users\\demo\\Muxoo-AgentHub\\memory" };
       case "memory_index_build":
         return { ok: true, files: MEM_ROWS.length, pruned: 0, tookMs: 1163 };
       case "memory_index_rebuild":
@@ -1725,7 +1724,7 @@ export const mock = {
       case "memory_graph_stats":
         return { nodes: MEM_ROWS.length, edges: 3, broken: 0, isolated: 1 };
       case "memory_digest":
-        return { rows: MEM_ROWS.map((r) => ({ project: r.project, title: r.title, summary: r.summary, created: r.created, tags: r.tags.join(",") })), counts: [{ p: "MUHUIX--AgentHub", c: 42, latest: NOW - 3600000 }], limit: 200, text: MEM_DIGEST_TEXT, lines: 8 };
+        return { rows: MEM_ROWS.map((r) => ({ project: r.project, title: r.title, summary: r.summary, created: r.created, tags: r.tags.join(",") })), counts: [{ p: "liu3055--muxoo-agenthub", c: 42, latest: NOW - 3600000 }], limit: 200, text: MEM_DIGEST_TEXT, lines: 8 };
       case "memory_timeline":
         return { chain: [{ id: MEM_ROWS[3].id, title: MEM_ROWS[3].title, created: MEM_ROWS[3].created, validTo: NOW - 3600000, supersededBy: MEM_ROWS[0].id, current: false }, { id: MEM_ROWS[0].id, title: MEM_ROWS[0].title, created: MEM_ROWS[0].created, validTo: null, supersededBy: null, current: true }], text: "mem_20260910_ij78kl 早期索引方案（已失效）\n  ↑ 被取代于 mem_20260924_ab12cd 索引方案选型（当前有效）" };
       case "memory_supersede":
@@ -1733,10 +1732,10 @@ export const mock = {
       case "memory_unsupersede":
         return { ok: true, id: String(args?.id || "") };
       case "memory_agents_list":
-        return { agents: MEM_AGENTS, command: { command: "C:\\Program Files\\AgentHub\\AgentHub.exe", args: ["C:\\Program Files\\AgentHub\\resources\\mcp\\mcp-memory-server.cjs"], env: { ELECTRON_RUN_AS_NODE: "1" }, hostExists: true, bridgeExists: true }, bridge: { running: true, port: 53842 } };
+        return { agents: MEM_AGENTS, command: { command: "C:\\Program Files\\Muxoo-AgentHub\\Muxoo-AgentHub.exe", args: ["C:\\Program Files\\Muxoo-AgentHub\\resources\\mcp\\mcp-memory-server.cjs"], env: { ELECTRON_RUN_AS_NODE: "1" }, hostExists: true, bridgeExists: true }, bridge: { running: true, port: 53842 } };
       case "memory_agent_verify": {
         const id = String(args?.id || "zcode");
-        return { agent: id, name: id, level: args?.skipHandshake ? "configured" : "verified", config: { ok: true, message: "已配置" }, handshake: { ok: !args?.skipHandshake, latencyMs: 42, tools: 11 }, real: { ok: id === "zcode", calls: 8 }, command: { command: "C:\\Program Files\\AgentHub\\AgentHub.exe", args: [], env: {}, hostExists: true, bridgeExists: true }, configPath: "", instructionPath: "", instructionInjected: true };
+        return { agent: id, name: id, level: args?.skipHandshake ? "configured" : "verified", config: { ok: true, message: "已配置" }, handshake: { ok: !args?.skipHandshake, latencyMs: 42, tools: 11 }, real: { ok: id === "zcode", calls: 8 }, command: { command: "C:\\Program Files\\Muxoo-AgentHub\\Muxoo-AgentHub.exe", args: [], env: {}, hostExists: true, bridgeExists: true }, configPath: "", instructionPath: "", instructionInjected: true };
       }
       case "memory_agent_verify_all":
         return MEM_AGENTS.map((a) => ({ agent: a.id, name: a.name, level: a.injected ? "handshaked" : "detected", config: a.verifyConfig, handshake: { ok: a.injected, latencyMs: 42, tools: 11 }, real: { ok: !!a.beat }, command: { command: "", args: [], env: {}, hostExists: true, bridgeExists: true }, configPath: a.configPath, instructionPath: a.instructionPath, instructionInjected: a.injected }));
@@ -1745,7 +1744,7 @@ export const mock = {
       case "memory_agent_uninject":
         return { ok: true, steps: [] };
       case "memory_agent_snippet":
-        return { ok: true, json: "{\n  \"mcpServers\": {\n    \"agenthub-memory\": {\n      \"type\": \"stdio\",\n      \"command\": \"C:\\\\Program Files\\\\AgentHub\\\\AgentHub.exe\",\n      \"args\": [\"C:\\\\Program Files\\\\AgentHub\\\\resources\\\\mcp\\\\mcp-memory-server.cjs\"],\n      \"env\": { \"ELECTRON_RUN_AS_NODE\": \"1\" }\n    }\n  }\n}", toml: "[mcp_servers.agenthub-memory]\ncommand = \"AgentHub.exe\"\nargs = [\"mcp-memory-server.cjs\"]", cli: "AgentHub.exe mcp-memory-server.cjs", instruction: "<!-- agenthub-memory:begin -->\n## 记忆中枢（AgentHub · 本机项目记忆）\n- 会话开始先调用 memory_core。\n<!-- agenthub-memory:end -->", command: { command: "AgentHub.exe", args: [], hostExists: true, bridgeExists: true }, configPath: "", instructionPath: "", hint: "写入 ~/.zcode/cli/config.json 的 mcp.servers" };
+        return { ok: true, json: "{\n  \"mcpServers\": {\n    \"agenthub-memory\": {\n      \"type\": \"stdio\",\n      \"command\": \"C:\\\\Program Files\\\\Muxoo-AgentHub\\\\Muxoo-AgentHub.exe\",\n      \"args\": [\"C:\\\\Program Files\\\\Muxoo-AgentHub\\\\resources\\\\mcp\\\\mcp-memory-server.cjs\"],\n      \"env\": { \"ELECTRON_RUN_AS_NODE\": \"1\" }\n    }\n  }\n}", toml: "[mcp_servers.agenthub-memory]\ncommand = \"Muxoo-AgentHub.exe\"\nargs = [\"mcp-memory-server.cjs\"]", cli: "Muxoo-AgentHub.exe mcp-memory-server.cjs", instruction: "<!-- agenthub-memory:begin -->\n## 记忆中枢（Muxoo-AgentHub · 本机项目记忆）\n- 会话开始先调用 memory_core。\n<!-- agenthub-memory:end -->", command: { command: "Muxoo-AgentHub.exe", args: [], hostExists: true, bridgeExists: true }, configPath: "", instructionPath: "", hint: "写入 ~/.zcode/cli/config.json 的 mcp.servers" };
       case "memory_agent_custom_save":
         return { ok: true, id: "custom-preview" };
       case "memory_agents_tools":
@@ -1758,7 +1757,7 @@ export const mock = {
           { name: "memory_forget", description: "删除（进回收站）", readOnly: false, destructive: true, idempotent: false, openWorld: false },
         ] };
       case "memory_bridge_status":
-        return { bridge: { running: true, port: 53842 }, root: "C:\\Users\\demo\\AgentHub\\memory" };
+        return { bridge: { running: true, port: 53842 }, root: "C:\\Users\\demo\\Muxoo-AgentHub\\memory" };
       case "memory_bridge_restart":
         return { ok: true, port: 53843 };
       case "memory_reports_list":
@@ -1768,9 +1767,9 @@ export const mock = {
       case "memory_export":
         return { content: "（预览模式）导出内容", files: MEM_ROWS.length };
       case "memory_export_zip":
-        return { file: "C:\\Users\\demo\\AppData\\Roaming\\AgentHub\\memory-export\\memory-backup.tar.gz", files: 12, bytes: 128000 };
+        return { file: "C:\\Users\\demo\\AppData\\Roaming\\Muxoo-AgentHub\\memory-export\\memory-backup.tar.gz", files: 12, bytes: 128000 };
       case "memory_open_dir":
-        return { path: "C:\\Users\\demo\\AgentHub\\memory" };
+        return { path: "C:\\Users\\demo\\Muxoo-AgentHub\\memory" };
 
       // ===== 记忆中枢：模型与网关 / 自动化 / 同步 / 去重 / 导入（预览样例） =====
       case "memory_provider_list":
@@ -1780,7 +1779,7 @@ export const mock = {
         return { providers: MOCK_PROVIDERS.map((p) => ({ ...p })) };
       case "memory_gateway_list":
         return { gateways: [
-          { id: "gw-local", name: "本机网关（AgentHub 本地网关）", baseUrl: "http://127.0.0.1:9527/v1", available: true, urlOverride: "", modelCount: 2, enabledModelCount: 2, fallbackModel: "gpt-4o-mini" },
+          { id: "gw-local", name: "本机网关（Muxoo-AgentHub 本地网关）", baseUrl: "http://127.0.0.1:9527/v1", available: true, urlOverride: "", modelCount: 2, enabledModelCount: 2, fallbackModel: "gpt-4o-mini" },
         ] };
       case "memory_provider_save":
         return { ok: true, id: String((args?.id as string) || "prov_preview") };
@@ -1896,13 +1895,13 @@ export const mock = {
       case "memory_auto_cost":
         return { today: 12340, todayCalls: 412, month: 158900, limit: 200000, byTask: [{ task: "extract", tokens: 42180 }, { task: "summarize", tokens: 14220 }, { task: "distill", tokens: 10200 }, { task: "tag", tokens: 1340 }], estimates: { extract: "每批 20 条约 800 token" } };
       case "memory_auto_report":
-        return { ok: true, file: "C:\\Users\\demo\\AgentHub\\memory\\reports\\auto-2026-09-24.md" };
+        return { ok: true, file: "C:\\Users\\demo\\Muxoo-AgentHub\\memory\\reports\\auto-2026-09-24.md" };
       case "memory_distill_run":
       case "memory_profile_generate":
         return { processed: 3, updated: 2, tokens: 3041, detail: "（预览模式）蒸馏/画像已完成" };
       case "memory_profile_get":
         return { sections: [
-          { name: "persona", path: "profile/persona.md", exists: true, text: "<!-- 本文件由 AgentHub 记忆中枢生成；手改内容请加 [pinned] 前缀，下次生成不会覆盖 -->\n- 偏好第一性原理\n  证据 [3]：mem_20260912_a1, mem_20260918_b3, mem_20260924_c7\n- KISS 至上\n  证据 [5]：mem_20260901_x1, mem_20260902_x2, mem_20260903_x3, mem_20260904_x4, mem_20260905_x5\n- 事实为本\n  证据 [2]：mem_20260910_y1, mem_20260911_y2\n" },
+          { name: "persona", path: "profile/persona.md", exists: true, text: "<!-- 本文件由 Muxoo-AgentHub 记忆中枢生成；手改内容请加 [pinned] 前缀，下次生成不会覆盖 -->\n- 偏好第一性原理\n  证据 [3]：mem_20260912_a1, mem_20260918_b3, mem_20260924_c7\n- KISS 至上\n  证据 [5]：mem_20260901_x1, mem_20260902_x2, mem_20260903_x3, mem_20260904_x4, mem_20260905_x5\n- 事实为本\n  证据 [2]：mem_20260910_y1, mem_20260911_y2\n" },
           { name: "preferences", path: "profile/preferences.md", exists: true, text: "- 要求中文输出、简洁\n  证据 [2]：mem_20260901_z1, mem_20260902_z2\n- 方案先行，评审通过才开发\n  证据 [4]：mem_20260903_w1, mem_20260904_w2, mem_20260905_w3, mem_20260906_w4\n" },
           { name: "tech", path: "profile/tech.md", exists: true, text: "- Vue3 + Electron + TS\n  证据 [3]：mem_20260907_v1, mem_20260908_v2, mem_20260909_v3\n- 零第三方依赖\n  证据 [2]：mem_20260910_u1, mem_20260911_u2\n" },
           { name: "habits", path: "profile/habits.md", exists: true, text: "- 多轮迭代，先调研后动手\n  证据 [2]：mem_20260912_t1, mem_20260913_t2\n- 喜欢看实测数据\n  证据 [3]：mem_20260914_s1, mem_20260915_s2, mem_20260916_s3\n" },
@@ -1914,12 +1913,12 @@ export const mock = {
         const kind = args?.kind || "supersede";
         if (kind === "classify") {
           return { items: [
-            { id: "rq_c1", kind: "classify", created: NOW - 7200000, payload: { memoryId: "mem_20260918_mn90op", slug: "MUHUIX--AgentHub", name: "AgentHub", score: 0.71, candidate: "D--workspace-agenthub", title: "工作区里的 AgentHub 副本" } },
+            { id: "rq_c1", kind: "classify", created: NOW - 7200000, payload: { memoryId: "mem_20260918_mn90op", slug: "liu3055--muxoo-agenthub", name: "Muxoo-AgentHub", score: 0.71, candidate: "D--workspace-agenthub", title: "工作区里的 Muxoo-AgentHub 副本" } },
           ] };
         }
         if (kind !== "supersede") return { items: [] };
         return { items: [
-          { id: "rq_1", kind: "supersede", created: NOW - 3600000, payload: { oldId: "mem_20260910_ij78kl", newId: "mem_20260924_ab12cd", confidence: 0.92, reason: "后者明确提到全面替换", oldTitle: "早期索引方案", newTitle: "索引方案选型", project: "MUHUIX--AgentHub" } },
+          { id: "rq_1", kind: "supersede", created: NOW - 3600000, payload: { oldId: "mem_20260910_ij78kl", newId: "mem_20260924_ab12cd", confidence: 0.92, reason: "后者明确提到全面替换", oldTitle: "早期索引方案", newTitle: "索引方案选型", project: "liu3055--muxoo-agenthub" } },
         ] };
       }
       case "memory_review_resolve":
@@ -1940,11 +1939,11 @@ export const mock = {
         ] };
       case "memory_conflicts_list":
         return { conflicts: [
-          { index: 0, kind: "memory", path: "projects/MUHUIX--AgentHub/l2/decisions/mem_20260924_ab12cd.md", detectedAt: NOW - 10800000, note: "双方都改了", local: { size: 812, mtime: NOW, hash: "aaa" }, remote: { size: 900, mtime: NOW, hash: "bbb" } },
-          { index: 1, kind: "memory", path: "projects/MUHUIX--AgentHub/l1/codex/2026-09-20.md", detectedAt: NOW - 10800000, note: "本地有 / 远端已删", local: { size: 500, mtime: NOW, hash: "ccc" }, remote: null },
+          { index: 0, kind: "memory", path: "projects/liu3055--muxoo-agenthub/l2/decisions/mem_20260924_ab12cd.md", detectedAt: NOW - 10800000, note: "双方都改了", local: { size: 812, mtime: NOW, hash: "aaa" }, remote: { size: 900, mtime: NOW, hash: "bbb" } },
+          { index: 1, kind: "memory", path: "projects/liu3055--muxoo-agenthub/l1/codex/2026-09-20.md", detectedAt: NOW - 10800000, note: "本地有 / 远端已删", local: { size: 500, mtime: NOW, hash: "ccc" }, remote: null },
         ] };
       case "memory_conflicts_diff":
-        return { ok: true, path: "projects/MUHUIX--AgentHub/l2/decisions/mem_20260924_ab12cd.md", note: "双方都改了", localText: "决定下个版本把索引换成 FTS5\n配合 bigram 预分词\n与外部分量表\n", remoteText: "决定下个版本把索引换成 FTS5\n配合 bigram 预分词 + 双索引\n与外部分量表\n" };
+        return { ok: true, path: "projects/liu3055--muxoo-agenthub/l2/decisions/mem_20260924_ab12cd.md", note: "双方都改了", localText: "决定下个版本把索引换成 FTS5\n配合 bigram 预分词\n与外部分量表\n", remoteText: "决定下个版本把索引换成 FTS5\n配合 bigram 预分词 + 双索引\n与外部分量表\n" };
       case "memory_conflicts_resolve":
         return { ok: true };
       case "memory_conflicts_resolve_recommended": {
@@ -1981,15 +1980,15 @@ export const mock = {
           { id: "trae", name: "Trae 系会话（Trae / CN / SOLO）", kind: "trae", path: "C:\\Users\\demo\\AppData\\Roaming", enabled: true, exists: true, items: 2, sizeBytes: 424673280, note: "已识别 Trae / Trae CN 的加密会话库", estimate: "Trae 已读到 id=1798 · Trae CN 已读到 id=920，本次按增量续读", cursor: { files: { Trae: { lastId: 1798 }, "Trae CN": { lastId: 920 } } } },
           { id: "antigravity", name: "Antigravity 会话（Antigravity / IDE）", kind: "antigravity", path: "C:\\Users\\demo\\.gemini", enabled: true, exists: true, items: 322, sizeBytes: 24117248, note: "已识别 antigravity / antigravity-ide 的 322 份会话日志", estimate: "已记录 89 份会话日志的读取水位，本次只读新增内容", cursor: { files: {} } },
           { id: "notes-md", name: "Markdown 笔记目录", kind: "md", path: "", enabled: false, exists: false, items: 0, sizeBytes: 0, note: "未配置路径", estimate: "", cursor: null },
-        ], importDir: "C:\\Users\\demo\\AgentHub\\memory\\_import" };
+        ], importDir: "C:\\Users\\demo\\Muxoo-AgentHub\\memory\\_import" };
       case "memory_import_source_save":
         return { ok: true, sources: [] };
       case "memory_import_source_detect":
         return { detect: { ok: true, kind: "jsonl", sizeBytes: 81920, sampleKeys: ["role", "content", "timestamp", "sessionId"], sample: [{ role: "user", content: "样例消息" }] } };
       case "memory_import_preview":
-        return { wouldCreate: 1842, wouldMerge: 317, skipDuplicate: 462, classifyFailed: 28, sensitive: 7, estimatedBytes: 88121344, estimatedTokens: 29373781, groups: [{ project: "MUHUIX--AgentHub", count: 612, source: "zcode-db" }, { project: "wechat-mini-order", count: 388, source: "claude" }, { project: "(未归类)", count: 28, source: "codex" }], samples: [{ title: "记忆中枢要用 FTS5 双索引", created: NOW - 4 * 86400000, source: "zcode-db", project: "MUHUIX--AgentHub" }, { title: "订单页重构结论", created: NOW - 9 * 86400000, source: "claude", project: "wechat-mini-order" }], note: "干跑未写入任何文件；确认后再执行导入" };
+        return { wouldCreate: 1842, wouldMerge: 317, skipDuplicate: 462, classifyFailed: 28, sensitive: 7, estimatedBytes: 88121344, estimatedTokens: 29373781, groups: [{ project: "liu3055--muxoo-agenthub", count: 612, source: "zcode-db" }, { project: "wechat-mini-order", count: 388, source: "claude" }, { project: "(未归类)", count: 28, source: "codex" }], samples: [{ title: "记忆中枢要用 FTS5 双索引", created: NOW - 4 * 86400000, source: "zcode-db", project: "liu3055--muxoo-agenthub" }, { title: "订单页重构结论", created: NOW - 9 * 86400000, source: "claude", project: "wechat-mini-order" }], note: "干跑未写入任何文件；确认后再执行导入" };
       case "memory_import_apply":
-        return { ok: true, created: 1842, merged: 317, skipped: 462, sensitive: 7, failed: 0, report: "C:\\Users\\demo\\AgentHub\\memory\\_import\\report-2026-09-24T02-14-00.md", verify: { files: 2140, indexed: 2140, coverage: 100, sampleRead: "20/20", orphan: 0, ftsConsistent: true } };
+        return { ok: true, created: 1842, merged: 317, skipped: 462, sensitive: 7, failed: 0, report: "C:\\Users\\demo\\Muxoo-AgentHub\\memory\\_import\\report-2026-09-24T02-14-00.md", verify: { files: 2140, indexed: 2140, coverage: 100, sampleRead: "20/20", orphan: 0, ftsConsistent: true } };
       case "memory_import_cancel":
         return { ok: true };
       case "memory_import_progress":
@@ -1997,7 +1996,7 @@ export const mock = {
       case "memory_import_report":
         return { ok: true, files: ["report-2026-09-24T02-14-00.md"], content: "# 导入报告 · 2026-09-24 02:14\n\n新建 1842 条 · 合并 317 条 · 跳过重复 462 条\n敏感跳过 7 条 · 失败 0 条\n\n## 校验\n- 文件数 2140 · 索引行 2140 · 覆盖率 100%\n- 抽样回读 20/20\n" };
       case "memory_import_cursors_get":
-        return { ok: true, cursors: { "zcode-db": { source: "sqlite", lastId: 44120, seeded: true } }, file: "C:\\Users\\demo\\AgentHub\\memory\\_import\\cursors.json" };
+        return { ok: true, cursors: { "zcode-db": { source: "sqlite", lastId: 44120, seeded: true } }, file: "C:\\Users\\demo\\Muxoo-AgentHub\\memory\\_import\\cursors.json" };
       case "memory_import_cursors_reset":
       case "memory_import_map_save":
         return { ok: true, cursors: {}, sources: [] };
@@ -2708,7 +2707,7 @@ export const mock = {
       case "prompts_export":
         return {
           ok: true,
-          path: `C:\\Users\\demo\\AgentHub\\prompts\\export-prompts.${args?.format === "json" ? "json" : "md"}`,
+          path: `C:\\Users\\demo\\Muxoo-AgentHub\\prompts\\export-prompts.${args?.format === "json" ? "json" : "md"}`,
           count: (Array.isArray(args?.ids) && args.ids.length ? (args.ids as string[]) : PROMPT_ITEMS.filter((it) => !it.deletedAt).map((it) => it.id)).length,
         };
       case "prompts_import":
@@ -3244,7 +3243,7 @@ export const mock = {
       case "localgw_logs_export":
         return {
           ok: true,
-          path: `C:\\Users\\demo\\AgentHub\\localgw\\exports\\localgw-logs-demo.${args?.format === "csv" ? "csv" : "jsonl"}`,
+          path: `C:\\Users\\demo\\Muxoo-AgentHub\\localgw\\exports\\localgw-logs-demo.${args?.format === "csv" ? "csv" : "jsonl"}`,
           count: LGW_LOGS.length,
         };
 

@@ -1,18 +1,18 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
  * ============================================================
  */
 /**
- * AgentHub · 记忆中枢（Memory Hub）
- * Copyright (c) 2026 沐晖 (MUHUIX)
- * https://github.com/MUHUIX/AgentHub
- * 本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+ * Muxoo-AgentHub · 记忆中枢（Memory Hub）
+ * Copyright (c) 2026 沐夏 (liu3055)
+ * https://github.com/liu3055/Muxoo-AgentHub
+ * 本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
  */
 
 // 记忆中枢 · 目录布局与项目归类引擎：Git 远程规范化 → slug；名称模糊匹配进待确认队列。
@@ -416,7 +416,7 @@ function scoreDisplayName(name, slug) {
  *
  * 为什么不能直接用调用方传入的串：同一个项目的写入方五花八门——MCP 传 slug、
  * 导入传目录名、老版本传项目名，无条件覆盖会让卡片名在「真名 ↔ 机器串」之间来回抖动
- * （实测 AgentHub 项目的名字被写成 huidada1--agenthub）。用户手动改的名（nameManual）永远优先。
+ * （实测 Muxoo-AgentHub 项目的名字被写成 liu3055--agenthub）。用户手动改的名（nameManual）永远优先。
  */
 function resolveWriteName(entry, candidate) {
   const cur = entry ? String(entry.name || "").trim() : "";
@@ -442,7 +442,7 @@ function pickBestName(candidates, slug) {
  * 强证据：两张卡持有同一个远程（归一化后相等）⇒ 同一仓库。
  * 弱证据（仅对**没有远程**的条目启用）：候选名（name / slug 反解 repo / 本地路径目录名）
  * 与某个「有远程条目」的仓库名精确相等 ⇒ 归入该组。用于救「早期显式项目名写入不探测 Git」
- * 的卡片（实测 AgentHub 项目就因此裂成 `huidada1--agenthub` 与无远程的 `agenthub` 两张卡）。
+ * 的卡片（实测 Muxoo-AgentHub 项目就因此裂成 `liu3055--agenthub` 与无远程的 `agenthub` 两张卡）。
  * 刻意不做模糊相似度：模糊匹配是 classify 建议队列的活（只给人看、不落台账），
  * 自动改名必须可预测、可复核。
  * @returns {Array<Array<object>>} 每个元素是一组台账条目（单条自成一组的也返回）
@@ -582,7 +582,7 @@ function reverseSessionDirName(name) {
   // WorkBuddy 系（中国版 ~/.workbuddy 与国际版 ~/.workbuddy-ai 同构）把「cwd + 会话启动时间」
   // 一起编码进目录名（如 "c-Users-...-WorkBuddy-2026-08-17-17-27-00"）：整名反解必然失败，
   // 去掉尾部时间戳再解一次。只认日历上说得通的六段，避免把项目名里的数字段剥掉
-  // （如 "e-idea work-AgentHub" 若被剥成 "e-idea work" 会把记忆挂到错误项目下）
+  // （如 "e-idea work-Muxoo-AgentHub" 若被剥成 "e-idea work" 会把记忆挂到错误项目下）
   const stripped = stripSessionTimestamp(raw);
   return stripped ? reverseEncodedDir(stripped) : "";
 }
@@ -680,7 +680,7 @@ class ProjectRegistry {
   /**
    * 按 slug 取条目：大小写不敏感。
    * slug 自 v1.41.0 起一律折小写（NTFS 目录大小写不敏感，不折会让 MyApp/myapp 混住同一目录），
-   * 但台账里可能还留着迁移前的大写条目（AgentHub / China_Cities）。精确匹配会让新写入的
+   * 但台账里可能还留着迁移前的大写条目（Muxoo-AgentHub / China_Cities）。精确匹配会让新写入的
    * 小写 slug 找不到既有卡片、于是又新建一张 —— UI 上同一个项目裂成两张同名卡。
    */
   get(slug) {
@@ -812,7 +812,7 @@ class ProjectRegistry {
   /**
    * 台账自愈：slug 折小写 + 合并「折小写后撞车」的重复条目。
    * v1.42.1 之前写入路径按小写 slug 找台账、watcher 按目录真名建卡，同一个项目在台账里
-   * 留下两条（AgentHub / agenthub）：projects() 逐条出卡就是「同一项目两张卡」，其中一张
+   * 留下两条（Muxoo-AgentHub / agenthub）：projects() 逐条出卡就是「同一项目两张卡」，其中一张
    * 条数还是 0（索引行的 project 值对不上）。这里是存量数据的收口——只折大小写，
    * 不动 sanitizeSlug 的其它变换（去非法字符/截断会改名，反而让卡片与索引行对不上）。
    *
@@ -865,7 +865,7 @@ class ProjectRegistry {
    *
    * 为什么需要：同一仓库会因不同写入路径裂成多张卡——显式项目名写入（slug=项目名）与
    * Git 归类（slug=owner--repo）各建一张；早期显式写入不探测 Git，于是卡片既没远程、
-   * 名字又是 slug 机器串（界面上的「huidada1--agenthub」就是这么来的）。
+   * 名字又是 slug 机器串（界面上的「liu3055--agenthub」就是这么来的）。
    * 归组证据与命名规则见 groupEntries / pickGroupName；**只统一显示名与元数据，
    * 不合并卡片、不搬动任何记忆文件**：slug 是记忆归属的稳定键，物理合并（projectMerge）
    * 会搬文件、改索引，风险远大于收益。幂等：无实际变化不落盘。
@@ -974,7 +974,7 @@ function classifyUncached(input, registry, cfg) {
     let nameCandidate = baseName;
     if (remote) {
       // 显式项目名与 cwd 探测到的仓库是同一身份时，收敛到 **Git 规范 slug**：
-      // 客户端写法五花八门（"AgentHub" / "HUIdada1/AgentHub" / "huidada1--agenthub"），
+      // 客户端写法五花八门（"Muxoo-AgentHub" / "liu3055/Muxoo-AgentHub" / "liu3055--agenthub"），
       // 各写各的就会给同一仓库裂出多张卡。仓库名/展示名/规范 slug 都算同一身份。
       const variants = [
         remote.repo, remote.display, remote.slug, remote.url,

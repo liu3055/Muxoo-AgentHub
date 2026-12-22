@@ -1,18 +1,18 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
 <!--
-  AgentHub · 记忆中枢（Memory Hub）
-  Copyright (c) 2026 沐晖 (MUHUIX)
-  https://github.com/MUHUIX/AgentHub
-  本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+  Muxoo-AgentHub · 记忆中枢（Memory Hub）
+  Copyright (c) 2026 沐夏 (liu3055)
+  https://github.com/liu3055/Muxoo-AgentHub
+  本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
 -->
 <!-- 记忆中枢 · 仪表盘：4 张 KPI + 增长趋势 + Agent 连接状态 + 实时记忆流 + 系统健康（一行结论）+ AI 花费
      重动作（同步 / 重建索引 / 生成画像）不常驻在这里——各自页面有入口，索引异常时才出现「一键修复」 -->
@@ -199,8 +199,18 @@ const REFRESH_TYPES = new Set(["memory-new", "deleted", "supersede", "config-cha
 // 事件合流：watcher 每改一个文件就发 memory-new，批量写入/导入时逐事件全量 refresh（6+ 串行 IPC）
 // 会把主线程打满；合流后同刻只在跑一次、间隔内合并为末尾一次
 const scheduleRefresh = coalesceAsync(refresh, 1500);
-onMounted(async () => {
-  await refresh();
+// 切入仪表盘时的自动刷新：6 秒内已刷过跳过；延后到首帧之后，别让多个统计 IPC 挡住切换帧
+let lastActivateRefreshAt = 0;
+function refreshOnActivate() {
+  const now = Date.now();
+  if (now - lastActivateRefreshAt < 60000) return;
+  lastActivateRefreshAt = now;
+  setTimeout(() => {
+    if (active.value) void refresh();
+  }, 90);
+}
+onMounted(() => {
+  refreshOnActivate();
   offEvent = api.onUpdateEvent((e) => {
     const p = e as { event?: string; type?: string; running?: boolean };
     if (p.event !== "memory") return;
@@ -216,7 +226,7 @@ onUnmounted(() => {
 });
 
 watch(active, (v) => {
-  if (v) void refresh();
+  if (v) refreshOnActivate();
 });
 </script>
 

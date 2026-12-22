@@ -1,4 +1,4 @@
-# AgentHub 管理控制台 + 网关的自动 HTTPS 反代样例（板块 5 · remote-access.md 的 B 档）
+# Muxoo-AgentHub 管理控制台 + 网关的自动 HTTPS 反代样例（板块 5 · remote-access.md 的 B 档）
 #
 # 用法：
 #   1) 把 bigkun.lol 的 A 记录指到这台宿主机，并确保 80/443 可达（Caddy 用 80 签发证书）

@@ -1,18 +1,18 @@
 <!--
   ============================================================
-   作者：沐晖
+   作者：沐夏
    日期：2026-10-22
-   版权声明：本代码归沐晖所有。
+   版权声明：本代码归沐夏所有。
      · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
      · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
      此注释为版权与授权声明，禁止删除。
   ============================================================
 -->
 <!--
-  AgentHub · 记忆中枢（Memory Hub）
-  Copyright (c) 2026 沐晖 (MUHUIX)
-  https://github.com/MUHUIX/AgentHub
-  本文件为开源项目 AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
+  Muxoo-AgentHub · 记忆中枢（Memory Hub）
+  Copyright (c) 2026 沐夏 (liu3055)
+  https://github.com/liu3055/Muxoo-AgentHub
+  本文件为开源项目 Muxoo-AgentHub 的组成部分，作者保留署名权；依据开源协议使用时禁止删除本声明。
 -->
 <!-- 记忆中枢 · Agent 接入：本地服务状态 + Agent 卡（三级校验）+ 一键注入/卸载 + 手动接入（折叠，备用路径） -->
 <script setup lang="ts">
@@ -232,7 +232,7 @@ watch([snippetFor, snippetFormat], () => void loadSnippet());
         <span class="mem-inline-ctl">
           <span class="mem-row" style="gap: 6px; font-size: 12px; font-weight: 400; color: var(--text-2)">
             <span class="mem-dot" :class="mem.bridge.running ? 'ok' : 'bad'"></span>
-            <span>{{ mem.bridge.running ? `运行中 · 127.0.0.1:${mem.bridge.port}` : "未运行（AgentHub 启动后自动拉起）" }}</span>
+            <span>{{ mem.bridge.running ? `运行中 · 127.0.0.1:${mem.bridge.port}` : "未运行（Muxoo-AgentHub 启动后自动拉起）" }}</span>
             <span v-if="precheckBad" class="mem-chip danger">路径预检：主程序 {{ command?.hostExists ? "✓" : "✗" }} · 桥脚本 {{ command?.bridgeExists ? "✓" : "✗" }}</span>
           </span>
           <button class="btn-outline" :disabled="busy === 'bridge'" @click="restartBridge">

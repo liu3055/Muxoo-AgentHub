@@ -1,8 +1,8 @@
 /**
  * ============================================================
- *  作者：沐晖
+ *  作者：沐夏
  *  日期：2026-10-22
- *  版权声明：本代码归沐晖所有。
+ *  版权声明：本代码归沐夏所有。
  *    · 禁止滥用本人代码（含用于违法违规、恶意攻击、侵犯他人权益等用途）；
  *    · 禁止在未经本人授权的情况下直接搬运本代码（含复制、转载、用于商业项目）。
  *    此注释为版权与授权声明，禁止删除。
@@ -273,21 +273,88 @@ function detectAll() {
   return out;
 }
 
-// ===== DPAPI（powershell 一次性进程）=====
+// ===== DPAPI（优先 koffi 原生 CryptUnprotectData；koffi 不可用时回退 powershell）=====
 
-let dpapiCache = null;
+// 多客户端（Qoder / AutoClaw 两区 / legacy）各有一把 key，不能只存最近一个：
+// 旧实现单槽缓存会被其它客户端的 key 顶掉，导致每次切页重新起 PowerShell 卡住主进程数秒。
+const dpapiCache = new Map();
+const DPAPI_CACHE_LIMIT = 16;
+
+let dpapiNative = null; // { inBuf, inBlob, outBlob, CryptUnprotectData, LocalFree, BLOB }
+let dpapiNativeFailed = false;
+
+function ensureDpapiNative() {
+  if (dpapiNative || dpapiNativeFailed) return dpapiNative;
+  try {
+    const koffi = require("koffi");
+    const crypt32 = koffi.load("crypt32.dll");
+    const kernel32 = koffi.load("kernel32.dll");
+    const BLOB = koffi.struct("AGENTHUB_DATA_BLOB", { cbData: "uint32", pbData: "void *" });
+    const CryptUnprotectData = crypt32.func(
+      "int CryptUnprotectData(AGENTHUB_DATA_BLOB *pDataIn, void *ppszDataDescr, void *pOptionalEntropy, void *pvReserved, void *pPromptStruct, uint32 dwFlags, AGENTHUB_DATA_BLOB *pDataOut)"
+    );
+    const LocalFree = kernel32.func("void *LocalFree(void *hMem)");
+    const inBlob = koffi.alloc(BLOB, 1);
+    const outBlob = koffi.alloc(BLOB, 1);
+    dpapiNative = { koffi, BLOB, inBlob, outBlob, CryptUnprotectData, LocalFree };
+  } catch {
+    dpapiNativeFailed = true;
+    dpapiNative = null;
+  }
+  return dpapiNative;
+}
+
+/** 进程内调 CryptUnprotectData(CurrentUser)：毫秒级，不再阻塞主进程事件循环 */
+function dpapiUnprotectNative(wrapped) {
+  const nat = ensureDpapiNative();
+  if (!nat) return null;
+  const { koffi, BLOB, inBlob, outBlob, CryptUnprotectData, LocalFree } = nat;
+  let input = null;
+  try {
+    input = koffi.alloc("uint8_t", wrapped.length);
+    koffi.encode(input, "uint8_t", wrapped, wrapped.length);
+    koffi.encode(inBlob, BLOB, { cbData: wrapped.length, pbData: koffi.address(input) });
+    koffi.encode(outBlob, BLOB, { cbData: 0, pbData: null });
+    const ok = CryptUnprotectData(inBlob, null, null, null, null, 0, outBlob);
+    if (!ok) return null;
+    const out = koffi.decode(outBlob, BLOB);
+    if (!out || !out.pbData || out.cbData <= 0 || out.cbData > 4096) return null;
+    const key = Buffer.from(koffi.decode(out.pbData, "uint8_t", out.cbData));
+    try {
+      LocalFree(out.pbData);
+    } catch {
+      /* 释放失败交给 GC，不影响密钥 */
+    }
+    return key.length === 32 ? key : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
- * 用 powershell.exe 调 CryptUnprotectData（CurrentUser）解出 32B AES key。
- * 输入：Local State 的 os_crypt.encrypted_key（base64，含 "DPAPI" 前缀）。
- * 返回 Buffer(32)；失败抛错（调用方降级为「无法解密，请确认 AgentHub 与客户端同一 Windows 用户」）。
+ * 解出 Local State 中 os_crypt.encrypted_key 对应的 32B AES key（DPAPI CurrentUser）。
+ * 输入：base64（含 "DPAPI" 前缀）。
+ * 返回 Buffer(32)；失败抛错（调用方降级为「无法解密，请确认 Muxoo-AgentHub 与客户端同一 Windows 用户」）。
  */
 function dpapiUnprotectKey(b64) {
-  if (dpapiCache && dpapiCache.b64 === b64) return dpapiCache.key;
+  const key0 = String(b64 || "");
+  if (dpapiCache.has(key0)) return dpapiCache.get(key0);
   const raw = Buffer.from(b64, "base64");
   const magic = raw.subarray(0, 5).toString("ascii");
   if (magic !== "DPAPI") throw new Error(`os_crypt 前缀异常：${magic}`);
   const wrapped = raw.subarray(5); // CryptUnprotectData 吃的是 DPAPI blob，不含 "DPAPI" 魔数
+
+  // 快路径：koffi 原生 FFI（实测 ~1ms；旧 PowerShell 同步调用要 2~5 秒并把主进程卡死）
+  if (process.platform === "win32") {
+    const nativeKey = dpapiUnprotectNative(wrapped);
+    if (nativeKey) {
+      if (dpapiCache.size >= DPAPI_CACHE_LIMIT) dpapiCache.delete(dpapiCache.keys().next().value);
+      dpapiCache.set(key0, nativeKey);
+      return nativeKey;
+    }
+  }
+
+  // 回退：koffi 无法加载或原生调用失败时才走 PowerShell（兼容环境）
   const script = [
     "$ErrorActionPreference='Stop'",
     "Add-Type -AssemblyName System.Security | Out-Null",
@@ -307,7 +374,8 @@ function dpapiUnprotectKey(b64) {
   }
   const key = Buffer.from(out, "base64");
   if (key.length !== 32) throw new Error(`DPAPI 返回密钥长度异常：${key.length}`);
-  dpapiCache = { b64, key };
+  if (dpapiCache.size >= DPAPI_CACHE_LIMIT) dpapiCache.delete(dpapiCache.keys().next().value);
+  dpapiCache.set(key0, key);
   return key;
 }
 
