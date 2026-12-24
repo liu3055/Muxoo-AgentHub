@@ -693,6 +693,12 @@ function register(ctx) {
     try {
       const ids = Array.isArray(args && args.ids) ? args.ids : undefined;
       const out = await pluginUpdater.apply({ ids });
+      // 逐条失败时结果在 results[].message 里，顶层补一份 message：渲染层 unwrapResult 只读顶层，
+      // 缺了它界面只能显示笼统的「命令 plugin_update_apply 执行失败」，真实原因被吞掉。
+      if (out && out.ok === false && !out.message && Array.isArray(out.results)) {
+        const reasons = out.results.filter(row => !row.ok).map(row => row.message || `${row.id || "插件"} 安装失败`);
+        if (reasons.length) out.message = reasons.join("；");
+      }
       if (out.results?.some(row => row.ok)) pluginBridge.schedule("force").catch(() => { /* 安装后首推失败由轮询补 */ });
       return out;
     } catch (err) { return { ok: false, message: String((err && err.message) || err) }; }

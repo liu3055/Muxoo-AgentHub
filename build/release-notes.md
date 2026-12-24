@@ -1,3 +1,16 @@
+# v2.10.8 更新说明
+
+> 修复外置插件在线安装失败。v2.10.7 二次改名时误改了官方插件包的签名域常量，导致「模型增强执行器」「OpenCode / Magpie 脚本插件宿主」下载完成后报 `Plugin signature verification failed`。本版恢复原始签名域，并让安装失败时直接显示具体原因。
+
+## 修复（外置插件 · 官方插件安装）
+
+- **恢复插件签名域**：`electron/backend/extensions/manifest.cjs` 的 `DOMAIN` 恢复为官方插件签发时使用的 `AgentHub plugin package\0schema2\0sorted-json-v1\0`。该常量属于插件协议的一部分，不随应用更名变化；此前改为 `Muxoo-AgentHub ...` 后，所有官方签名插件包验签失败。
+- **失败原因不再被吞**：`plugin_update_apply` 逐条安装失败时把 `results[].message` 汇总到顶层 `message`，界面显示真实报错（如签名校验、sha256 不匹配、网络超时），不再只显示「命令 plugin_update_apply 执行失败」。
+
+## 升级提示
+
+- 覆盖安装到 v2.10.8 后，打开「设置 · 外置插件」，对未安装的官方插件重新点击「安装」即可；配置与数据无需迁移。
+
 # v2.10.7 更新说明
 
 > Muxoo-AgentHub 二次更新发布。基于开源项目 AgentHub v2.10.6 二次开发：项目更名为 **Muxoo-AgentHub**，作者署名更新为 **沐夏**，自动更新源、Star 支持与反馈入口全部指向本仓库（`liu3055/Muxoo-AgentHub`）；同时移除自定义鼠标特效并合入切页性能与内存优化。覆盖安装即可，首次启动会自动迁移旧版数据目录。
