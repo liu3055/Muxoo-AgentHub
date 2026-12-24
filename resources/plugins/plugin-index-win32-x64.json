@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "plugins": [
+    {
+      "id": "com.agenthub.forwarding-suite",
+      "name": "模型增强执行器",
+      "version": "0.3.1",
+      "minimumVersion": "",
+      "minHostVersion": "",
+      "platforms": [
+        {
+          "os": "win32",
+          "arch": "x64"
+        }
+      ],
+      "url": "https://github.com/liu3055/Muxoo-AgentHub/releases/download/plugins-latest/com.agenthub.forwarding-suite-0.3.1-win32-x64.zip",
+      "sha256": "8d7eb6e8ac053615a26cb5d8912b9fcfb472d26723515fce5c2ae0a9fa339cc2"
+    },
+    {
+      "id": "com.agenthub.opencode-host",
+      "name": "OpenCode/Magpie Script Plugin Host",
+      "version": "0.1.1",
+      "minimumVersion": "",
+      "minHostVersion": "",
+      "platforms": [
+        {
+          "os": "win32",
+          "arch": "x64"
+        }
+      ],
+      "url": "https://github.com/liu3055/Muxoo-AgentHub/releases/download/plugins-latest/com.agenthub.opencode-host-0.1.1-win32-x64.zip",
+      "sha256": "a8a5cebd45687316e6fca82696cfad676631c5e1e71cd88eb5987b6b3f1301c0"
+    }
+  ]
+}

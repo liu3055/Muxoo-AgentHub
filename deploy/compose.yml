@@ -79,7 +79,7 @@ services:
       # 要用镜像站/内网源：改这一行的 URL 后 `docker compose up -d` 重建容器。
       # ARM 机器（部分群晖/树莓派）把文件名换成 `plugin-index-linux-arm64-glibc.json`；
       # alpine/musl 基础镜像换 `-musl` 那份。
-      AGENTHUB_PLUGIN_FEED: ${AGENTHUB_PLUGIN_FEED:-https://github.com/UltimateREN/AgentHub_skill/releases/latest/download/plugin-index-linux-x64-glibc.json}
+      AGENTHUB_PLUGIN_FEED: ${AGENTHUB_PLUGIN_FEED:-https://github.com/liu3055/Muxoo-AgentHub/releases/download/plugins-latest/plugin-index-linux-x64-glibc.json}
       # 容器默认**不**跑插件自动更新链路（无人值守的服务器上自动换执行引擎不划算）；要开再取消注释。
       # AGENTHUB_PLUGIN_AUTO_UPDATE: "1"
       # 装完即信任（跳过"人工确认授权"）——只建议个人 NAS 图省事时用。

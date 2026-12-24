@@ -92,7 +92,7 @@ function checkRequireChainPurity() {
   assert.equal(typeof updater.apply, "function");
   assert.equal(typeof updater.getStatus, "function");
   // 对外契约不许缩水：桌面 main.cjs / ipc.cjs 用的就是这几个名字
-  assert.equal(updater.DEFAULT_FEED, "https://github.com/UltimateREN/AgentHub_skill/releases/latest/download/plugin-index.json");
+  assert.equal(updater.DEFAULT_FEED, "https://github.com/liu3055/Muxoo-AgentHub/releases/download/plugins-latest/plugin-index.json");
   const platform = require(path.join(BACKEND, "proxy", "platform", "index.cjs"));
   assert.equal(platform.form(), "node", "纯 Node 下必须是 node 形态（否则本文件的容器断言无意义）");
   console.log(`PASS ① 运行期：无 electron 环境 require 整条更新器链成功（form()=node；已核 ${hits.length} 处受保护惰性点，越线 0 处）`);

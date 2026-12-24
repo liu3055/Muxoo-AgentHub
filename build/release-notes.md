@@ -1,3 +1,20 @@
+# v2.10.9 更新说明
+
+> 外置插件源改由本仓库托管。此前应用内置的插件清单仍指向原作者的插件仓库（`UltimateREN/AgentHub_skill`），本版把官方插件清单与安装包镜像到本仓库的发布页并切换默认源，插件安装链路不再依赖原仓库地址，仓库内也保留了一份索引留档。
+
+## 外置插件源自有化
+
+- **插件镜像发布**：在本仓库新增预发布标签 `plugins-latest`（预发布不参与主程序 `latest` 自动更新），托管插件清单 `plugin-index.json`（含 win32-x64 / linux-x64-glibc 两份平台索引）与安装包：
+  - 模型增强执行器（`com.agenthub.forwarding-suite`）0.3.1
+  - OpenCode / Magpie Script Plugin Host（`com.agenthub.opencode-host`）0.1.1
+- **默认源切换**：`DEFAULT_FEED` 与 Docker 网关默认 feed 改为本仓库 `plugins-latest` 发布地址；安装包字节、sha256 与签名保持原样，签名校验结果不变。
+- **索引留档**：仓库新增 `resources/plugins/`，保存当前三份插件索引与说明，便于核对与后续镜像更新。
+- 若在设置页手动填写过「插件源」地址，仍以手动配置为准；清空后即回到新的内置默认源。
+
+## 升级提示
+
+- 覆盖安装到 v2.10.9 后，打开「设置 · 外置插件」点击「刷新 / 检查更新」，应能正常列出「模型增强执行器」「OpenCode / Magpie Script Plugin Host」并在线安装。
+
 # v2.10.8 更新说明
 
 > 修复外置插件在线安装失败。v2.10.7 二次改名时误改了官方插件包的签名域常量，导致「模型增强执行器」「OpenCode / Magpie 脚本插件宿主」下载完成后报 `Plugin signature verification failed`。本版恢复原始签名域，并让安装失败时直接显示具体原因。

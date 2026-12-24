@@ -18,7 +18,9 @@ const feed = require("./plugin-feed.cjs");
 
 // 官方插件清单。默认指向 GitHub Release 的 latest 直链：
 // 不调 API、不受限流影响，和主程序更新器同一套思路。
-const DEFAULT_FEED = "https://github.com/UltimateREN/AgentHub_skill/releases/latest/download/plugin-index.json";
+// Muxoo-AgentHub 自有插件镜像发布（tag 固定为 plugins-latest，预发布不参与主程序 latest 通道）；
+// 内容为上游插件仓库 UltimateREN/AgentHub_skill 正式版的清单与安装包镜像。
+const DEFAULT_FEED = "https://github.com/liu3055/Muxoo-AgentHub/releases/download/plugins-latest/plugin-index.json";
 const FIRST_CHECK_DELAY_MS = 90 * 1000;      // 启动一分半后再查，避开启动高峰
 const CHECK_INTERVAL_MS = 60 * 60 * 1000;    // 跟随主程序的自动检查间隔
 const FETCH_TIMEOUT_MS = 30 * 1000;
